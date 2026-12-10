@@ -41,6 +41,7 @@ layer "Application Architecture" {
                 technology "Java / Spring Boot"
                 api_type "REST"
                 attr repo "git://github.com/digibank/ledger-service-engine"
+                time "Tolerate"
             }
 
             component comp_ledger_db "Primary Ledger Database" {
@@ -88,6 +89,9 @@ layer "Application Architecture" {
                 technology "Java / Spring Boot"
                 api_type "REST"
                 attr repo "git://github.com/digibank/deposit-account-adapter"
+                security {
+                    confidentiality "Critical"
+                }
             }
 
             lifecycle {

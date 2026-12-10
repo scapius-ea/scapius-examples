@@ -118,6 +118,32 @@ goal_modernize_core influences goal_double_customers "Core prerequisite" {
 kpi_card_approval_rate influences goal_grow_card_portfolio "Portfolio growth" { description "Faster, higher approval rates directly grow the active card portfolio" }
 kpi_mortgage_cycle_time influences goal_double_customers "Cycle time driver" { description "Faster mortgage cycle times reduce borrower drop-off and support broader customer growth" }
 kpi_corporate_deposits influences goal_expand_corporate_banking "Treasury volume" { description "Direct KPI measuring expansion in corporate treasury balances" }
+
+metric digibank_app_count "Active Applications" {
+    include app
+    measure count
+}
+
+metric digibank_annual_spend "Annual Application Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric digibank_retiring_spend "Retiring Mainframe & Legacy Spend" {
+    include * where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 500000
+        critical >= 2000000
+    }
+}
+
+metric digibank_risk_count "Enterprise Risk Scenarios" {
+    include risk_scenario
+    measure count
+}
 goal_ai_first influences goal_double_customers "Support scalability" { description "Automated support scales sustainably as the customer base doubles" }
 goal_grow_card_portfolio influences goal_double_customers "Cross-sell growth" { description "Card cross-sell expands active account relationships" }
 goal_expand_corporate_banking influences goal_double_customers "Enterprise growth" { description "Corporate banking relationships provide deposit liquidity that fuels retail expansion" }

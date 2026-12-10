@@ -16,3 +16,29 @@ layer "Strategy Layer" {
 
     kpi_onboarding_time influences goal_double_customers "Faster registration drives higher conversion rates"
 }
+
+metric neobank_app_count "Digital Banking Applications" {
+    include app
+    measure count
+}
+
+metric neobank_system_count "Core & Payment Systems" {
+    include system
+    measure count
+}
+
+metric neobank_annual_spend "Annual Platform Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric neobank_retiring_spend "Legacy Mainframe & Retiring Spend" {
+    include * where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 500000
+        critical >= 1500000
+    }
+}

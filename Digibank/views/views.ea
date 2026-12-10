@@ -188,12 +188,142 @@ views {
 
 group "System Views" {
     views {
-        dashboard enterprise_dashboard "Neo Bank Operations Dashboard" {
-            description "Executive KPI, lifecycle phase, financial cost, and tech fit scorecards across the entire governed architecture estate."
+        dashboard enterprise_dashboard "DigiBank Operations & Modernization Dashboard" {
+            description "Executive KPI, TIME modernization posture, financial spend, and tech fit scorecards across DigiBank retail, cards, mortgage, and corporate banking."
             tags ["Executive", "Dashboard", "Health", "Operations"]
             include *
             exclude where layer == "Governance & Policy"
-            auto_layout TopToBottom
+
+            headline {
+                widget h_apps "Applications" {
+                    metric digibank_app_count
+                }
+                widget h_annual_spend "Annual Spend" {
+                    metric digibank_annual_spend
+                }
+                widget h_retiring_spend "Eliminate Spend" {
+                    metric digibank_retiring_spend
+                }
+                widget h_agents "AI Agents" {
+                    include agent
+                    measure count
+                }
+            }
+
+            section operations "Operations & Modernization" {
+                widget time_dist "TIME Distribution" {
+                    builtin time_distribution
+                }
+                widget spend_by_time "Annual Spend by TIME" {
+                    include app
+                    measure sum(cost.annual)
+                    group_by time
+                    unit "$"
+                }
+                widget portfolio "Portfolio Quadrant" {
+                    builtin portfolio_quadrant
+                }
+                widget top_cost_apps "Top Cost Applications" {
+                    include app
+                    top 8 by cost.annual
+                    unit "$"
+                }
+            }
+
+            section strategy_kpis "Strategic KPIs & Capabilities" {
+                widget kpi_cards "Strategic Banking KPIs" {
+                    builtin kpi_scorecards
+                }
+                widget cap_maturity "Capability Maturity" {
+                    builtin capability_maturity
+                }
+            }
+
+            style operations {
+                columns 4
+            }
+            style spend_by_time {
+                display donut
+                span 1
+            }
+            style portfolio {
+                span 2
+                row_span 2
+            }
+            style top_cost_apps {
+                display ranked_list
+                span 2
+            }
+            style strategy_kpis {
+                columns 3
+            }
+            style kpi_cards {
+                span 2
+            }
+            style cap_maturity {
+                span 1
+            }
+        }
+
+        dashboard digibank_risk_compliance_dashboard "Risk, Security & Governance Dashboard" {
+            description "Enterprise risk scenarios, STRIDE threat landscape, vulnerability severity, AI agent oversight, and regulatory compliance readiness."
+            tags ["Dashboard", "Risk", "Security", "Compliance", "PCI-DSS", "SOX"]
+            include where layer == "Security Architecture"
+            include where layer == "Governance & Policy"
+            include agent
+            include data_object
+
+            headline {
+                widget h_risks "Risk Scenarios" {
+                    metric digibank_risk_count
+                }
+                widget h_threats "Active Threats" {
+                    include threat
+                    measure count
+                }
+                widget h_vulns "Vulnerabilities" {
+                    include vulnerability
+                    measure count
+                }
+                widget h_controls "Security Controls" {
+                    include control
+                    measure count
+                }
+            }
+
+            section risk_security "Risk & Security Posture" {
+                widget sec_posture "Security Posture Score" {
+                    builtin security_posture_score
+                }
+                widget risk_matrix "Risk Rating Matrix" {
+                    builtin risk_rating_matrix
+                }
+                widget stride_mix "STRIDE Threat Landscape" {
+                    builtin threat_landscape_stride
+                }
+                widget vuln_sev "Vulnerability Severity" {
+                    builtin vulnerability_severity
+                }
+            }
+
+            section governance_ai "Compliance & AI Governance" {
+                widget compliance_pct "Regulatory Compliance Readiness" {
+                    builtin compliance_readiness_pct
+                }
+                widget control_eff "Control Effectiveness" {
+                    builtin control_effectiveness
+                }
+                widget ai_autonomy "AI Agent Autonomy & Oversight" {
+                    builtin agent_autonomy_risk
+                }
+            }
+
+            style risk_security {
+                columns 4
+            }
+            style governance_ai {
+                columns 3
+            }
         }
 
         value_stream_map customer_onboarding_value_stream "Customer Onboarding Value Stream" {

@@ -1,171 +1,260 @@
 {
-  "schema_version": 1,
-  "view_id": "credit_card_landscape",
-  "revision": "sha256:efe53f1b132f8d3a1cada4a62e0771652ca4e4c5250c2be80a71ce305bc72e59",
-  "updated_at_utc": "2026-10-31T05:37:14.689058Z",
+  "schemaVersion": 1,
+  "viewId": "credit_card_landscape",
+  "revision": "sha256:9fce42d82b0f9fcfe205ece98194ceeed4a512140b06e11527be79e4f2f85cf0",
+  "updatedAtUtc": "2026-12-04T08:16:54.285102Z",
   "nodes": {
     "cardholder": {
       "x": 1142,
       "y": 40,
       "width": 280,
-      "height": 156
+      "height": 184
     },
     "cap_card_application_processing": {
       "x": 24,
-      "y": 247,
+      "y": 283,
       "width": 280,
-      "height": 151
+      "height": 178
     },
     "cap_card_provisioning": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 178
     },
     "cap_card_issuance_lifecycle": {
       "x": 49,
       "y": 64,
       "width": 324,
-      "height": 418
+      "height": 481,
+      "collapsed": false
     },
     "cap_card_auth_settlement": {
       "x": 24,
-      "y": 430,
+      "y": 502,
       "width": 280,
-      "height": 151
+      "height": 178
     },
     "cap_card_disputes": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 178
     },
     "cap_rewards_loyalty": {
       "x": 24,
-      "y": 247,
+      "y": 283,
       "width": 280,
-      "height": 151
+      "height": 178
     },
     "cap_card_transaction_servicing": {
       "x": 49,
-      "y": 518,
+      "y": 590,
       "width": 324,
-      "height": 601
+      "height": 700,
+      "collapsed": false
     },
     "cap_credit_card_services": {
       "x": 1142,
-      "y": 786,
+      "y": 822,
       "width": 393,
-      "height": 1139
+      "height": 1310,
+      "collapsed": false
     },
     "app_card_issuance": {
       "x": 500,
       "y": 64,
       "width": 280,
-      "height": 158
+      "height": 194
     },
     "comp_auth_rules_engine": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_card_authorization": {
       "x": 24,
-      "y": 252,
+      "y": 273.5,
       "width": 324,
-      "height": 235
+      "height": 224,
+      "collapsed": false
     },
     "app_card_rewards": {
       "x": 500,
-      "y": 441,
+      "y": 513,
       "width": 280,
-      "height": 155
+      "height": 191
     },
     "app_card_disputes": {
       "x": 500,
-      "y": 254,
+      "y": 290,
       "width": 280,
-      "height": 155
+      "height": 191
     },
     "system_credit_card": {
       "x": 40,
-      "y": 851,
+      "y": 887,
       "width": 800,
-      "height": 616
+      "height": 724,
+      "collapsed": false
     },
     "comp_ledger_api": {
-      "x": 24,
-      "y": 64,
+      "x": 22,
+      "y": 72,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "comp_ledger_db": {
-      "x": 24,
-      "y": 247,
+      "x": 22,
+      "y": 239,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_ledger_service": {
       "x": 24,
       "y": 64,
       "width": 324,
-      "height": 418
+      "height": 407,
+      "collapsed": false
     },
     "comp_account_ledger_adapter": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_deposit_accounts": {
       "x": 24,
       "y": 518,
       "width": 324,
-      "height": 235
+      "height": 224,
+      "collapsed": false
     },
     "system_core_banking": {
       "x": 1759,
-      "y": 975,
+      "y": 1096,
       "width": 368,
-      "height": 773
+      "height": 762,
+      "collapsed": false
     },
     "comp_payment_router": {
-      "x": 24,
-      "y": 64,
+      "x": 22,
+      "y": 72,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "comp_settlement_queue": {
-      "x": 24,
-      "y": 247,
+      "x": 22,
+      "y": 239,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_instant_pay": {
       "x": 24,
       "y": 64,
       "width": 324,
-      "height": 418
+      "height": 407,
+      "collapsed": false
     },
     "system_payments": {
       "x": 1152,
-      "y": 236,
+      "y": 272,
       "width": 368,
-      "height": 502
+      "height": 491,
+      "collapsed": false
     }
   },
   "edges": {
-    "app_card_authorization-triggers-app_card_disputes": {
-      "start_point": null,
-      "end_point": null,
-      "anchors": null,
-      "label_offset": {
-        "x": 73,
-        "y": 20,
+    "system_credit_card-depends_on-system_core_banking": {
+      "startPoint": {
+        "x": 859,
+        "y": 1611,
         "width": null,
         "height": null
-      }
+      },
+      "endPoint": {
+        "x": 1704,
+        "y": 1381,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 859,
+          "y": 2189,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1704,
+          "y": 2189,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_card_issuance-serves-cardholder": {
+      "startPoint": {
+        "x": 859,
+        "y": 1000,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 859,
+        "y": 136,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_card_authorization-realizes-cap_card_auth_settlement": {
+      "startPoint": {
+        "x": 225,
+        "y": 1428,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1215,
+        "y": 2009,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 223,
+          "y": 2016,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 961,
+          "y": 2012,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_instant_pay-depends_on-app_ledger_service": {
+      "startPoint": {
+        "x": 1704,
+        "y": 547,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1704,
+        "y": 1371,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
     }
   }
 }

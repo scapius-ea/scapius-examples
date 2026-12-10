@@ -163,5 +163,132 @@ workspace neo_bank "Neo Bank Enterprise Architecture" {
 
             auto_layout LeftToRight
         }
+
+        dashboard neobank_executive_dashboard "Neo Bank Executive Dashboard" {
+            description "Core banking modernization, application portfolio TIME posture, cloud vs mainframe spend, and onboarding KPIs."
+            tags ["Dashboard", "Executive", "Modernization", "FinOps"]
+            include *
+
+            headline {
+                widget h_apps "Applications" {
+                    metric neobank_app_count
+                }
+                widget h_systems "Core Systems" {
+                    metric neobank_system_count
+                }
+                widget h_spend "Annual App Spend" {
+                    metric neobank_annual_spend
+                }
+                widget h_retiring "Retiring Spend" {
+                    metric neobank_retiring_spend
+                }
+            }
+
+            section modernization "Modernization & Portfolio" {
+                widget time_dist "TIME Distribution" {
+                    builtin time_distribution
+                }
+                widget cost_by_layer "Cost by Layer" {
+                    builtin cost_rollup_by_layer
+                }
+                widget portfolio "Portfolio Quadrant" {
+                    builtin portfolio_quadrant
+                }
+                widget top_cost_apps "Top Cost Applications" {
+                    include app
+                    top 6 by cost.annual
+                    unit "$"
+                }
+            }
+
+            section strategy_capabilities "Strategy, Capabilities & Dependencies" {
+                widget kpi_cards "Strategic KPIs" {
+                    builtin kpi_scorecards
+                }
+                widget cap_maturity "Capability Maturity" {
+                    builtin capability_maturity
+                }
+                widget dep_conc "Dependency Concentration" {
+                    builtin dependency_concentration
+                }
+            }
+
+            style modernization {
+                columns 4
+            }
+            style portfolio {
+                span 2
+                row_span 2
+            }
+            style top_cost_apps {
+                display ranked_list
+                span 2
+            }
+            style strategy_capabilities {
+                columns 3
+            }
+        }
+
+        dashboard neobank_security_compliance_dashboard "Security, AI & Compliance Dashboard" {
+            description "STRIDE threat posture, unmitigated vulnerabilities, PCI-DSS/SOX compliance readiness, and AI agent governance."
+            tags ["Dashboard", "Security", "Compliance", "AI", "PCI-DSS", "SOX"]
+            include where layer == "Security Architecture"
+            include where layer == "Governance & Policy"
+            include agent
+            include data_object
+
+            headline {
+                widget h_threats "Active Threats" {
+                    include threat
+                    measure count
+                }
+                widget h_vulns "Vulnerabilities" {
+                    include vulnerability
+                    measure count
+                }
+                widget h_controls "Security Controls" {
+                    include control
+                    measure count
+                }
+                widget h_agents "AI Agents" {
+                    include agent
+                    measure count
+                }
+            }
+
+            section security_posture "Security & Threat Posture" {
+                widget sec_posture "Security Posture Score" {
+                    builtin security_posture_score
+                }
+                widget stride_mix "STRIDE Threat Landscape" {
+                    builtin threat_landscape_stride
+                }
+                widget vuln_sev "Vulnerability Severity" {
+                    builtin vulnerability_severity
+                }
+                widget mitigation "Mitigation Status" {
+                    builtin mitigation_status
+                }
+            }
+
+            section governance_ai "Compliance & AI Governance" {
+                widget compliance_pct "Regulatory Compliance Readiness" {
+                    builtin compliance_readiness_pct
+                }
+                widget ai_autonomy "AI Agent Autonomy & Oversight" {
+                    builtin agent_autonomy_risk
+                }
+                widget data_exposure "Sensitive Data Exposure" {
+                    builtin data_exposure_risk_ranked
+                }
+            }
+
+            style security_posture {
+                columns 4
+            }
+            style governance_ai {
+                columns 3
+            }
+        }
     }
 }

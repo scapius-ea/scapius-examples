@@ -108,3 +108,29 @@ layer "Strategy Layer" {
     kpi_life_quote_to_bind_time influences goal_zero_exam_life_expansion "Accelerated time-to-bind maximizes digital customer acquisition"
     kpi_health_preauth_turnaround influences goal_claims_stp_dominance "Rapid automated pre-authorization unblocks clinical claim processing"
 }
+
+metric aura_active_app_count "Insurance Applications" {
+    include app
+    measure count
+}
+
+metric aura_total_annual_spend "Annual Technology Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric aura_retiring_spend "Retiring Gateway & Legacy Spend" {
+    include app where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 100000
+        critical >= 500000
+    }
+}
+
+metric aura_ai_agent_count "Claims & Underwriting AI Agents" {
+    include agent
+    measure count
+}

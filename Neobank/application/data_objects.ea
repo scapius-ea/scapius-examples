@@ -6,7 +6,6 @@ layer "Application Architecture" {
         pii true
         phi false
         security {
-            confidentiality "Critical"
             integrity "Critical"
             availability "Critical"
         }

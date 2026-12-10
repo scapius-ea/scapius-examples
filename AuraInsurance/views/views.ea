@@ -221,4 +221,156 @@ views {
 
         auto_layout LeftToRight
     }
+
+    // ========================================================
+    // 13. Insurance Portfolio & FinOps Executive Dashboard
+    // ========================================================
+    dashboard aura_executive_dashboard "Insurance Portfolio & FinOps Dashboard" {
+        description "Executive portfolio spend, TIME modernization posture, strategic KPIs, and capability maturity across Auto, Health, and Life lines."
+        tags ["Dashboard", "FinOps", "Executive", "Portfolio"]
+        include *
+
+        headline {
+            widget h_apps "Applications" {
+                metric aura_active_app_count
+            }
+            widget h_spend "Annual Tech Spend" {
+                metric aura_total_annual_spend
+            }
+            widget h_retiring "Retiring Legacy Spend" {
+                metric aura_retiring_spend
+            }
+            widget h_agents "AI Agent Fleet" {
+                metric aura_ai_agent_count
+            }
+        }
+
+        section finops "Spend, Modernization & Portfolio" {
+            widget spend_by_time "Annual Spend by TIME" {
+                include app
+                measure sum(cost.annual)
+                group_by time
+                unit "$"
+            }
+            widget cost_by_layer "Annual Cost by Layer" {
+                builtin cost_rollup_by_layer
+            }
+            widget portfolio "Application Portfolio Quadrant" {
+                builtin portfolio_quadrant
+            }
+            widget top_cost_apps "Top Cost Applications" {
+                include app
+                top 6 by cost.annual
+                unit "$"
+            }
+        }
+
+        section strategy_kpis "Strategic KPIs & Capabilities" {
+            widget kpi_cards "Strategic Insurance KPIs" {
+                builtin kpi_scorecards
+            }
+            widget cap_maturity "Capability Maturity" {
+                builtin capability_maturity
+            }
+        }
+
+        style finops {
+            columns 4
+        }
+        style spend_by_time {
+            display donut
+            span 1
+        }
+        style cost_by_layer {
+            span 1
+        }
+        style portfolio {
+            span 2
+            row_span 2
+        }
+        style top_cost_apps {
+            display ranked_list
+            span 2
+        }
+        style strategy_kpis {
+            columns 3
+        }
+        style kpi_cards {
+            span 2
+        }
+        style cap_maturity {
+            span 1
+        }
+    }
+
+    // ========================================================
+    // 14. Claims AI Fleet & Zero-Trust Security Dashboard
+    // ========================================================
+    dashboard aura_claims_ai_security_dashboard "Claims AI & Security Posture Dashboard" {
+        description "AI agent fleet autonomy, annual inference spend, STRIDE threat landscape, PHI/PII exposure, and regulatory compliance readiness."
+        tags ["Dashboard", "AI", "Security", "HIPAA", "PCI-DSS"]
+        include agent
+        include where layer == "Security Architecture"
+        include where layer == "Governance & Policy"
+        include data_object
+
+        headline {
+            widget h_ai_fleet "AI Agents" {
+                include agent
+                measure count
+            }
+            widget h_threats "Active Threats" {
+                include threat
+                measure count
+            }
+            widget h_vulns "Open Vulnerabilities" {
+                include vulnerability
+                measure count
+            }
+            widget h_controls "Security Controls" {
+                include control
+                measure count
+            }
+        }
+
+        section ai_fleet "AI Agent Fleet & Inference Spend" {
+            widget agent_autonomy "AI Autonomy & Oversight" {
+                builtin agent_autonomy_risk
+            }
+            widget agent_spend "Annual Spend by AI Agent" {
+                include agent
+                top 6 by cost.annual
+                unit "$"
+            }
+        }
+
+        section security_compliance "Zero Trust, Threats & Compliance" {
+            widget sec_posture "Security Posture Score" {
+                builtin security_posture_score
+            }
+            widget stride_mix "STRIDE Threat Landscape" {
+                builtin threat_landscape_stride
+            }
+            widget compliance_pct "Regulatory Compliance Readiness" {
+                builtin compliance_readiness_pct
+            }
+            widget phi_pii_exposure "Sensitive Data Exposure Risk" {
+                builtin data_exposure_risk_ranked
+            }
+        }
+
+        style ai_fleet {
+            columns 2
+        }
+        style agent_spend {
+            display bar
+            span 1
+        }
+        style security_compliance {
+            columns 4
+        }
+        style phi_pii_exposure {
+            span 2
+        }
+    }
 }

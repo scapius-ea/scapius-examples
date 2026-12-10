@@ -4,6 +4,7 @@ layer "Application Architecture" {
         description "Prospective and active personal banking customers accessing NeoBank digital channels"
         role "Customer"
         is_external true
+        attr customer "type"
     }
 
     system system_core_banking "Core Banking Platform" {
