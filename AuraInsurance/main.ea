@@ -8,6 +8,13 @@ workspace aura_insurance "Aura Digital Insurance Enterprise Architecture" {
     // View definitions are modularized inside views/views.ea.
     // Visual theme rules are centralized in default.theme.
 
+    types {
+        attr_type target_date "date"
+        attr_type reporting_frequency "enum" {
+            values ["Weekly", "Monthly", "Monthly Statutory", "Quarterly", "Annually"]
+        }
+    }
+
     styles {
         theme "material"
 
