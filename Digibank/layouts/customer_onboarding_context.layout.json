@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "viewId": "customer_onboarding_context",
-  "revision": "sha256:d480d615a5ff7ea97333bd49ac0653acfb88ad90755fbbfe06de645110941e47",
-  "updatedAtUtc": "2026-12-04T09:09:23.523035Z",
+  "revision": "sha256:e5ef7d658402615585998714c23da52a9b2955ab9032331f5117afafc5d9bf76",
+  "updatedAtUtc": "2026-12-15T08:20:01.99652Z",
   "nodes": {
     "cap_identity_verification": {
       "x": 24,
@@ -11,7 +11,7 @@
       "height": 178
     },
     "cap_account_provisioning": {
-      "x": 336,
+      "x": 352,
       "y": 64,
       "width": 280,
       "height": 178
@@ -19,26 +19,26 @@
     "cap_onboarding": {
       "x": 24,
       "y": 64,
-      "width": 636,
+      "width": 652,
       "height": 262,
       "collapsed": false
     },
     "cap_customer_service": {
-      "x": 313,
-      "y": 1393,
-      "width": 680,
+      "x": 325,
+      "y": 1633,
+      "width": 696,
       "height": 346,
       "collapsed": false
     },
     "customer": {
-      "x": 793,
-      "y": 367,
+      "x": 836,
+      "y": 427,
       "width": 280,
       "height": 184
     },
     "proc_onboarding": {
-      "x": 410,
-      "y": 695,
+      "x": 427,
+      "y": 815,
       "width": 280,
       "height": 187
     },
@@ -56,8 +56,8 @@
       "collapsed": false
     },
     "system_core_banking": {
-      "x": 1041,
-      "y": 1393,
+      "x": 1089,
+      "y": 1633,
       "width": 368,
       "height": 308,
       "collapsed": false
@@ -69,39 +69,39 @@
       "height": 140
     },
     "comp_local_wallet_cache": {
-      "x": 336,
+      "x": 352,
       "y": 64,
       "width": 280,
       "height": 140
     },
     "app_mobile_banking": {
-      "x": 696,
-      "y": 1024,
-      "width": 636,
+      "x": 734,
+      "y": 1204,
+      "width": 652,
       "height": 224,
       "collapsed": false
     },
     "agent_support_bot": {
-      "x": 703,
+      "x": 735,
       "y": 40,
       "width": 280,
       "height": 191
     },
     "goal_reduce_onboarding": {
       "x": 87,
-      "y": 1024,
+      "y": 1204,
       "width": 280,
       "height": 187
     },
     "kpi_onboarding_time": {
       "x": 40,
-      "y": 687,
+      "y": 807,
       "width": 280,
       "height": 201
     },
     "onboardingNote": {
-      "x": 720,
-      "y": 695,
+      "x": 737,
+      "y": 815,
       "width": 340,
       "height": 136
     }

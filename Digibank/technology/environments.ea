@@ -39,6 +39,7 @@ layer "Technology Architecture" {
                 owner "Ledger Infrastructure Team"
                 provider "IBM"
                 time Eliminate
+                cost 650000 year
                 attr os "z/OS"
                 attr ip_address "192.168.12.80"
                 risk "Low"

@@ -100,7 +100,7 @@ layer "Strategy Layer" {
         owner "VP Corporate Banking"
         target_value 1500000000
         current_value 920000000
-        unit "USD"
+        unit "$"
         trend Up
     }
 }
@@ -124,8 +124,11 @@ metric digibank_app_count "Active Applications" {
     measure count
 }
 
-metric digibank_annual_spend "Annual Application Spend" {
-    include app
+metric digibank_annual_spend "Annual Platform Spend" {
+    include system
+    include agent
+    include infrastructure
+    include control
     measure sum(cost.annual)
     unit "$"
 }

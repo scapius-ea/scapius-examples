@@ -12,6 +12,7 @@ layer "Application Architecture" {
             tier "Tier-2"
             deployment_model "SaaS"
             time Invest
+            attr aws:s3 "bucket1"
             attr vendor:name "SAP S/4HANA Cloud"
             attr aws:region "us-east-1"
             attr aws:account "finance-prod-001"

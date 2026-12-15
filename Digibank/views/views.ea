@@ -203,6 +203,7 @@ group "System Views" {
                 }
                 widget h_retiring_spend "Eliminate Spend" {
                     metric digibank_retiring_spend
+                    hide_when_empty true
                 }
                 widget h_agents "AI Agents" {
                     include agent
@@ -215,7 +216,8 @@ group "System Views" {
                     builtin time_distribution
                 }
                 widget spend_by_time "Annual Spend by TIME" {
-                    include app
+                    include system
+                    include agent
                     measure sum(cost.annual)
                     group_by time
                     unit "$"
@@ -223,10 +225,12 @@ group "System Views" {
                 widget portfolio "Portfolio Quadrant" {
                     builtin portfolio_quadrant
                 }
-                widget top_cost_apps "Top Cost Applications" {
-                    include app
+                widget top_cost_apps "Top Cost Platforms" {
+                    include system
+                    include agent
                     top 8 by cost.annual
                     unit "$"
+                    hide_when_empty true
                 }
             }
 
@@ -351,7 +355,6 @@ group "System Views" {
             include system_payments
             include app_instant_pay
             include app_ledger_service
-            include app_shadow_expense_tracker
             include_verb migrates_to
         }
 

@@ -1,390 +1,408 @@
 {
-  "schema_version": 1,
-  "view_id": "technology_footprint",
-  "revision": "sha256:5ac8920f361a824ec3a432774ceede5cad0bb45e8c119d8e54b722fd53f8207c",
-  "updated_at_utc": "2026-10-28T08:15:24.766236Z",
+  "schemaVersion": 1,
+  "viewId": "technology_footprint",
+  "revision": "sha256:f256a048dcab8b04b7a91bed0bf4740dd388e5792c694539811f787c90f9c8a2",
+  "updatedAtUtc": "2026-12-15T08:16:28.618496Z",
   "nodes": {
     "inf_aws_eks": {
-      "x": 20,
-      "y": 163,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 70,
+      "width": 280,
+      "height": 178
     },
     "env_aws_prod": {
-      "x": 1077,
-      "y": 1827,
-      "width": 380,
-      "height": 279
+      "x": 1338,
+      "y": 2323,
+      "width": 324,
+      "height": 268,
+      "collapsed": false
     },
     "inf_ibm_z16": {
-      "x": 3921,
-      "y": 1597,
+      "x": 4048,
+      "y": 974,
       "width": 280,
-      "height": 96
+      "height": 178
     },
     "env_saas_vendor": {
       "x": 40,
-      "y": 3424,
+      "y": 5556,
       "width": 280,
-      "height": 96
+      "height": 197
     },
     "inf_staging_eks": {
-      "x": 20,
+      "x": 24,
       "y": 64,
       "width": 280,
-      "height": 96
+      "height": 178
     },
     "env_staging": {
-      "x": 2980,
-      "y": 1591,
-      "width": 428,
-      "height": 180
+      "x": 3041,
+      "y": 1416,
+      "width": 324,
+      "height": 262,
+      "collapsed": false
     },
     "inf_dev_sandbox_compute": {
-      "x": 20,
+      "x": 24,
       "y": 64,
-      "width": 324,
-      "height": 96
+      "width": 280,
+      "height": 178
     },
     "env_dev_sandbox": {
-      "x": 1273,
-      "y": 3700,
-      "width": 372,
-      "height": 180
+      "x": 1378,
+      "y": 4034,
+      "width": 324,
+      "height": 262,
+      "collapsed": false
     },
     "app_card_issuance": {
-      "x": 20,
-      "y": 180,
+      "x": 24,
+      "y": 64,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "app_card_authorization": {
-      "x": 20,
-      "y": 64,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 306,
+      "width": 280,
+      "height": 194
     },
     "app_card_rewards": {
-      "x": 20,
-      "y": 297,
+      "x": 24,
+      "y": 548,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_card_disputes": {
       "x": 484,
-      "y": 80,
-      "width": 340,
-      "height": 96
+      "y": 341,
+      "width": 280,
+      "height": 187
     },
     "system_credit_card": {
-      "x": 2461,
-      "y": 1879,
-      "width": 844,
-      "height": 413
+      "x": 2567,
+      "y": 1742,
+      "width": 784,
+      "height": 755,
+      "collapsed": false
     },
     "app_ledger_service": {
-      "x": 20,
+      "x": 24,
       "y": 64,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "app_deposit_accounts": {
-      "x": 20,
-      "y": 180,
+      "x": 24,
+      "y": 306,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "system_core_banking": {
-      "x": 4869,
-      "y": 4246,
-      "width": 320,
-      "height": 296
+      "x": 5036,
+      "y": 2780,
+      "width": 324,
+      "height": 520,
+      "collapsed": false
     },
     "system_core_banking_cloud": {
-      "x": 5440,
-      "y": 4296,
-      "width": 300,
-      "height": 96
+      "x": 5675,
+      "y": 1285,
+      "width": 280,
+      "height": 195
     },
     "app_instant_pay": {
-      "x": 20,
+      "x": 24,
       "y": 64,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "system_payments": {
-      "x": 3874,
-      "y": 1733,
-      "width": 320,
-      "height": 180
+      "x": 4000,
+      "y": 1337,
+      "width": 324,
+      "height": 278,
+      "collapsed": false
     },
     "app_aml_monitor": {
-      "x": 120,
-      "y": 264,
+      "x": 24,
+      "y": 310,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_sanctions_screening": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 75,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_sar_filing": {
-      "x": 432,
-      "y": 64,
-      "width": 340,
-      "height": 96
+      "x": 505,
+      "y": 238,
+      "width": 280,
+      "height": 187
     },
     "system_compliance": {
-      "x": 2470,
-      "y": 357,
-      "width": 840,
-      "height": 412
+      "x": 2560,
+      "y": 89,
+      "width": 805,
+      "height": 517,
+      "collapsed": false
     },
     "app_mobile_banking": {
-      "x": 3884,
-      "y": 2728,
+      "x": 4012,
+      "y": 4189,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "agent_support_bot": {
-      "x": 2461,
-      "y": 3726,
+      "x": 2560,
+      "y": 4042,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "agent_fraud_detective": {
-      "x": 3641,
-      "y": 528,
-      "width": 340,
-      "height": 96
+      "x": 4000,
+      "y": 504,
+      "width": 280,
+      "height": 187
     },
     "app_mortgage_origination": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 323,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "app_underwriting_engine": {
-      "x": 20,
-      "y": 180,
-      "width": 292,
-      "height": 96
+      "x": 24,
+      "y": 88,
+      "width": 280,
+      "height": 187
     },
     "app_mortgage_servicing": {
-      "x": 471,
-      "y": 196,
+      "x": 519,
+      "y": 119,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "system_mortgage": {
-      "x": 858,
-      "y": 4256,
-      "width": 771,
-      "height": 312
+      "x": 883,
+      "y": 6260,
+      "width": 864,
+      "height": 537,
+      "collapsed": false
     },
     "app_gl_reporting": {
-      "x": 20,
-      "y": 64,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 299,
+      "width": 280,
+      "height": 194
     },
     "app_apar": {
-      "x": 20,
-      "y": 180,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 187
     },
     "system_finance_erp": {
-      "x": 853,
-      "y": 1491,
-      "width": 444,
-      "height": 296
+      "x": 883,
+      "y": 6848,
+      "width": 324,
+      "height": 513,
+      "collapsed": false
     },
     "app_nostro_recon": {
-      "x": 20,
+      "x": 24,
       "y": 64,
-      "width": 340,
-      "height": 96
+      "width": 280,
+      "height": 187
     },
     "app_exception_mgmt": {
-      "x": 20,
-      "y": 180,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 299,
+      "width": 280,
+      "height": 187
     },
     "system_reconciliation": {
-      "x": 2614,
-      "y": 2400,
-      "width": 428,
-      "height": 296
+      "x": 2720,
+      "y": 2572,
+      "width": 324,
+      "height": 506,
+      "collapsed": false
     },
     "app_employee_onboarding_sys": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 299,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_payroll": {
-      "x": 20,
-      "y": 180,
-      "width": 292,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 187
     },
     "system_hris": {
-      "x": 853,
-      "y": 2691,
-      "width": 396,
-      "height": 296
+      "x": 883,
+      "y": 1213,
+      "width": 324,
+      "height": 506,
+      "collapsed": false
     },
     "app_reg_filings": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 299,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_policy_mgmt": {
-      "x": 20,
-      "y": 180,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 187
     },
     "system_regulatory_reporting": {
-      "x": 2461,
-      "y": 803,
-      "width": 380,
-      "height": 296
+      "x": 2560,
+      "y": 758,
+      "width": 324,
+      "height": 506,
+      "collapsed": false
     },
     "app_consent_mgmt": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 306,
       "width": 280,
-      "height": 96
+      "height": 194
     },
     "app_dsr_mgmt": {
-      "x": 20,
-      "y": 180,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 194
     },
     "system_privacy_management": {
-      "x": 853,
-      "y": 3920,
-      "width": 476,
-      "height": 296
+      "x": 883,
+      "y": 629,
+      "width": 324,
+      "height": 520,
+      "collapsed": false
     },
     "app_campaign_manager": {
-      "x": 20,
-      "y": 64,
+      "x": 24,
+      "y": 299,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_ad_tech": {
-      "x": 20,
-      "y": 180,
+      "x": 24,
+      "y": 64,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "system_marketing_cloud": {
-      "x": 1008,
-      "y": 3027,
-      "width": 372,
-      "height": 296
+      "x": 1048,
+      "y": 4511,
+      "width": 324,
+      "height": 506,
+      "collapsed": false
     },
     "app_segmentation": {
-      "x": 20,
+      "x": 24,
       "y": 64,
-      "width": 340,
-      "height": 96
+      "width": 280,
+      "height": 187
     },
     "app_attribution": {
-      "x": 20,
-      "y": 180,
-      "width": 308,
-      "height": 96
+      "x": 24,
+      "y": 299,
+      "width": 280,
+      "height": 187
     },
     "system_cdp": {
-      "x": 2553,
-      "y": 2736,
-      "width": 380,
-      "height": 296
+      "x": 2656,
+      "y": 4727,
+      "width": 324,
+      "height": 506,
+      "collapsed": false
     },
     "app_cms": {
-      "x": 20,
-      "y": 64,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 306,
+      "width": 280,
+      "height": 194
     },
     "app_social_media": {
-      "x": 20,
-      "y": 180,
-      "width": 284,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 194
     },
     "system_brand_cms": {
-      "x": 853,
-      "y": 40,
-      "width": 404,
-      "height": 296
+      "x": 883,
+      "y": 5081,
+      "width": 324,
+      "height": 520,
+      "collapsed": false
     },
     "app_business_account_mgmt": {
-      "x": 20,
-      "y": 64,
-      "width": 340,
-      "height": 96
+      "x": 24,
+      "y": 299,
+      "width": 280,
+      "height": 187
     },
     "app_cash_management": {
-      "x": 96,
-      "y": 240,
-      "width": 324,
-      "height": 96
+      "x": 24,
+      "y": 534,
+      "width": 280,
+      "height": 194
     },
     "app_trade_finance": {
-      "x": 576,
-      "y": 288,
-      "width": 308,
-      "height": 96
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 187
     },
     "system_corporate_banking": {
-      "x": 2576,
-      "y": 1139,
-      "width": 912,
-      "height": 412
+      "x": 2680,
+      "y": 3142,
+      "width": 324,
+      "height": 748,
+      "collapsed": false
     },
     "app_ivr": {
-      "x": 20,
+      "x": 24,
       "y": 64,
-      "width": 324,
-      "height": 96
+      "width": 280,
+      "height": 194
     },
     "app_ticketing": {
-      "x": 489,
-      "y": 80,
+      "x": 505,
+      "y": 99,
       "width": 280,
-      "height": 96
+      "height": 187
     },
     "app_knowledge_base": {
-      "x": 20,
-      "y": 181,
-      "width": 308,
-      "height": 96
+      "x": 24,
+      "y": 306,
+      "width": 280,
+      "height": 194
     },
     "system_contact_center": {
-      "x": 853,
-      "y": 3363,
-      "width": 789,
-      "height": 297
+      "x": 887,
+      "y": 5665,
+      "width": 805,
+      "height": 520,
+      "collapsed": false
     }
   },
   "edges": {
-    "env_saas_vendor-hosts-app_gl_reporting": {
-      "start_point": null,
-      "end_point": null,
+    "env_aws_prod-hosts-app_mobile_banking": {
+      "startPoint": null,
+      "endPoint": null,
       "anchors": null,
-      "label_offset": {
-        "x": -123,
-        "y": -406,
+      "labelOffset": {
+        "x": 25,
+        "y": 1,
         "width": null,
         "height": null
       }
