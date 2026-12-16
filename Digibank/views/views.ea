@@ -216,8 +216,10 @@ group "System Views" {
                     builtin time_distribution
                 }
                 widget spend_by_time "Annual Spend by TIME" {
-                    include system
-                    include agent
+                    include system, 
+                            agent,
+                            infrastructure,
+                            control
                     measure sum(cost.annual)
                     group_by time
                     unit "$"
@@ -228,7 +230,9 @@ group "System Views" {
                 widget top_cost_apps "Top Cost Platforms" {
                     include system
                     include agent
-                    top 8 by cost.annual
+                    include infrastructure
+                    include control
+                    top 5 by cost.annual
                     unit "$"
                     hide_when_empty true
                 }
@@ -248,24 +252,32 @@ group "System Views" {
             }
             style spend_by_time {
                 display donut
-                span 1
+                col_span 1
             }
             style portfolio {
-                span 2
-                row_span 2
+              col_span 2
+              row_span 2
             }
+            style time_dist {
+              col_span 2
+            }
+
+            style spend_by_time {
+              col_span 2
+            }
+           
             style top_cost_apps {
                 display ranked_list
-                span 2
+                col_span 2
             }
             style strategy_kpis {
                 columns 3
             }
             style kpi_cards {
-                span 2
+                col_span 2
             }
             style cap_maturity {
-                span 1
+                col_span 1
             }
         }
 
@@ -274,6 +286,7 @@ group "System Views" {
             tags ["Dashboard", "Risk", "Security", "Compliance", "PCI-DSS", "SOX"]
             include where layer == "Security Architecture"
             include where layer == "Governance & Policy"
+            include vulnerability
             include agent
             include data_object
 

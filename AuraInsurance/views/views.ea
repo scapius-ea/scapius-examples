@@ -279,27 +279,27 @@ views {
         }
         style spend_by_time {
             display donut
-            span 1
+            col_span 1
         }
         style cost_by_layer {
-            span 1
+            col_span 1
         }
         style portfolio {
-            span 2
+            col_span 2
             row_span 2
         }
         style top_cost_apps {
             display ranked_list
-            span 2
+            col_span 2
         }
         style strategy_kpis {
             columns 3
         }
         style kpi_cards {
-            span 2
+            col_span 2
         }
         style cap_maturity {
-            span 1
+            col_span 1
         }
     }
 
@@ -364,13 +364,13 @@ views {
         }
         style agent_spend {
             display bar
-            span 1
+            col_span 1
         }
         style security_compliance {
             columns 4
         }
         style phi_pii_exposure {
-            span 2
+            col_span 2
         }
     }
 }

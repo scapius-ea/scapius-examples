@@ -1,194 +1,206 @@
 {
-  "schema_version": 1,
-  "view_id": "enterprise_support_functions",
-  "revision": "sha256:8b6dca01ad321d79de676c9a6172324d3cd2ec39b23de4425570076a19350c51",
-  "updated_at_utc": "2026-10-31T05:04:48.874665Z",
+  "schemaVersion": 1,
+  "viewId": "enterprise_support_functions",
+  "revision": "sha256:ed991196c025954dbf885d48a7deb67ab1a28965cee7f53da88f22582e9a78bd",
+  "updatedAtUtc": "2026-12-16T07:53:01.55354Z",
   "nodes": {
     "comp_report_builder": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_gl_reporting": {
       "x": 24,
       "y": 64,
       "width": 324,
-      "height": 235
+      "height": 224,
+      "collapsed": false
     },
     "app_apar": {
       "x": 48,
-      "y": 335,
+      "y": 340,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_finance_erp": {
-      "x": 241,
+      "x": 257,
       "y": 40,
       "width": 368,
-      "height": 510
+      "height": 547,
+      "collapsed": false
     },
     "comp_matching_engine": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 151
+      "height": 140
     },
     "app_nostro_recon": {
       "x": 24,
       "y": 64,
       "width": 324,
-      "height": 235
+      "height": 224,
+      "collapsed": false
     },
     "app_exception_mgmt": {
       "x": 48,
-      "y": 335,
+      "y": 340,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_reconciliation": {
-      "x": 241,
-      "y": 594,
+      "x": 257,
+      "y": 651,
       "width": 368,
-      "height": 510
+      "height": 547,
+      "collapsed": false
     },
     "app_employee_onboarding_sys": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "app_payroll": {
       "x": 24,
-      "y": 251,
+      "y": 299,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_hris": {
-      "x": 265,
-      "y": 1148,
+      "x": 281,
+      "y": 1262,
       "width": 324,
-      "height": 426
+      "height": 506,
+      "collapsed": false
     },
     "app_reg_filings": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "app_policy_mgmt": {
       "x": 24,
-      "y": 251,
+      "y": 299,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_regulatory_reporting": {
-      "x": 265,
-      "y": 1618,
+      "x": 281,
+      "y": 1832,
       "width": 324,
-      "height": 426
+      "height": 506,
+      "collapsed": false
     },
     "app_consent_mgmt": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "app_dsr_mgmt": {
       "x": 24,
-      "y": 252,
+      "y": 306,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "system_privacy_management": {
-      "x": 265,
-      "y": 2088,
+      "x": 281,
+      "y": 2402,
       "width": 324,
-      "height": 428
+      "height": 520,
+      "collapsed": false
     },
     "comp_email_engine": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 169
+      "height": 140
     },
     "app_campaign_manager": {
       "x": 24,
       "y": 64,
       "width": 324,
-      "height": 253
+      "height": 224,
+      "collapsed": false
     },
     "app_ad_tech": {
       "x": 48,
-      "y": 353,
+      "y": 340,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_marketing_cloud": {
-      "x": 441,
-      "y": 2560,
+      "x": 473,
+      "y": 2986,
       "width": 368,
-      "height": 528
+      "height": 547,
+      "collapsed": false
     },
     "app_segmentation": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "app_attribution": {
       "x": 24,
-      "y": 251,
+      "y": 299,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "system_cdp": {
-      "x": 1070,
-      "y": 3108,
+      "x": 1162,
+      "y": 3597,
       "width": 324,
-      "height": 426
+      "height": 506,
+      "collapsed": false
     },
     "app_cms": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "app_social_media": {
       "x": 24,
-      "y": 252,
+      "y": 306,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "system_brand_cms": {
-      "x": 265,
-      "y": 3132,
+      "x": 281,
+      "y": 3597,
       "width": 324,
-      "height": 428
+      "height": 520,
+      "collapsed": false
     },
     "app_ivr": {
       "x": 24,
-      "y": 252,
+      "y": 306,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "app_ticketing": {
-      "x": 473,
-      "y": 253,
+      "x": 505,
+      "y": 310,
       "width": 280,
-      "height": 155
+      "height": 187
     },
     "app_knowledge_base": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 156
+      "height": 194
     },
     "system_contact_center": {
       "x": 40,
-      "y": 3604,
-      "width": 773,
-      "height": 428
+      "y": 4181,
+      "width": 805,
+      "height": 520,
+      "collapsed": false
     }
   },
   "edges": {}

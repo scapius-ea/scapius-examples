@@ -217,12 +217,12 @@ workspace neo_bank "Neo Bank Enterprise Architecture" {
                 columns 4
             }
             style portfolio {
-                span 2
+                col_span 2
                 row_span 2
             }
             style top_cost_apps {
                 display ranked_list
-                span 2
+                col_span 2
             }
             style strategy_capabilities {
                 columns 3
