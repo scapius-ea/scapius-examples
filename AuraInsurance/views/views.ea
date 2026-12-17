@@ -131,6 +131,8 @@ views {
         include app_auto_claims_engine
         include app_telematics_stream_ingestor
         include app_instant_disbursement_gateway
+        include control_azure_keyvault_hsm
+        include control_hardware_pki_signature
 
         auto_layout LeftToRight
     }
@@ -164,6 +166,13 @@ views {
         include app_auto_claims_engine
         include agent_auto_claims_stp_adjuster
         include app_instant_disbursement_gateway
+        include cap_cep_realtime_events
+        include cap_instant_fnol_intake
+        include cap_vision_damage_assessment
+        include cap_fraud_detection
+        include cap_instant_disbursement
+        include kpi_claims_stp_rate
+        include kpi_fnol_to_payout_speed
 
         auto_layout LeftToRight
     }
@@ -179,6 +188,11 @@ views {
         include proc_clinical_preauthorization
         include app_health_claims_adjudicator
         include agent_clinical_preauth_reviewer
+        include cap_health_benefit_design
+        include cap_health_claims_adjudication
+        include cap_clinical_preauthorization
+        include cap_instant_disbursement
+        include kpi_health_preauth_turnaround
 
         auto_layout LeftToRight
     }
@@ -194,6 +208,10 @@ views {
         include proc_accelerated_life_underwriting
         include app_life_underwriting_engine
         include agent_life_risk_assessor
+        include cap_crm_customer360
+        include cap_master_data_mgmt
+        include cap_accelerated_life_uw
+        include kpi_life_quote_to_bind_time
 
         auto_layout LeftToRight
     }

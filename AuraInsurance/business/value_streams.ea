@@ -105,12 +105,24 @@ layer "Business Architecture" {
     // Value Stream Realizations
     proc_instant_car_fnol realizes vs_connected_car_claims "Delivers touchless collision FNOL intake stage"
     agent_auto_claims_stp_adjuster realizes stage_car_instant_payout "Approves touchless claim settlement"
+    cap_cep_realtime_events realizes stage_car_crash_detection "Detects vehicle crash telemetry signals"
+    cap_instant_fnol_intake realizes stage_car_instant_fnol "Captures multimodal collision intake"
+    cap_vision_damage_assessment realizes stage_car_vision_damage "Appraises vehicle damage via computer vision"
+    cap_fraud_detection realizes stage_car_fraud_check "Screens claims for fraud rings and anomalies"
+    cap_instant_disbursement realizes stage_car_instant_payout "Executes real-time claim payout"
 
     proc_clinical_preauthorization realizes vs_health_clinical_claim "Evaluates automated clinical rules"
     agent_clinical_preauth_reviewer realizes stage_health_adjudication "Assists clinical review of contested claims"
+    cap_health_benefit_design realizes stage_health_intake "Validates provider network and plan rules"
+    cap_health_claims_adjudication realizes stage_health_eligibility "Verifies member eligibility and accumulators"
+    cap_clinical_preauthorization realizes stage_health_adjudication "Evaluates ICD-10/CPT medical necessity"
+    cap_instant_disbursement realizes stage_health_settlement "Settles provider EOB and ACH payout"
 
     proc_accelerated_life_underwriting realizes vs_accelerated_life_issuance "Executes instant digital life underwriting"
     agent_life_risk_assessor realizes stage_life_risk_decision "Assesses applicant mortality risk"
+    cap_crm_customer360 realizes stage_life_app_intake "Verifies applicant profile and digital consent"
+    cap_master_data_mgmt realizes stage_life_ehr_pull "Structures member EHR and pharmacy records"
+    cap_accelerated_life_uw realizes stage_life_risk_decision "Scores accelerated mortality risk"
 
     // Application support for value stream processes
     app_auto_claims_engine serves proc_instant_car_fnol "Powers automated collision intake and scoring"

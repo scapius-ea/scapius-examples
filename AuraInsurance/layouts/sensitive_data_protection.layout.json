@@ -1,9 +1,21 @@
 {
-  "schema_version": 1,
-  "view_id": "sensitive_data_protection",
-  "revision": "sha256:5ba1db276e249194f75883c23d13d8473b4aa67d3c4d2c3becf0d51d56ae7a8d",
-  "updated_at_utc": "2026-11-06T06:18:18.36331Z",
+  "schemaVersion": 1,
+  "viewId": "sensitive_data_protection",
+  "revision": "sha256:d414e3daf827fac6c3eb8f9a001885046e49eb5c12930ef99283b785c10aae46",
+  "updatedAtUtc": "2026-12-17T02:51:38.803046Z",
   "nodes": {
+    "control_azure_keyvault_hsm": {
+      "x": 40,
+      "y": 712,
+      "width": 280,
+      "height": 96
+    },
+    "control_hardware_pki_signature": {
+      "x": 40,
+      "y": 952,
+      "width": 280,
+      "height": 96
+    },
     "data_telematics_stream": {
       "x": 799,
       "y": 40,
@@ -50,7 +62,8 @@
       "x": 40,
       "y": 47,
       "width": 324,
-      "height": 625
+      "height": 625,
+      "collapsed": false
     },
     "app_instant_disbursement_gateway": {
       "x": 24,
@@ -62,7 +75,8 @@
       "x": 799,
       "y": 702,
       "width": 324,
-      "height": 243
+      "height": 243,
+      "collapsed": false
     }
   },
   "edges": {}

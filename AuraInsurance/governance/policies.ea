@@ -62,9 +62,9 @@ layer "Governance & Policy" {
         attr data_classification_scope "Restricted PHI"
 
         relationships {
-            app_health_claims_adjudicator governed_by this "Enforces clinical PHI access isolation"
-            app_clinical_preauth_service governed_by this "Enforces physician-level data masking"
-            data_member_health_record governed_by this "Dictates encryption and retention schedule"
+            app_health_claims_adjudicator governed_by this "Enforces clinical PHI access isolation" { attr status "Compliant" }
+            app_clinical_preauth_service governed_by this "Enforces physician-level data masking" { attr status "Compliant" }
+            data_member_health_record governed_by this "Dictates encryption and retention schedule" { attr status "Compliant" }
         }
     }
 
@@ -81,9 +81,9 @@ layer "Governance & Policy" {
         attr governance_board "Enterprise AI Ethics Committee"
 
         relationships {
-            agent_auto_claims_stp_adjuster governed_by this "Monitored for geographic and demographic payout parity"
-            agent_life_risk_assessor governed_by this "Audited for prohibited proxy variables in mortality scoring"
-            app_ubi_rating_service governed_by this "Verified for actuarial fairness in driving scores"
+            agent_auto_claims_stp_adjuster governed_by this "Monitored for geographic and demographic payout parity" { attr status "Compliant" }
+            agent_life_risk_assessor governed_by this "Audited for prohibited proxy variables in mortality scoring" { attr status "Compliant" }
+            app_ubi_rating_service governed_by this "Verified for actuarial fairness in driving scores" { attr status "Compliant" }
         }
     }
 
@@ -99,8 +99,8 @@ layer "Governance & Policy" {
         attr right_to_be_forgotten "30-Day Purge SLA"
 
         relationships {
-            app_aura_mobile governed_by this "Enforces driver privacy consent screens"
-            app_telematics_stream_ingestor governed_by this "Rejects unconsented vehicle VIN streams"
+            app_aura_mobile governed_by this "Enforces driver privacy consent screens" { attr status "Compliant" }
+            app_telematics_stream_ingestor governed_by this "Rejects unconsented vehicle VIN streams" { attr status "Compliant" }
         }
     }
 
@@ -116,14 +116,14 @@ layer "Governance & Policy" {
         attr primary_failover_region "Azure Central US"
 
         relationships {
-            system_core_insurance_engines governed_by this "Enforces multi-region geo-replication"
-            system_shared_insurance_core governed_by this "Mandates zero-data-loss database clustering"
+            system_core_insurance_engines governed_by this "Enforces multi-region geo-replication" { attr status "Compliant" }
+            system_shared_insurance_core governed_by this "Mandates zero-data-loss database clustering" { attr status "Compliant" }
         }
     }
 
     // Standard Governance Links
-    app_health_claims_adjudicator governed_by standard_hipaa_security_rule "Subject to HIPAA Security and Audit controls"
-    app_stripe_payments_platform governed_by standard_pci_dss_v4 "Validated Level 1 Service Provider"
-    app_sap_s4hana_cloud governed_by standard_ifrs_17 "Maintains statutory IFRS 17 liability ledgers"
-    agent_auto_claims_stp_adjuster governed_by standard_naic_ai_bulletin "Subject to NAIC algorithmic transparency testing"
+    app_health_claims_adjudicator governed_by standard_hipaa_security_rule "Subject to HIPAA Security and Audit controls" { attr status "Compliant" }
+    app_stripe_payments_platform governed_by standard_pci_dss_v4 "Validated Level 1 Service Provider" { attr status "Compliant" }
+    app_sap_s4hana_cloud governed_by standard_ifrs_17 "Maintains statutory IFRS 17 liability ledgers" { attr status "Compliant" }
+    agent_auto_claims_stp_adjuster governed_by standard_naic_ai_bulletin "Subject to NAIC algorithmic transparency testing" { attr status "Compliant" }
 }
