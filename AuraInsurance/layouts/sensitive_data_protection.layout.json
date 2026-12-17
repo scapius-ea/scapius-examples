@@ -1,81 +1,81 @@
 {
   "schemaVersion": 1,
   "viewId": "sensitive_data_protection",
-  "revision": "sha256:d414e3daf827fac6c3eb8f9a001885046e49eb5c12930ef99283b785c10aae46",
-  "updatedAtUtc": "2026-12-17T02:51:38.803046Z",
+  "revision": "sha256:31426a08c762fc6fbcf7ff54fde8bc9fc74ed300a96985cafeec2b8e34e36384",
+  "updatedAtUtc": "2026-12-17T03:29:46.342905Z",
   "nodes": {
     "control_azure_keyvault_hsm": {
-      "x": 40,
-      "y": 712,
+      "x": 88,
+      "y": 1144,
       "width": 280,
-      "height": 96
+      "height": 196
     },
     "control_hardware_pki_signature": {
-      "x": 40,
-      "y": 952,
-      "width": 280,
-      "height": 96
-    },
-    "data_telematics_stream": {
-      "x": 799,
+      "x": 88,
       "y": 40,
       "width": 280,
-      "height": 181
+      "height": 196
+    },
+    "data_telematics_stream": {
+      "x": 957,
+      "y": 79,
+      "width": 280,
+      "height": 215
     },
     "data_car_claim_file": {
-      "x": 799,
-      "y": 261,
+      "x": 957,
+      "y": 417,
       "width": 280,
-      "height": 180
+      "height": 214
     },
     "data_member_health_record": {
-      "x": 799,
-      "y": 482,
+      "x": 957,
+      "y": 1099,
       "width": 280,
-      "height": 180
+      "height": 214
     },
     "data_pci_payment_tokens": {
-      "x": 1518,
-      "y": 755,
+      "x": 1736,
+      "y": 746,
       "width": 280,
-      "height": 180
+      "height": 214
     },
     "app_telematics_stream_ingestor": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 159
+      "height": 197
     },
     "app_auto_claims_engine": {
       "x": 24,
-      "y": 255,
+      "y": 309,
       "width": 280,
-      "height": 159
+      "height": 197
     },
     "app_health_claims_adjudicator": {
       "x": 24,
-      "y": 446,
+      "y": 554,
       "width": 280,
-      "height": 159
+      "height": 197
     },
     "system_core_insurance_engines": {
       "x": 40,
-      "y": 47,
+      "y": 309,
       "width": 324,
-      "height": 625,
+      "height": 771,
       "collapsed": false
     },
     "app_instant_disbursement_gateway": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 159
+      "height": 197
     },
     "system_shared_insurance_core": {
-      "x": 799,
-      "y": 702,
+      "x": 957,
+      "y": 691,
       "width": 324,
-      "height": 243,
+      "height": 281,
       "collapsed": false
     }
   },

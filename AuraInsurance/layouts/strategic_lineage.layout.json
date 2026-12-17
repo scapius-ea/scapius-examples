@@ -1,72 +1,75 @@
 {
-  "schema_version": 1,
-  "view_id": "strategic_lineage",
-  "revision": "sha256:6280a438daec1e7ed172313f52cd77ea7d382bf89ce2ddd869bae1dcb8deda29",
-  "updated_at_utc": "2026-11-06T06:17:24.603804Z",
+  "schemaVersion": 1,
+  "viewId": "strategic_lineage",
+  "revision": "sha256:a96125bfdac4c1b5864fe3dbeb311521e695662dfd738dd3bff4760e2ba107ca",
+  "updatedAtUtc": "2026-12-17T03:30:48.312494Z",
   "nodes": {
     "inf_aks_core_cluster": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 153
+      "height": 183
     },
     "env_azure_prod_eastus2": {
-      "x": 594,
+      "x": 614,
       "y": 40,
       "width": 324,
-      "height": 237
+      "height": 267,
+      "collapsed": false
     },
     "cap_instant_fnol_intake": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 153
+      "height": 183
     },
     "cap_claims_operations": {
-      "x": 855,
-      "y": 1112,
+      "x": 885,
+      "y": 1394,
       "width": 324,
-      "height": 237
+      "height": 267,
+      "collapsed": false
     },
     "proc_instant_car_fnol": {
-      "x": 1078,
-      "y": 815,
+      "x": 1108,
+      "y": 1003,
       "width": 280,
-      "height": 156
+      "height": 190
     },
     "agent_auto_claims_stp_adjuster": {
-      "x": 1109,
+      "x": 1139,
       "y": 127,
       "width": 280,
-      "height": 154
+      "height": 184
     },
     "app_auto_claims_engine": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 159
+      "height": 197
     },
     "system_core_insurance_engines": {
-      "x": 800,
-      "y": 427,
+      "x": 820,
+      "y": 517,
       "width": 324,
-      "height": 243
+      "height": 281,
+      "collapsed": false
     },
     "goal_claims_stp_dominance": {
       "x": 274,
-      "y": 427,
+      "y": 517,
       "width": 280,
-      "height": 156
+      "height": 190
     },
     "kpi_claims_stp_rate": {
       "x": 274,
-      "y": 115,
+      "y": 107,
       "width": 280,
-      "height": 166
+      "height": 204
     },
     "lineageNote": {
-      "x": 584,
-      "y": 427,
+      "x": -101.337539436819,
+      "y": 517,
       "width": 340,
       "height": 156
     }
