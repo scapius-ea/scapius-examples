@@ -56,7 +56,6 @@ layer "Security Architecture" {
         category "Spoofing"
         likelihood "High"
         impact "High"
-        risk_rating "High"
         mitigation_status "Mitigated"
 
         relationships {
@@ -67,9 +66,8 @@ layer "Security Architecture" {
     threat threat_ddos "Distributed Denial of Service (DDoS)" {
         description "L7 application-layer flood designed to overwhelm payment services"
         category "DoS"
-        likelihood "Critical"
+        likelihood "Very High"
         impact "Critical"
-        risk_rating "Critical"
         mitigation_status "Accepted"
 
         relationships {

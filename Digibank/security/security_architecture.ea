@@ -161,7 +161,6 @@ layer "Security Architecture" {
             tags ["identity-attack", "credential-stuffing"]
             likelihood Medium
             impact High
-            risk_rating "High"
             probability 35
             mitigation_status Mitigated
         }
@@ -173,7 +172,6 @@ layer "Security Architecture" {
             tags ["insider-threat"]
             likelihood Low
             impact Critical
-            risk_rating "High"
             probability 8
             mitigation_status Open
         }
@@ -185,7 +183,6 @@ layer "Security Architecture" {
             tags ["availability-attack"]
             likelihood Medium
             impact Medium
-            risk_rating "Medium"
             probability 40
             mitigation_status Mitigated
         }
@@ -197,7 +194,6 @@ layer "Security Architecture" {
             tags ["data-integrity"]
             likelihood Low
             impact Critical
-            risk_rating "High"
             probability 5
             mitigation_status Open
         }
@@ -209,7 +205,6 @@ layer "Security Architecture" {
             tags ["data-leakage"]
             likelihood Low
             impact Medium
-            risk_rating "Medium"
             probability 15
             mitigation_status Accepted
         }
@@ -221,7 +216,6 @@ layer "Security Architecture" {
             tags ["ai-governance", "least-privilege"]
             likelihood Medium
             impact High
-            risk_rating "High"
             probability 22
             mitigation_status Open
         }
@@ -233,7 +227,6 @@ layer "Security Architecture" {
             tags ["card-fraud", "identity-attack"]
             likelihood High
             impact High
-            risk_rating "High"
             probability 45
             mitigation_status Mitigated
         }
@@ -279,10 +272,8 @@ layer "Security Architecture" {
         owner "Chief Information Security Officer"
         inherent_likelihood "High"
         inherent_impact "Critical"
-        inherent_rating "Critical"
         residual_likelihood "Low"
         residual_impact "High"
-        residual_rating "Medium"
         treatment "Mitigate"
     }
 
@@ -291,10 +282,8 @@ layer "Security Architecture" {
         owner "Fraud Security Director"
         inherent_likelihood "Medium"
         inherent_impact "High"
-        inherent_rating "High"
         residual_likelihood "Low"
         residual_impact "Medium"
-        residual_rating "Low"
         treatment "Mitigate"
     }
 
@@ -303,10 +292,8 @@ layer "Security Architecture" {
         owner "Vendor & Third-Party Risk Management"
         inherent_likelihood "Medium"
         inherent_impact "High"
-        inherent_rating "High"
         residual_likelihood "Medium"
         residual_impact "Medium"
-        residual_rating "Medium"
         treatment "Accept"
     }
 
@@ -315,10 +302,8 @@ layer "Security Architecture" {
         owner "Head of Regulatory Affairs"
         inherent_likelihood "Medium"
         inherent_impact "Critical"
-        inherent_rating "Critical"
         residual_likelihood "Low"
         residual_impact "High"
-        residual_rating "Medium"
         treatment "Transfer"
     }
 
@@ -327,10 +312,8 @@ layer "Security Architecture" {
         owner "Card Processing Operations"
         inherent_likelihood "High"
         inherent_impact "High"
-        inherent_rating "High"
         residual_likelihood "Medium"
         residual_impact "Medium"
-        residual_rating "Medium"
         treatment "Mitigate"
     }
 }
