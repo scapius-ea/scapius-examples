@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "viewId": "sensitive_data_protection",
-  "revision": "sha256:31426a08c762fc6fbcf7ff54fde8bc9fc74ed300a96985cafeec2b8e34e36384",
-  "updatedAtUtc": "2026-12-17T03:29:46.342905Z",
+  "revision": "sha256:34a49ee8283be0504dee6f080a6df6214d43c5e73f72c4917975119cafdb40b7",
+  "updatedAtUtc": "2026-12-17T08:51:54.853754Z",
   "nodes": {
     "control_azure_keyvault_hsm": {
       "x": 88,
@@ -79,5 +79,17 @@
       "collapsed": false
     }
   },
-  "edges": {}
+  "edges": {
+    "app_auto_claims_engine-reads-data_car_claim_file": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 52,
+        "y": 55,
+        "width": null,
+        "height": null
+      }
+    }
+  }
 }

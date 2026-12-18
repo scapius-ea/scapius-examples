@@ -94,7 +94,6 @@ layer "Application Architecture" {
         security { confidentiality "Medium" integrity "Medium" availability "Medium" }
         lifecycle { phase Run start "2023-11-01" }
         attr disaster_recovery_strategy "Multi-Region Active-Active"
-        attr compliance_scope "SOC 2 Type II, HIPAA, GDPR"
 
         app app_crm_dynamics365 "Microsoft Dynamics 365 Customer Engagement" {
             description "Commercial SaaS Customer 360 platform maintaining unified customer records, omnichannel cases, and interactions"
@@ -379,7 +378,6 @@ layer "Application Architecture" {
             attr delivery_model "In-House Cloud-Native"
             attr runtime_language "Java 21 (Quarkus)"
             attr rules_engine "Drools Cloud Engine"
-            attr compliance_framework "HIPAA Security Rule"
 
             relationships {
                 this realizes cap_health_claims_adjudication "Adjudicates ICD-10 diagnostic and CPT procedure claims"

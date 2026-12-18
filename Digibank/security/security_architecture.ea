@@ -49,7 +49,6 @@ layer "Security Architecture" {
             owner "Identity & Access Management Team"
             control_type "Preventive"
             control_category "Identity & Access Management"
-            framework "NIST 800-53"
             implementation_status "Implemented"
             effectiveness "High"
         }
@@ -59,7 +58,6 @@ layer "Security Architecture" {
             owner "Platform Security Engineering"
             control_type "Preventive"
             control_category "Cryptography"
-            framework "PCI-DSS"
             implementation_status "Implemented"
             effectiveness "High"
             cost 120000 year
@@ -70,7 +68,6 @@ layer "Security Architecture" {
             owner "Security Operations Center"
             control_type "Detective"
             control_category "Security Monitoring"
-            framework "NIST 800-53"
             implementation_status "Implemented"
             effectiveness "Medium"
         }
@@ -80,7 +77,6 @@ layer "Security Architecture" {
             owner "Platform Security Engineering"
             control_type "Preventive"
             control_category "Network Security"
-            framework "OWASP"
             implementation_status "Implemented"
             effectiveness "Medium"
         }
@@ -90,7 +86,6 @@ layer "Security Architecture" {
             owner "Security Operations Center"
             control_type "Detective"
             control_category "Data Security"
-            framework "NIST 800-53"
             implementation_status "Partially Implemented"
             effectiveness "Medium"
             cost 90000 year
@@ -101,7 +96,6 @@ layer "Security Architecture" {
             owner "Identity & Access Management Team"
             control_type "Preventive"
             control_category "Identity & Access Management"
-            framework "NIST 800-53"
             implementation_status "Planned"
             effectiveness "Low"
         }
@@ -111,7 +105,6 @@ layer "Security Architecture" {
             owner "Payments Security Team"
             control_type "Preventive"
             control_category "Cryptography"
-            framework "PCI-DSS"
             implementation_status "Implemented"
             effectiveness "High"
             cost 150000 year
@@ -122,25 +115,41 @@ layer "Security Architecture" {
         standard standard_pci_dss "PCI-DSS v4.0" {
             description "Payment Card Industry Data Security Standard"
             owner "Compliance Office"
+            framework "PCI-DSS"
             standard_type "Industry"
+            enforcement "Mandatory"
+            include system_payments
+            include system_credit_card
         }
 
         standard standard_iso_27001 "ISO/IEC 27001:2022" {
             description "International standard for information security management systems"
             owner "Compliance Office"
+            framework "ISO27001"
             standard_type "International"
+            enforcement "Mandatory"
+            include system_compliance
+            include app_sanctions_screening
         }
 
         standard standard_sox "Sarbanes-Oxley Act" {
             description "US regulation governing internal controls over financial reporting"
             owner "Chief Financial Officer"
+            framework "SOX"
             standard_type "Regulatory"
+            enforcement "Mandatory"
+            include system_core_banking
+            include app_sar_filing
+            include system_regulatory_reporting
         }
 
         standard standard_internal_secure_coding "DigiBank Secure Software Development Standard" {
             description "Internal engineering standard defining mandatory secure coding, dependency review, and pre-release security testing practices"
             owner "Platform Security Engineering"
+            framework "Secure SDLC"
             standard_type "Internal"
+            enforcement "Recommended"
+            include system_core_banking_cloud
         }
     }
 

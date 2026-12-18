@@ -3,54 +3,70 @@ layer "Governance & Policy" {
         description "Defines retention periods, access restrictions, and handling rules for customer personal data"
         owner "Chief Privacy Officer"
         policy_type "Data Governance"
+        framework "GDPR"
         enforcement "Mandatory"
+        include where pii == true
     }
 
     policy policy_access_control "Least Privilege Access Control Policy" {
         description "Requires role-based, least-privilege access to production systems and customer data"
         owner "Chief Information Security Officer"
+        framework "IAM"
         policy_type "Access Control"
         enforcement "Mandatory"
+        include system_core_banking
+        include app_sar_filing
     }
 
     policy policy_ai_governance "Responsible AI Usage Policy" {
         description "Governs the design, oversight, and guardrails required for autonomous agents operating on customer or compliance data"
         owner "AI Governance Board"
         policy_type "AI Governance"
+        framework "EU AI Act"
         enforcement "Mandatory"
+        include agent
     }
 
     policy policy_third_party_risk "Third-Party & Vendor Risk Management Policy" {
         description "Establishes vendor due-diligence, concentration monitoring, and periodic reassessment expectations for SaaS and outsourced providers"
         owner "Vendor & Third-Party Risk Management"
+        framework "TPRM"
         policy_type "Vendor Risk Management"
         enforcement "Recommended"
+        include env_saas_vendor
+        include system_mortgage
+        include system_contact_center
+        include system_finance_erp
     }
 
     policy policy_cloud_security_baseline "Cloud Security Configuration Baseline" {
         description "Recommended hardening baseline for cloud accounts, networking, and workload configuration; not yet contractually mandatory for all vendor-hosted enclaves"
         owner "Platform Security Engineering"
+        framework "CIS"
         policy_type "Cloud Security"
         enforcement "Advisory"
+        include env_aws_prod
+        include system_core_banking_cloud
     }
 }
 
 // Governance Relationships
-data_customer_record governed_by policy_data_privacy "Data privacy" { description "Subject to enterprise data privacy governance rules" }
+data_customer_record governed_by policy_data_privacy "Data privacy" { status "Compliant" description "Subject to enterprise data privacy governance rules" }
 risk_data_breach governed_by policy_data_privacy "Risk treatment" { description "Risk treatment plan is dictated by the data privacy policy" }
-system_core_banking governed_by policy_access_control "Access controls" { description "Production ledger access requires role-based least-privilege controls" }
-agent_support_bot governed_by policy_ai_governance "Support bot AI" { description "Operation of the support chatbot is bound by responsible AI usage rules" }
+system_core_banking governed_by policy_access_control "Access controls" { status "Compliant" description "Production ledger access requires role-based least-privilege controls" }
+agent_support_bot governed_by policy_ai_governance "Support bot AI" { status "Compliant" description "Operation of the support chatbot is bound by responsible AI usage rules" }
 agent_fraud_detective governed_by policy_ai_governance "Fraud detective AI" {
     cardinality OneToOne
+    status "Non-Compliant"
     description "Human-in-the-loop review is mandated by responsible AI usage rules"
 }
-env_saas_vendor governed_by policy_third_party_risk "Vendor monitoring" { description "Vendor-hosted enclave is in scope for ongoing third-party risk monitoring" }
-env_aws_prod governed_by policy_cloud_security_baseline "Cloud baseline" { description "Production cloud enclave is measured against the advisory hardening baseline" }
-data_mortgage_application governed_by policy_data_privacy "Mortgage privacy" { description "Borrower financial disclosures are subject to enterprise data privacy governance" }
-data_corporate_account governed_by policy_data_privacy "Corporate privacy" { description "Corporate entity and KYB data is subject to enterprise data privacy governance" }
-system_mortgage governed_by policy_third_party_risk "Mortgage vendor risk" { description "Vendor-hosted mortgage platform is subject to ongoing third-party risk assessment" }
-system_contact_center governed_by policy_third_party_risk "Contact center risk" { description "Vendor-hosted contact center platform is subject to ongoing third-party risk assessment" }
-system_core_banking_cloud governed_by policy_cloud_security_baseline "Cloud architecture baseline" { description "Next-gen core banking platform adheres to cloud security hardening baselines" }
-app_sanctions_screening governed_by policy_data_privacy "Sanctions data privacy" { description "Screening logs and identity checks are governed by data privacy retention rules" }
-app_sar_filing governed_by policy_access_control "SAR access control" { description "Suspicious activity report filing requires strict least-privilege access" }
+env_saas_vendor governed_by policy_third_party_risk "Vendor monitoring" { status "Compliant" description "Vendor-hosted enclave is in scope for ongoing third-party risk monitoring" }
+env_aws_prod governed_by policy_cloud_security_baseline "Cloud baseline" { status "Compliant" description "Production cloud enclave is measured against the advisory hardening baseline" }
+data_mortgage_application governed_by policy_data_privacy "Mortgage privacy" { status "Compliant" description "Borrower financial disclosures are subject to enterprise data privacy governance" }
+data_corporate_account governed_by policy_data_privacy "Corporate privacy" { status "Non-Compliant" description "Corporate entity and KYB data is subject to enterprise data privacy governance" }
+system_mortgage governed_by policy_third_party_risk "Mortgage vendor risk" { status "Exempt" description "Vendor-hosted mortgage platform is subject to ongoing third-party risk assessment" }
+system_contact_center governed_by policy_third_party_risk "Contact center risk" { status "Non-Compliant" description "Vendor-hosted contact center platform is subject to ongoing third-party risk assessment" }
+system_core_banking_cloud governed_by policy_cloud_security_baseline "Cloud architecture baseline" { status "Compliant" description "Next-gen core banking platform adheres to cloud security hardening baselines" }
+app_sanctions_screening governed_by policy_data_privacy "Sanctions data privacy" { status "Compliant" description "Screening logs and identity checks are governed by data privacy retention rules" }
+app_sar_filing governed_by policy_access_control "SAR access control" { status "Compliant" description "Suspicious activity report filing requires strict least-privilege access" }
 system_finance_erp governed_by policy_third_party_risk "ERP SaaS risk" { description "Vendor-hosted financial ERP platform is subject to third-party risk management" }

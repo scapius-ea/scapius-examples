@@ -26,7 +26,6 @@ layer "Security Architecture" {
         description "Cloudflare edge WAF with rate limiting and automated DDoS mitigation"
         control_type "Preventive"
         control_category "Network Security"
-        framework "PCI-DSS"
         tags ["PCI-DSS", "Network Security"]
         effectiveness "High"
         implementation_status "Implemented"
@@ -43,7 +42,6 @@ layer "Security Architecture" {
         description "Replaces sensitive Primary Account Numbers with irreversible tokens"
         control_type "Preventive"
         control_category "Cryptography"
-        framework "PCI-DSS"
         tags ["PCI-DSS", "Data Protection"]
         effectiveness "High"
         implementation_status "Implemented"

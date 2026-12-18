@@ -81,8 +81,8 @@ views {
     }
 
     compliance_matrix compliance_matrix_view "Regulatory Compliance Matrix" {
-        description "Regulatory and policy compliance coverage across core banking systems, SaaS enclaves, and data assets."
-        tags ["Governance", "Compliance", "PCI-DSS", "SOX", "ISO27001"]
+        description "Regulatory and policy compliance coverage across core banking systems, SaaS enclaves, and data assets (excludes AI governance, agents, and environments)."
+        tags ["Governance", "Compliance", "PCI-DSS", "SOX", "ISO27001", "GDPR", "IAM", "TPRM", "CIS"]
         include standard
         include policy
         include_verb governed_by incoming

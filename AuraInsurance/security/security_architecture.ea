@@ -145,7 +145,6 @@ layer "Security Architecture" {
         control_category "Network Security"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "PCI-DSS"
         attr ddos_protection "Azure DDoS Protection Network Enabled"
         attr rule_sets "DefaultRuleSet 2.1, BotProtection 1.0"
 
@@ -171,7 +170,6 @@ layer "Security Architecture" {
         control_category "Cryptography"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "HIPAA"
         attr key_algorithm "RSA 4096 and AES 256"
         attr automatic_key_rotation "Annual Automated"
 
@@ -191,7 +189,6 @@ layer "Security Architecture" {
         control_category "Cryptography"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "ISO-21434"
         attr signature_algorithm "ECDSA secp256r1"
 
         relationships {
@@ -208,7 +205,6 @@ layer "Security Architecture" {
         control_category "Data Protection"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "NIST-AI-RMF"
         attr provenance_standard "C2PA Specification v1.3"
 
         relationships {
@@ -227,7 +223,6 @@ layer "Security Architecture" {
         control_category "Application Security"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "NAIC AI"
         attr defense_mechanism "Jailbreak and Indirect Injection Detection"
 
         relationships {
@@ -248,7 +243,6 @@ layer "Security Architecture" {
         control_category "Identity & Access Management"
         implementation_status "Implemented"
         effectiveness "High"
-        attr framework "SOC2"
         attr activation_maximum_duration "4 hours"
         attr required_approvals "Manager and Risk Officer Dual Signoff"
 

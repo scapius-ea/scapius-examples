@@ -13,7 +13,6 @@ layer "Technology Architecture" {
         is_production true
         attr primary_availability_zones "AZ1, AZ2, AZ3"
         attr network_topology "Hub-and-Spoke Virtual WAN"
-        attr compliance_attestation "SOC 1/2/3, ISO 27001, HIPAA BAA, PCI DSS v4"
 
         infrastructure inf_aks_core_cluster "Azure Kubernetes Service (Core Microservices Cluster)" {
             description "Multi-AZ autoscaling Kubernetes cluster running in-house Go, Java, Python, and .NET microservices"
@@ -230,7 +229,6 @@ layer "Technology Architecture" {
         region "global"
         env_type "Production"
         is_production true
-        attr pci_compliance_level "Level 1 PCI DSS v4.0"
 
         infrastructure inf_stripe_vault_infrastructure "Stripe Level 1 PCI Vault & Processing Infrastructure" {
             description "Hardware Security Module (HSM) backed cardholder data environment vaulting customer credit cards"

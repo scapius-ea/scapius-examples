@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "viewId": "technology_footprint",
-  "revision": "sha256:60f4dd4f574358a81442d300408a662100f42c269dffdf73ae6807af9ddfa621",
-  "updatedAtUtc": "2026-12-17T03:31:00.248862Z",
+  "revision": "sha256:1ef0854598fe4fa97ad6a4bdb59888ff212b257763f484662d227a8111b770d6",
+  "updatedAtUtc": "2026-12-17T09:25:46.469541Z",
   "nodes": {
     "inf_aks_core_cluster": {
       "x": 24,
@@ -318,5 +318,507 @@
       "collapsed": false
     }
   },
-  "edges": {}
+  "edges": {
+    "inf_aks_core_cluster-hosts-app_member_portal_web": {
+      "startPoint": {
+        "x": 453,
+        "y": 2820,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 453,
+        "y": 3664,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_cdp_personalization_service": {
+      "startPoint": {
+        "x": 433,
+        "y": 2740,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 884,
+        "y": 2015,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 433,
+          "y": 2315,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 884,
+          "y": 2315,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_telematics_stream_ingestor": {
+      "startPoint": {
+        "x": 463,
+        "y": 2809,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1782,
+        "y": 3172,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 463,
+          "y": 3477,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1782,
+          "y": 3477,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_ubi_rating_service": {
+      "startPoint": {
+        "x": 423,
+        "y": 2854,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1782,
+        "y": 3907,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 423,
+          "y": 3910,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_auto_claims_engine": {
+      "startPoint": {
+        "x": 364,
+        "y": 2808.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1891,
+        "y": 2681.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 2751,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1891,
+          "y": 2751,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_health_claims_adjudicator": {
+      "startPoint": {
+        "x": 443,
+        "y": 2832,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1792,
+        "y": 3417,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 443,
+          "y": 3822,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1792,
+          "y": 3822,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_clinical_preauth_service": {
+      "startPoint": {
+        "x": 423,
+        "y": 2729,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1792,
+        "y": 2927,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 423,
+          "y": 2021,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 904,
+          "y": 2021,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 904,
+          "y": 2442,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1792,
+          "y": 2442,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_wearables_wellness_service": {
+      "startPoint": {
+        "x": 433,
+        "y": 2843,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1802,
+        "y": 3662,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 433,
+          "y": 3866,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1802,
+          "y": 3866,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_life_underwriting_engine": {
+      "startPoint": {
+        "x": 413,
+        "y": 2866,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1792,
+        "y": 4152,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 413,
+          "y": 3954,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1792,
+          "y": 3954,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_beneficiary_management_service": {
+      "startPoint": {
+        "x": 393,
+        "y": 2889,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1782,
+        "y": 4397,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 4098,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 884,
+          "y": 4098,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 884,
+          "y": 4058,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1782,
+          "y": 4058,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_core_cluster-hosts-app_instant_disbursement_gateway": {
+      "startPoint": {
+        "x": 403,
+        "y": 2877,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 894,
+        "y": 4308,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 403,
+          "y": 4046,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 894,
+          "y": 4046,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_event_hubs_dedicated-hosts-system_aura_event_mesh": {
+      "startPoint": {
+        "x": 413,
+        "y": 2578,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 884,
+        "y": 693,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 413,
+          "y": 1810,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 884,
+          "y": 1810,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_postgres_hyperscale-hosts-app_policy_ledger_service": {
+      "startPoint": {
+        "x": 383,
+        "y": 3271,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 383,
+        "y": 4553,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_openai_hub-hosts-agent_auto_claims_stp_adjuster": {
+      "startPoint": {
+        "x": 393,
+        "y": 2347,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 894,
+        "y": 1211,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 1235,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 894,
+          "y": 1235,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai_hub-hosts-agent_vision_damage_estimator": {
+      "startPoint": {
+        "x": 383,
+        "y": 2301,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 894,
+        "y": 967,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 991,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 894,
+          "y": 991,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai_hub-hosts-agent_contact_center_voice_bot": {
+      "startPoint": {
+        "x": 403,
+        "y": 2392,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 894,
+        "y": 1455,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 403,
+          "y": 1479,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 894,
+          "y": 1479,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_dynamics_saas_platform-hosts-app_crm_dynamics365": {
+      "startPoint": {
+        "x": 383,
+        "y": 624,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 904,
+        "y": 1770,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 740,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 904,
+          "y": 740,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "agent_auto_claims_stp_adjuster-serves-app_auto_claims_engine": {
+      "startPoint": {
+        "x": 1802,
+        "y": 1211,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1802,
+        "y": 2649,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
 }

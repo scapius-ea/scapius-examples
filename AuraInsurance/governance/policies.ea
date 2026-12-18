@@ -8,7 +8,8 @@ layer "Governance & Policy" {
         owner "Chief Compliance Officer"
         tags ["Regulatory", "HIPAA", "Healthcare", "Compliance", "PHI"]
         standard_type "Regulatory"
-        attr framework "HIPAA"
+        framework "HIPAA"
+        include where phi == true
         attr authority "US Department of Health and Human Services"
         attr regulation_citation "45 CFR Part 160 and Part 164"
         attr mandatory_audit_interval "Annual"
@@ -19,7 +20,8 @@ layer "Governance & Policy" {
         owner "Director of IT Compliance"
         tags ["Regulatory", "PCI-DSS", "Financial", "Payments"]
         standard_type "Regulatory"
-        attr framework "PCI-DSS"
+        framework "PCI-DSS"
+        include env_saas_stripe_network
         attr authority "PCI Security Standards Council"
         attr standard_version "4.0"
         attr validation_type "Report on Compliance (ROC) Level 1"
@@ -30,7 +32,7 @@ layer "Governance & Policy" {
         owner "Corporate Controller"
         tags ["Financial", "IFRS17", "Accounting", "Statutory"]
         standard_type "Financial"
-        attr framework "IFRS 17"
+        framework "IFRS 17"
         attr authority "International Accounting Standards Board"
         attr mandatory_effective_date "2023-01-01"
         attr primary_valuation_approach "General Measurement Model (GMM)"
@@ -41,7 +43,8 @@ layer "Governance & Policy" {
         owner "Head of AI Ethics"
         tags ["Regulatory", "NAIC AI", "AIGovernance", "Ethics"]
         standard_type "Regulatory"
-        attr framework "NAIC AI"
+        framework "NAIC AI"
+        include agent
         attr authority "National Association of Insurance Commissioners"
         attr core_principles "Fairness, Transparency, Accountability, Data Adequacy"
     }
@@ -56,15 +59,18 @@ layer "Governance & Policy" {
         policy_type "Privacy"
         enforcement "Mandatory"
         priority "Critical"
-        attr framework "HIPAA"
+        framework "HIPAA"
+        include where phi == true
+        include app_health_claims_adjudicator
+        include app_clinical_preauth_service
         attr review_cycle "Annual"
         attr penalty_for_noncompliance "Termination and Statutory Reporting"
         attr data_classification_scope "Restricted PHI"
 
         relationships {
-            app_health_claims_adjudicator governed_by this "Enforces clinical PHI access isolation" { attr status "Compliant" }
-            app_clinical_preauth_service governed_by this "Enforces physician-level data masking" { attr status "Compliant" }
-            data_member_health_record governed_by this "Dictates encryption and retention schedule" { attr status "Compliant" }
+            app_health_claims_adjudicator governed_by this "Enforces clinical PHI access isolation" { status "Compliant" }
+            app_clinical_preauth_service governed_by this "Enforces physician-level data masking" { status "Compliant" }
+            data_member_health_record governed_by this "Dictates encryption and retention schedule" { status "Compliant" }
         }
     }
 
@@ -75,15 +81,17 @@ layer "Governance & Policy" {
         policy_type "AI Governance"
         enforcement "Mandatory"
         priority "Critical"
-        attr framework "NAIC AI"
+        framework "NAIC AI"
+        include agent
+        include app_ubi_rating_service
         attr review_cycle "Quarterly Independent Audit"
         attr statistical_test "Adverse Impact Ratio (AIR) Check"
         attr governance_board "Enterprise AI Ethics Committee"
 
         relationships {
-            agent_auto_claims_stp_adjuster governed_by this "Monitored for geographic and demographic payout parity" { attr status "Compliant" }
-            agent_life_risk_assessor governed_by this "Audited for prohibited proxy variables in mortality scoring" { attr status "Compliant" }
-            app_ubi_rating_service governed_by this "Verified for actuarial fairness in driving scores" { attr status "Compliant" }
+            agent_auto_claims_stp_adjuster governed_by this "Monitored for geographic and demographic payout parity" { status "Compliant" }
+            agent_life_risk_assessor governed_by this "Audited for prohibited proxy variables in mortality scoring" { status "Compliant" }
+            app_ubi_rating_service governed_by this "Verified for actuarial fairness in driving scores" { status "Compliant" }
         }
     }
 
@@ -94,13 +102,15 @@ layer "Governance & Policy" {
         policy_type "Privacy"
         enforcement "Mandatory"
         priority "High"
-        attr framework "GDPR"
+        framework "GDPR"
+        include app_aura_mobile
+        include app_telematics_stream_ingestor
         attr consent_mechanism "In-App Cryptographic Opt-In"
         attr right_to_be_forgotten "30-Day Purge SLA"
 
         relationships {
-            app_aura_mobile governed_by this "Enforces driver privacy consent screens" { attr status "Compliant" }
-            app_telematics_stream_ingestor governed_by this "Rejects unconsented vehicle VIN streams" { attr status "Compliant" }
+            app_aura_mobile governed_by this "Enforces driver privacy consent screens" { status "Compliant" }
+            app_telematics_stream_ingestor governed_by this "Rejects unconsented vehicle VIN streams" { status "Compliant" }
         }
     }
 
@@ -111,19 +121,21 @@ layer "Governance & Policy" {
         policy_type "Security"
         enforcement "Mandatory"
         priority "Critical"
-        attr framework "SOC2"
+        framework "SOC2"
+        include system_core_insurance_engines
+        include system_shared_insurance_core
         attr drill_cadence "Semi-Annual Failover Simulation"
         attr primary_failover_region "Azure Central US"
 
         relationships {
-            system_core_insurance_engines governed_by this "Enforces multi-region geo-replication" { attr status "Compliant" }
-            system_shared_insurance_core governed_by this "Mandates zero-data-loss database clustering" { attr status "Compliant" }
+            system_core_insurance_engines governed_by this "Enforces multi-region geo-replication" { status "Compliant" }
+            system_shared_insurance_core governed_by this "Mandates zero-data-loss database clustering" { status "Compliant" }
         }
     }
 
     // Standard Governance Links
-    app_health_claims_adjudicator governed_by standard_hipaa_security_rule "Subject to HIPAA Security and Audit controls" { attr status "Compliant" }
-    app_stripe_payments_platform governed_by standard_pci_dss_v4 "Validated Level 1 Service Provider" { attr status "Compliant" }
-    app_sap_s4hana_cloud governed_by standard_ifrs_17 "Maintains statutory IFRS 17 liability ledgers" { attr status "Compliant" }
-    agent_auto_claims_stp_adjuster governed_by standard_naic_ai_bulletin "Subject to NAIC algorithmic transparency testing" { attr status "Compliant" }
+    app_health_claims_adjudicator governed_by standard_hipaa_security_rule "Subject to HIPAA Security and Audit controls" { status "Compliant" }
+    app_stripe_payments_platform governed_by standard_pci_dss_v4 "Validated Level 1 Service Provider" { status "Compliant" }
+    app_sap_s4hana_cloud governed_by standard_ifrs_17 "Maintains statutory IFRS 17 liability ledgers" { status "Compliant" }
+    agent_auto_claims_stp_adjuster governed_by standard_naic_ai_bulletin "Subject to NAIC algorithmic transparency testing" { status "Compliant" }
 }
