@@ -5,7 +5,9 @@ layer "Governance & Policy" {
         policy_type "Data Governance"
         framework "GDPR"
         enforcement "Mandatory"
-        include where pii == true
+        applies_to {
+            include where pii == true
+        }
     }
 
     policy policy_access_control "Least Privilege Access Control Policy" {
@@ -14,8 +16,10 @@ layer "Governance & Policy" {
         framework "IAM"
         policy_type "Access Control"
         enforcement "Mandatory"
-        include system_core_banking
-        include app_sar_filing
+        applies_to {
+            include system_core_banking
+            include app_sar_filing
+        }
     }
 
     policy policy_ai_governance "Responsible AI Usage Policy" {
@@ -24,7 +28,9 @@ layer "Governance & Policy" {
         policy_type "AI Governance"
         framework "EU AI Act"
         enforcement "Mandatory"
-        include agent
+        applies_to {
+            include agent
+        }
     }
 
     policy policy_third_party_risk "Third-Party & Vendor Risk Management Policy" {
@@ -33,10 +39,12 @@ layer "Governance & Policy" {
         framework "TPRM"
         policy_type "Vendor Risk Management"
         enforcement "Recommended"
-        include env_saas_vendor
-        include system_mortgage
-        include system_contact_center
-        include system_finance_erp
+        applies_to {
+            include env_saas_vendor
+            include system_mortgage
+            include system_contact_center
+            include system_finance_erp
+        }
     }
 
     policy policy_cloud_security_baseline "Cloud Security Configuration Baseline" {
@@ -45,8 +53,10 @@ layer "Governance & Policy" {
         framework "CIS"
         policy_type "Cloud Security"
         enforcement "Advisory"
-        include env_aws_prod
-        include system_core_banking_cloud
+        applies_to {
+            include env_aws_prod
+            include system_core_banking_cloud
+        }
     }
 }
 

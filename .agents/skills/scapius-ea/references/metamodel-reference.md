@@ -38,7 +38,7 @@ Scapius workspaces organize architecture into six standard layers:
 | **`threat`** | `description`, `category` (STRIDE), `likelihood`, `impact`, `risk_rating`, `mitigation_status`, `relationships { ... }` | Security threat entity. |
 | **`vulnerability`** | `description`, `cve_id`, `cvss_score` (number), `relationships { ... }` | ❌ `likelihood`, ❌ `impact`, ❌ `risk_rating`, ❌ `status` (CVSS 1-10 automatically maps to matrix & severity). |
 | **`trust_boundary`** | `description`, `boundary_type`, `trust_level`, `attr zone_type`, `relationships { ... }` | Logical, cloud, or network perimeter. |
-| **`policy`** | `description`, `owner`, `tags`, `policy_type`, `enforcement`, `priority`, `relationships { ... }` | ❌ `framework` keyword (use `tags` or `attr framework "..."`). |
+| **`policy`** | `description`, `owner`, `tags`, `policy_type`, `enforcement`, `priority`, `applies_to { include ... exclude ... }`, `relationships { ... }` | ❌ `framework` keyword (use `tags` or `attr framework "..."`). |
 | **`standard`** | `description`, `owner`, `tags`, `standard_type`, `attr authority`, `relationships { ... }` | ❌ `framework` keyword (use `tags` or `attr framework "..."`). |
 
 ---

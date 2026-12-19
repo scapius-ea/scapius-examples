@@ -9,7 +9,9 @@ layer "Governance & Policy" {
         tags ["Regulatory", "HIPAA", "Healthcare", "Compliance", "PHI"]
         standard_type "Regulatory"
         framework "HIPAA"
-        include where phi == true
+        applies_to {
+            include where phi == true
+        }
         attr authority "US Department of Health and Human Services"
         attr regulation_citation "45 CFR Part 160 and Part 164"
         attr mandatory_audit_interval "Annual"
@@ -21,7 +23,9 @@ layer "Governance & Policy" {
         tags ["Regulatory", "PCI-DSS", "Financial", "Payments"]
         standard_type "Regulatory"
         framework "PCI-DSS"
-        include env_saas_stripe_network
+        applies_to {
+            include env_saas_stripe_network
+        }
         attr authority "PCI Security Standards Council"
         attr standard_version "4.0"
         attr validation_type "Report on Compliance (ROC) Level 1"
@@ -44,7 +48,9 @@ layer "Governance & Policy" {
         tags ["Regulatory", "NAIC AI", "AIGovernance", "Ethics"]
         standard_type "Regulatory"
         framework "NAIC AI"
-        include agent
+        applies_to {
+            include agent
+        }
         attr authority "National Association of Insurance Commissioners"
         attr core_principles "Fairness, Transparency, Accountability, Data Adequacy"
     }
@@ -60,9 +66,11 @@ layer "Governance & Policy" {
         enforcement "Mandatory"
         priority "Critical"
         framework "HIPAA"
-        include where phi == true
-        include app_health_claims_adjudicator
-        include app_clinical_preauth_service
+        applies_to {
+            include where phi == true
+            include app_health_claims_adjudicator
+            include app_clinical_preauth_service
+        }
         attr review_cycle "Annual"
         attr penalty_for_noncompliance "Termination and Statutory Reporting"
         attr data_classification_scope "Restricted PHI"
@@ -82,8 +90,10 @@ layer "Governance & Policy" {
         enforcement "Mandatory"
         priority "Critical"
         framework "NAIC AI"
-        include agent
-        include app_ubi_rating_service
+        applies_to {
+            include agent
+            include app_ubi_rating_service
+        }
         attr review_cycle "Quarterly Independent Audit"
         attr statistical_test "Adverse Impact Ratio (AIR) Check"
         attr governance_board "Enterprise AI Ethics Committee"
@@ -103,8 +113,10 @@ layer "Governance & Policy" {
         enforcement "Mandatory"
         priority "High"
         framework "GDPR"
-        include app_aura_mobile
-        include app_telematics_stream_ingestor
+        applies_to {
+            include app_aura_mobile
+            include app_telematics_stream_ingestor
+        }
         attr consent_mechanism "In-App Cryptographic Opt-In"
         attr right_to_be_forgotten "30-Day Purge SLA"
 
@@ -122,8 +134,10 @@ layer "Governance & Policy" {
         enforcement "Mandatory"
         priority "Critical"
         framework "SOC2"
-        include system_core_insurance_engines
-        include system_shared_insurance_core
+        applies_to {
+            include system_core_insurance_engines
+            include system_shared_insurance_core
+        }
         attr drill_cadence "Semi-Annual Failover Simulation"
         attr primary_failover_region "Azure Central US"
 

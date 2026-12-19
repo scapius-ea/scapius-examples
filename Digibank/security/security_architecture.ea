@@ -118,8 +118,10 @@ layer "Security Architecture" {
             framework "PCI-DSS"
             standard_type "Industry"
             enforcement "Mandatory"
-            include system_payments
-            include system_credit_card
+            applies_to {
+                include system_payments
+                include system_credit_card
+            }
         }
 
         standard standard_iso_27001 "ISO/IEC 27001:2022" {
@@ -128,8 +130,10 @@ layer "Security Architecture" {
             framework "ISO27001"
             standard_type "International"
             enforcement "Mandatory"
-            include system_compliance
-            include app_sanctions_screening
+            applies_to {
+                include system_compliance
+                include app_sanctions_screening
+            }
         }
 
         standard standard_sox "Sarbanes-Oxley Act" {
@@ -138,9 +142,11 @@ layer "Security Architecture" {
             framework "SOX"
             standard_type "Regulatory"
             enforcement "Mandatory"
-            include system_core_banking
-            include app_sar_filing
-            include system_regulatory_reporting
+            applies_to {
+                include system_core_banking
+                include app_sar_filing
+                include system_regulatory_reporting
+            }
         }
 
         standard standard_internal_secure_coding "DigiBank Secure Software Development Standard" {
@@ -149,7 +155,9 @@ layer "Security Architecture" {
             framework "Secure SDLC"
             standard_type "Internal"
             enforcement "Recommended"
-            include system_core_banking_cloud
+            applies_to {
+                include system_core_banking_cloud
+            }
         }
     }
 
