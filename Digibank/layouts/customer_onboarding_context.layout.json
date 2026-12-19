@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "viewId": "customer_onboarding_context",
   "revision": "sha256:e5ef7d658402615585998714c23da52a9b2955ab9032331f5117afafc5d9bf76",
-  "updatedAtUtc": "2026-12-15T08:20:01.99652Z",
+  "updatedAtUtc": "2026-12-19T03:04:03.756583Z",
   "nodes": {
     "cap_identity_verification": {
       "x": 24,

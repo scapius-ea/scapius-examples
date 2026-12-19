@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Onboarding Product Team"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "13 minutes"
         sla "5 minutes"
 
@@ -54,7 +54,7 @@ layer "Business Architecture" {
         owner "Lending Operations"
         criticality "Business-Critical"
         risk "High"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "2 hours"
     }
 
@@ -63,7 +63,7 @@ layer "Business Architecture" {
         owner "Core Payment Team"
         criticality "Mission-Critical"
         risk "Low"
-        automation_level "Fully-Automated"
+        automation_level "Automated"
         attr duration "2 seconds"
         sla "5 seconds"
     }

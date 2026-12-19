@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "viewId": "strategy_view",
   "revision": "sha256:62e734ec0a9335686ad068a5c591a70c872ded1167df1ff49e4dffe43ab662d1",
-  "updatedAtUtc": "2026-12-15T08:18:13.036527Z",
+  "updatedAtUtc": "2026-12-19T02:51:04.760108Z",
   "nodes": {
     "goal_double_customers": {
       "x": 1063,

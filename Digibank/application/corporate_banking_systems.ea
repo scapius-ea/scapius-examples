@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "Business account management, cash management, commercial lending, and trade finance processing"
             owner "VP Corporate Banking"
             criticality "Business-Critical"
-            risk "Medium"
             cost 860000 year
             version "3.6.0"
             status "Active"

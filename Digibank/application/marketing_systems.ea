@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "Omni-channel campaign orchestration and customer engagement platform"
             owner "VP Marketing Technology"
             criticality "Business-Critical"
-            risk "Medium"
             cost 540000 year
             version "Summer '26"
             status "Active"
@@ -62,7 +61,6 @@ layer "Application Architecture" {
             description "Unified customer profile store powering segmentation, personalization, and marketing analytics"
             owner "Director of Customer Analytics"
             criticality "Business-Critical"
-            risk "Medium"
             cost 410000 year
             version "3.4.0"
             status "Active"
@@ -113,7 +111,6 @@ layer "Application Architecture" {
             description "Web content management and social publishing platform for brand and marketing content"
             owner "Head of Brand"
             criticality "Standard"
-            risk "Low"
             cost 95000 year
             version "9.2"
             status "Active"

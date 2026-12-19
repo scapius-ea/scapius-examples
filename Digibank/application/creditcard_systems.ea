@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "End-to-end credit card issuance, authorization, rewards, and dispute management"
             owner "Head of Credit Card Operations"
             criticality "Mission-Critical"
-            risk "Medium"
             cost 980000 year
             version "6.2.0"
             status "Active"

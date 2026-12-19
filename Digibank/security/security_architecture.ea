@@ -161,7 +161,7 @@ layer "Security Architecture" {
             tags ["identity-attack", "credential-stuffing"]
             likelihood Medium
             impact High
-            probability 35
+            probability 0.35
             mitigation_status Mitigated
         }
 
@@ -172,7 +172,7 @@ layer "Security Architecture" {
             tags ["insider-threat"]
             likelihood Low
             impact Critical
-            probability 8
+            probability 0.08
             mitigation_status Open
         }
 
@@ -183,7 +183,7 @@ layer "Security Architecture" {
             tags ["availability-attack"]
             likelihood Medium
             impact Medium
-            probability 40
+            probability 0.40
             mitigation_status Mitigated
         }
 
@@ -194,7 +194,7 @@ layer "Security Architecture" {
             tags ["data-integrity"]
             likelihood Low
             impact Critical
-            probability 5
+            probability 0.05
             mitigation_status Open
         }
 
@@ -205,7 +205,7 @@ layer "Security Architecture" {
             tags ["data-leakage"]
             likelihood Low
             impact Medium
-            probability 15
+            probability 0.15
             mitigation_status Accepted
         }
 
@@ -216,7 +216,7 @@ layer "Security Architecture" {
             tags ["ai-governance", "least-privilege"]
             likelihood Medium
             impact High
-            probability 22
+            probability 0.22
             mitigation_status Open
         }
 
@@ -227,7 +227,7 @@ layer "Security Architecture" {
             tags ["card-fraud", "identity-attack"]
             likelihood High
             impact High
-            probability 45
+            probability 0.45
             mitigation_status Mitigated
         }
 

@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "Digital mortgage application intake, underwriting decisioning, and ongoing loan servicing"
             owner "VP Mortgage Lending"
             criticality "Business-Critical"
-            risk "Medium"
             cost 720000 year
             version "8.1.0"
             status "Active"

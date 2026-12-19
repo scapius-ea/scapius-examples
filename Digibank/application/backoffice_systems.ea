@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "Enterprise financial management platform covering general ledger, accounts payable/receivable, and statutory reporting"
             owner "VP Finance Operations"
             criticality "Business-Critical"
-            risk "Low"
             cost 550000 year
             version "12.2"
             status "Active"
@@ -70,7 +69,6 @@ layer "Application Architecture" {
             description "Automated matching and exception management for nostro/vostro and internal ledger reconciliation"
             owner "Head of Treasury Operations"
             criticality "Business-Critical"
-            risk "Medium"
             cost 280000 year
             version "5.1"
             status "Active"
@@ -127,7 +125,6 @@ layer "Application Architecture" {
             description "Core human resources platform covering the employee lifecycle from hire to retire"
             owner "Chief People Officer"
             criticality "Business-Critical"
-            risk "Low"
             cost 310000 year
             version "2024.1"
             status "Active"

@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "Head of Regulatory Affairs"
         criticality "Mission-Critical"
         risk "High"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "5 days"
         sla "Regulatory deadline"
     }
@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Chief Privacy Officer"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Fully-Automated"
+        automation_level "Automated"
         attr duration "Instant"
     }
 
@@ -43,7 +43,7 @@ layer "Business Architecture" {
         owner "Chief Privacy Officer"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "30 days"
         sla "30 calendar days"
     }

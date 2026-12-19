@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "IVR call routing, omnichannel ticketing, and knowledge base supporting the phone and chat support channels"
             owner "Head of Contact Center Operations"
             criticality "Business-Critical"
-            risk "Low"
             cost 410000 year
             version "2024.3"
             status "Active"

@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "VP Marketing Technology"
         criticality "Standard"
         risk "Low"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "2 weeks"
     }
 
@@ -33,7 +33,7 @@ layer "Business Architecture" {
         owner "Director of Customer Analytics"
         criticality "Standard"
         risk "Low"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "1 day"
     }
 }

@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Head of Treasury Operations"
         criticality "Business-Critical"
         risk "Low"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "45 minutes"
         sla "2 hours"
     }
@@ -44,7 +44,7 @@ layer "Business Architecture" {
         owner "Chief People Officer"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "3 hours"
     }
 
@@ -53,7 +53,7 @@ layer "Business Architecture" {
         owner "Chief People Officer"
         criticality "Standard"
         risk "Low"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "5 days"
     }
 }

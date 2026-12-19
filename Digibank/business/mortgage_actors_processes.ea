@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "Mortgage Operations Lead"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "30-45 minutes"
     }
 
@@ -33,7 +33,7 @@ layer "Business Architecture" {
         owner "Chief Underwriting Officer"
         criticality "Business-Critical"
         risk "High"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "5-10 business days"
         sla "10 business days"
 
@@ -50,7 +50,7 @@ layer "Business Architecture" {
         owner "Mortgage Servicing Operations"
         criticality "Business-Critical"
         risk "Low"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "Recurring monthly cycle"
     }
 }

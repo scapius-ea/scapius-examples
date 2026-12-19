@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "Deposit Operations Lead"
         criticality "Business-Critical"
         risk "Low"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "Instant to 1 business day"
         sla "1 business day"
     }
@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Deposit Operations Lead"
         criticality "Standard"
         risk "Low"
-        automation_level "Fully-Automated"
+        automation_level "Automated"
         attr duration "Automated monthly batch"
     }
 
@@ -43,7 +43,7 @@ layer "Business Architecture" {
         owner "Head of Contact Center Operations"
         criticality "Business-Critical"
         risk "Low"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "Under 60 seconds to route"
         sla "80% of calls answered within 60 seconds"
     }

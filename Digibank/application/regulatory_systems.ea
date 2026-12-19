@@ -5,7 +5,6 @@ layer "Application Architecture" {
             description "Automates preparation, validation, and submission of regulatory filings to financial authorities"
             owner "Head of Regulatory Affairs"
             criticality "Mission-Critical"
-            risk "Medium"
             cost 390000 year
             version "4.0.1"
             status "Active"
@@ -57,7 +56,6 @@ layer "Application Architecture" {
             description "Manages customer consent capture, preference centers, and data subject rights requests"
             owner "Chief Privacy Officer"
             criticality "Business-Critical"
-            risk "Medium"
             cost 180000 year
             version "2.2.0"
             status "Active"

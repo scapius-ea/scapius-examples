@@ -4,7 +4,6 @@ layer "Application Architecture" {
         description "The relational transactional ledger system"
         owner "Core Banking Platform Team"
         criticality "Mission-Critical"
-        risk "Low"
         cost 1200000 year
         version "9.4.1"
         status "Active"
@@ -121,7 +120,6 @@ layer "Application Architecture" {
         description "Cloud-native, event-sourced ledger platform replacing the mainframe core"
         owner "Core Banking Platform Team"
         criticality "Mission-Critical"
-        risk "Medium"
         cost 3500000 year
         version "0.9.0-beta"
         status "Planned"
@@ -150,7 +148,6 @@ layer "Application Architecture" {
         description "Handles routing and integration with external payment networks"
         owner "Payments Engineering"
         criticality "Mission-Critical"
-        risk "Medium"
         cost 650000 year
         version "2.1.0"
         status "Active"
@@ -211,7 +208,6 @@ layer "Application Architecture" {
         description "Monitors activities and scans for financial crime patterns"
         owner "Compliance Ops"
         criticality "Business-Critical"
-        risk "High"
         cost 450000 year
         version "1.8.0"
         time Tolerate

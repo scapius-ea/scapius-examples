@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "Head of Credit Card Operations"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "High"
+        automation_level "Automated"
         attr duration "Instant decision, 5-7 days physical delivery"
         sla "Instant decision"
     }
@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Card Processing Operations"
         criticality "Mission-Critical"
         risk "Low"
-        automation_level "Fully-Automated"
+        automation_level "Automated"
         attr duration "Under 200 milliseconds"
         sla "300ms p99"
 
@@ -51,7 +51,7 @@ layer "Business Architecture" {
         owner "Card Operations Analyst Team"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "Up to 45 days per network rules"
         sla "45 calendar days"
     }

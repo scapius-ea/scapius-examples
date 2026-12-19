@@ -24,7 +24,7 @@ layer "Business Architecture" {
         owner "Corporate Onboarding Lead"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "3-5 business days"
         sla "5 business days"
     }
@@ -34,7 +34,7 @@ layer "Business Architecture" {
         owner "Chief Underwriting Officer"
         criticality "Business-Critical"
         risk "High"
-        automation_level "Medium"
+        automation_level "Partial"
         attr duration "10-15 business days"
     }
 
@@ -43,7 +43,7 @@ layer "Business Architecture" {
         owner "Head of Trade Finance"
         criticality "Business-Critical"
         risk "Medium"
-        automation_level "Low"
+        automation_level "Assisted"
         attr duration "2-7 business days"
     }
 
@@ -52,7 +52,7 @@ layer "Business Architecture" {
         owner "Head of Treasury Sales"
         criticality "Mission-Critical"
         risk "Low"
-        automation_level "Fully-Automated"
+        automation_level "Automated"
         attr duration "End-of-day batch plus real-time reporting"
         sla "99.9% batch completion"
     }

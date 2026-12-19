@@ -91,7 +91,7 @@ layer "Business Architecture" {
         description "Automated ingestion of violent deceleration telemetry, G-force validation, photo upload, and micro-claim triage"
         owner "Head of Auto Claims"
         tags ["Claims", "Telematics", "Auto", "Process"]
-        automation_level "High"
+        automation_level "Automated"
         attr target_cycle_time "4 minutes"
         attr stp_eligibility_rate "78%"
         attr annual_volume "240,000 claims/year"
@@ -113,7 +113,7 @@ layer "Business Architecture" {
         description "Continuous automated underwriting pulling prescription history, FHIR health records, and MIB risk scores"
         owner "Head of Life Underwriting"
         tags ["Life", "Underwriting", "Automation", "Process"]
-        automation_level "High"
+        automation_level "Automated"
         attr target_cycle_time "5 minutes"
         attr stp_eligibility_rate "70%"
         attr annual_volume "95,000 policies/year"
