@@ -131,6 +131,7 @@ views {
         include app_auto_claims_engine
         include app_telematics_stream_ingestor
         include app_instant_disbursement_gateway
+        include control_azure_keyvault_hsm
 
         auto_layout LeftToRight
     }
@@ -262,7 +263,8 @@ views {
         }
 
         section finops "Spend, Modernization & Portfolio" {
-            widget spend_by_time "Annual Spend by TIME" {
+            widget spend_by_time "Annual App Spend by TIME" {
+                description "Annualized recurring spend for apps only (excludes systems, environments, and agents)."
                 include app
                 measure sum(cost.annual)
                 group_by time
