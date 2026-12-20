@@ -132,6 +132,7 @@ views {
         include app_telematics_stream_ingestor
         include app_instant_disbursement_gateway
         include control_azure_keyvault_hsm
+        include control_hardware_pki_signature
 
         auto_layout LeftToRight
     }
