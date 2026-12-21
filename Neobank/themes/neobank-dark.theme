@@ -561,36 +561,28 @@ theme dark "material-grayscale" {
     // ==============================================================================
     // 14. Semantic Conditional Overrides: Lifecycle Phase
     // ==============================================================================
-    style * where phase == "Plan" {
+    style * where lifecycle.phase == "Plan" {
         fill "#1d2027"
         stroke "#64748b"
         stroke_width "1px"
         color "#cbd5e1"
     }
 
-    style * where phase == "Build" {
+    style * where lifecycle.phase == "Build" {
         fill "#1e3a5f33"
         stroke "#60a5fa"
         stroke_width "1.5px"
         color "#93c5fd"
     }
 
-    style * where phase == "Run" {
+    style * where lifecycle.phase == "Run" {
         fill "#064e3b33"
         stroke "#4ade80"
         stroke_width "1.5px"
         color "#86efac"
     }
 
-    style * where phase == "PhaseOut" {
-        fill "#78350f33"
-        stroke "#fbbf24"
-        stroke_width "1.5px"
-        stroke_style "dashed"
-        color "#fde68a"
-    }
-
-    style * where phase == "Retired" {
+    style * where lifecycle.phase == "Retire" {
         fill "#1d2027"
         stroke "#475569"
         stroke_width "1px"

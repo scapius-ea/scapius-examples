@@ -36,6 +36,22 @@ workspace neo_bank "Neo Bank Enterprise Architecture" {
             curve_type "smooth_step"
             arrow "diamond"
         }
+
+        style app where id == "app_mobile_banking" {
+            icon "smartphone"
+        }
+
+        style app where id == "app_instant_pay" {
+            icon "aws:api-gateway"
+        }
+
+        style app where id == "app_auth_api" {
+            icon "shield-check"
+        }
+
+        style system where id == "system_core_banking" {
+            icon "assets:systems/core-banking.svg"
+        }
     }
 
     views {

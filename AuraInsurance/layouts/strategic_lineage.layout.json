@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "viewId": "strategic_lineage",
-  "revision": "sha256:a96125bfdac4c1b5864fe3dbeb311521e695662dfd738dd3bff4760e2ba107ca",
-  "updatedAtUtc": "2026-12-17T03:30:48.312494Z",
+  "revision": "sha256:64122916882322e874bd4073f9255ea119e431b6714c67ba21ad153c4f34861e",
+  "updatedAtUtc": "2026-12-20T09:10:30.856346Z",
   "nodes": {
     "inf_aks_core_cluster": {
       "x": 24,
@@ -11,7 +11,7 @@
       "height": 183
     },
     "env_azure_prod_eastus2": {
-      "x": 614,
+      "x": 1465,
       "y": 40,
       "width": 324,
       "height": 267,
@@ -24,20 +24,20 @@
       "height": 183
     },
     "cap_claims_operations": {
-      "x": 885,
+      "x": 1132,
       "y": 1394,
       "width": 324,
       "height": 267,
       "collapsed": false
     },
     "proc_instant_car_fnol": {
-      "x": 1108,
-      "y": 1003,
+      "x": 834,
+      "y": 1006.1846758349704,
       "width": 280,
       "height": 190
     },
     "agent_auto_claims_stp_adjuster": {
-      "x": 1139,
+      "x": 974,
       "y": 127,
       "width": 280,
       "height": 184
@@ -49,7 +49,7 @@
       "height": 197
     },
     "system_core_insurance_engines": {
-      "x": 820,
+      "x": 1319,
       "y": 517,
       "width": 324,
       "height": 281,
@@ -68,11 +68,23 @@
       "height": 204
     },
     "lineageNote": {
-      "x": -101.337539436819,
+      "x": 584,
       "y": 517,
       "width": 340,
       "height": 156
     }
   },
-  "edges": {}
+  "edges": {
+    "app_auto_claims_engine-realizes-cap_instant_fnol_intake": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 192,
+        "y": -98,
+        "width": null,
+        "height": null
+      }
+    }
+  }
 }
