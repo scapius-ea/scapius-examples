@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ai_agent_fleet",
+  "revision": "sha256:fb92e6c84375ef5a7b27a265d8cd6c59c497b7adba13ec968dfb64b919c361a6",
+  "updatedAtUtc": "2026-12-23T02:26:39.555173Z",
+  "nodes": {
+    "ai_customer_facing": {
+      "x": 40,
+      "y": 40,
+      "width": 328,
+      "height": 1582,
+      "collapsed": false
+    },
+    "ai_supply_ops": {
+      "x": 735,
+      "y": 864,
+      "width": 328,
+      "height": 1582,
+      "collapsed": false
+    },
+    "act_shopper": {
+      "x": 753,
+      "y": 2506,
+      "width": 280,
+      "height": 186
+    },
+    "act_store_manager": {
+      "x": 1423,
+      "y": 1187,
+      "width": 280,
+      "height": 186
+    },
+    "act_warehouse_worker": {
+      "x": 1423,
+      "y": 1964,
+      "width": 280,
+      "height": 186
+    },
+    "act_merchandiser": {
+      "x": 735,
+      "y": 206,
+      "width": 280,
+      "height": 186
+    },
+    "act_demand_planner": {
+      "x": 1423,
+      "y": 1705,
+      "width": 280,
+      "height": 186
+    },
+    "proc_order_routing": {
+      "x": 1423,
+      "y": 1446,
+      "width": 280,
+      "height": 186
+    },
+    "proc_returns_reverse": {
+      "x": 1423,
+      "y": 2364,
+      "width": 280,
+      "height": 186
+    },
+    "proc_fraud_review": {
+      "x": 1423,
+      "y": 928,
+      "width": 280,
+      "height": 186
+    },
+    "proc_campaign_execution": {
+      "x": 735,
+      "y": 618,
+      "width": 280,
+      "height": 186
+    },
+    "agent_shopping_concierge": {
+      "x": 24,
+      "y": 1347,
+      "width": 280,
+      "height": 211
+    },
+    "agent_support_resolver": {
+      "x": 24,
+      "y": 1088,
+      "width": 280,
+      "height": 211
+    },
+    "agent_dynamic_pricer": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 211
+    },
+    "agent_markdown_advisor": {
+      "x": 24,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "agent_demand_forecaster": {
+      "x": 24,
+      "y": 829,
+      "width": 280,
+      "height": 211
+    },
+    "agent_order_sourcer": {
+      "x": 24,
+      "y": 570,
+      "width": 280,
+      "height": 211
+    },
+    "agent_slotting_ai": {
+      "x": 24,
+      "y": 1088,
+      "width": 280,
+      "height": 211
+    },
+    "agent_returns_triage": {
+      "x": 24,
+      "y": 1347,
+      "width": 280,
+      "height": 211
+    },
+    "agent_fraud_investigator": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 211
+    },
+    "agent_catalog_enricher": {
+      "x": 24,
+      "y": 570,
+      "width": 280,
+      "height": 211
+    },
+    "agent_campaign_copy": {
+      "x": 24,
+      "y": 829,
+      "width": 280,
+      "height": 211
+    },
+    "agent_shrink_detector": {
+      "x": 24,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "agent_shopping_concierge-serves-act_shopper": {
+      "startPoint": {
+        "x": 383,
+        "y": 1493,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 655,
+        "y": 2630,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 2607,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 655,
+          "y": 2607,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "agent_support_resolver-serves-act_shopper": {
+      "startPoint": {
+        "x": 393,
+        "y": 1234,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 393,
+        "y": 2568,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

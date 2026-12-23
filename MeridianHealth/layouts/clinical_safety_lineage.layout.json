@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "viewId": "clinical_safety_lineage",
+  "revision": "sha256:ad53ebd6173f464e95ff536350a5f90e9dab9e3f543f776087828a7d2de5c128",
+  "updatedAtUtc": "2026-12-23T06:34:34.722021Z",
+  "nodes": {
+    "cap_emergency_triage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_patient_access": {
+      "x": 285,
+      "y": 545,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_ehr_charting": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_bedside_monitoring": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_clinical_care": {
+      "x": 771,
+      "y": 545,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_clinical_scribe": {
+      "x": 847,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "agent_sepsis_monitor": {
+      "x": 1187,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_cloud_ehr": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 400,
+      "y": 40,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_patient_safety": {
+      "x": 686,
+      "y": 2054,
+      "width": 280,
+      "height": 211
+    },
+    "goal_clinician_time": {
+      "x": 673,
+      "y": 1647,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_sepsis_lead_time": {
+      "x": 1220,
+      "y": 1346,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_charting_time": {
+      "x": 673,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ed_wait_time": {
+      "x": 309,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "kpi_ed_wait_time-influences-goal_patient_safety": {
+      "startPoint": {
+        "x": 449,
+        "y": 1974,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 756,
+        "y": 1974,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

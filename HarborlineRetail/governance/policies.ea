@@ -1,0 +1,240 @@
+layer "Governance & Policy" {
+
+    standard standard_pci_dss "PCI-DSS v4.0" {
+        description "Payment Card Industry requirements for all stores, payment switches, vaults and checkout pages"
+        owner "Chief Information Security Officer"
+        tags ["PCI-DSS", "Payments", "Audit"]
+        framework "PCI-DSS"
+        standard_type "Regulatory"
+        version "4.0"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include app_payment_gateway
+            include app_payment_legacy_switch
+            include app_pos_core
+            include app_pos_legacy_na
+            include app_pos_legacy_acquired
+            include app_self_checkout
+            include app_web_na
+            include app_web_eu
+            include data_payment_tokens
+        }
+
+        relationships {
+            app_payment_gateway governed_by this "Level 1 ROC validated" { status "Compliant" }
+            app_pos_core governed_by this "P2PE terminals deployed" { status "Compliant" }
+            app_self_checkout governed_by this "Validated lane config" { status "Compliant" }
+            app_web_na governed_by this "Req 6.4.3 script monitoring active" { status "Compliant" }
+            app_web_eu governed_by this "Req 6.4.3 script monitoring active" { status "Compliant" }
+            data_payment_tokens governed_by this "HSM vault encryption" { status "Compliant" }
+            app_pos_legacy_na governed_by this "TLS hardening gap" { status "Non-Compliant" }
+            app_payment_legacy_switch governed_by this "Retiring April 2027" { status "Exempt" }
+            app_pos_legacy_acquired governed_by this "Retiring May 2027" { status "Exempt" }
+        }
+    }
+
+    standard standard_sox "SOX IT General Controls" {
+        description "Financial reporting controls covering ERP, ledger, tax, procurement and access reviews"
+        owner "Group Controller"
+        tags ["SOX", "Finance", "Audit"]
+        framework "SOX"
+        standard_type "Regulatory"
+        version "2024"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include app_sap_s4hana
+            include app_sap_ecc_legacy
+            include app_tax_engine
+            include app_recon_blackline
+            include data_financial_ledger
+        }
+
+        relationships {
+            app_sap_s4hana governed_by this "Segregation of duties tested" { status "Compliant" }
+            app_tax_engine governed_by this "Quarterly audit passed" { status "Compliant" }
+            app_recon_blackline governed_by this "Automated close controls" { status "Compliant" }
+            data_financial_ledger governed_by this "Immutable GL history" { status "Compliant" }
+            app_sap_ecc_legacy governed_by this "Manual compensating access review"
+        }
+    }
+
+    standard standard_gdpr_ccpa "GDPR and CCPA Privacy Rules" {
+        description "Shopper consent, right-to-delete and marketing opt-out obligations across NA and EU"
+        owner "Chief Privacy Officer"
+        tags ["GDPR", "CCPA", "Privacy", "PII"]
+        framework "GDPR"
+        standard_type "Regulatory"
+        version "2024"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include where pii == true
+            include app_cdp_core
+            include app_email_esp
+            include app_loyalty_ledger
+        }
+
+        relationships {
+            app_cdp_core governed_by this "Consent flags enforced" { status "Compliant" }
+            app_email_esp governed_by this "Automated unsubscribe sync" { status "Compliant" }
+            app_loyalty_ledger governed_by this "DSAR deletion workflow" { status "Compliant" }
+            data_customer_profiles governed_by this "Data retention policy active" { status "Compliant" }
+            data_employee_records governed_by this "Restricted HR access" { status "Compliant" }
+        }
+    }
+
+    standard standard_iso27001 "ISO/IEC 27001" {
+        description "Enterprise ISMS governing cloud infrastructure, identity, APIs and monitoring"
+        owner "Chief Information Security Officer"
+        tags ["ISO-27001", "Cyber"]
+        framework "ISO 27001"
+        standard_type "Industry"
+        version "2022"
+        enforcement "enforced"
+        status "Active"
+
+        applies_to {
+            include app_okta_iam
+            include app_siem_sentinel
+            include app_secrets_vault
+            include app_api_gateway
+        }
+
+        relationships {
+            app_okta_iam governed_by this "MFA and SSO" { status "Compliant" }
+            app_siem_sentinel governed_by this "24x7 monitoring" { status "Compliant" }
+            app_secrets_vault governed_by this "Automated key rotation" { status "Compliant" }
+            app_api_gateway governed_by this "JWT middleware patch scheduled" { status "Non-Compliant" }
+        }
+    }
+
+    standard standard_iso42001 "ISO/IEC 42001 AI Management" {
+        description "Responsible AI guardrails, bias review and human oversight for retail agents"
+        owner "VP AI and ML"
+        tags ["AI", "ISO-42001", "Governance"]
+        framework "ISO 42001"
+        standard_type "Industry"
+        version "2023"
+        enforcement "enforced"
+        status "Active"
+
+        applies_to {
+            include app_ai_gateway
+            include agent
+            include data_ai_logs
+        }
+
+        relationships {
+            app_ai_gateway governed_by this "Central prompt shield" { status "Compliant" }
+            agent_shopping_concierge governed_by this "RAG grounded to catalog" { status "Compliant" }
+            agent_support_resolver governed_by this "Auto-refund capped at $50" { status "Compliant" }
+            agent_dynamic_pricer governed_by this "Margin floor enforced" { status "Compliant" }
+            agent_fraud_investigator governed_by this "Analyst signs chargebacks" { status "Compliant" }
+            agent_shrink_detector governed_by this "Fairness audit pending"
+            data_ai_logs governed_by this "12 month audit retention" { status "Compliant" }
+        }
+    }
+
+    policy policy_peak_change_freeze "Peak Season Change Freeze Policy" {
+        description "Freezes non-emergency changes on Tier-1 storefronts, POS, OMS and WMS from October 20 through January 5"
+        owner "Chief Information Officer"
+        framework "ISO 27001"
+        policy_type "Operational"
+        enforcement "mandatory"
+        priority "Critical"
+        status "Active"
+
+        applies_to {
+            include app_web_na
+            include app_dom_oms
+            include app_wms_na
+            include app_pos_core
+        }
+
+        relationships {
+            app_web_na governed_by this "Enforced via CI/CD gate" { status "Compliant" }
+            app_dom_oms governed_by this "Enforced via ServiceNow" { status "Compliant" }
+            app_wms_na governed_by this "Enforced by DC ops" { status "Compliant" }
+            app_pos_core governed_by this "Ring-fenced store release" { status "Compliant" }
+        }
+    }
+
+    policy policy_consolidation "One Core Platform Consolidation Policy" {
+        description "Prohibits renewing duplicate acquired POS, WMS, ERP, BI or loyalty contracts"
+        owner "Chief Enterprise Architect"
+        framework "EA Standards"
+        policy_type "IT Governance"
+        enforcement "recommended"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_web_legacy_monolith
+            include app_wms_legacy_eu
+            include app_wms_legacy_apac
+            include app_legacy_sku_as400
+            include app_bi_legacy_cognos
+            include app_loyalty_legacy
+        }
+
+        relationships {
+            app_web_legacy_monolith governed_by this "No renewal approved" { status "Exempt" }
+            app_wms_legacy_eu governed_by this "Replatform funded" { status "Compliant" }
+            app_wms_legacy_apac governed_by this "Replatform scoped"
+            app_legacy_sku_as400 governed_by this "Decommission May 2027" { status "Exempt" }
+            app_bi_legacy_cognos governed_by this "Decommission April 2027" { status "Exempt" }
+            app_loyalty_legacy governed_by this "Decommission March 2027" { status "Exempt" }
+        }
+    }
+
+    policy policy_ai_oversight "Retail AI Autonomy and Refund Cap Policy" {
+        description "Requires human approval for dynamic price drops above 15 percent and caps autonomous refunds at $50"
+        owner "VP AI and ML"
+        framework "ISO 42001"
+        policy_type "AI Governance"
+        enforcement "enforced"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include agent_dynamic_pricer
+            include agent_support_resolver
+            include agent_order_sourcer
+            include agent_demand_forecaster
+        }
+
+        relationships {
+            agent_dynamic_pricer governed_by this "Price floor enforced" { status "Compliant" }
+            agent_support_resolver governed_by this "Refund cap enforced" { status "Compliant" }
+            agent_order_sourcer governed_by this "Sourcing rules audited" { status "Compliant" }
+            agent_demand_forecaster governed_by this "Weekly planner review" { status "Compliant" }
+        }
+    }
+
+    policy policy_vendor_security "SaaS Vendor Assurance Policy" {
+        description "Requires annual SOC 2 Type II, SSO via Okta and data-residency confirmation for all SaaS vendors"
+        owner "Chief Information Security Officer"
+        framework "ISO 27001"
+        policy_type "Vendor Risk Management"
+        enforcement "enforced"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_cdp_core
+            include app_workday_hcm
+            include app_procurement_coupa
+        }
+
+        relationships {
+            app_cdp_core governed_by this "SOC 2 verified" { status "Compliant" }
+            app_workday_hcm governed_by this "SOC 2 verified" { status "Compliant" }
+            app_procurement_coupa governed_by this "SOC 2 verified" { status "Compliant" }
+        }
+    }
+}

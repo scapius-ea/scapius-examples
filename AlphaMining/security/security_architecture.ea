@@ -1,0 +1,710 @@
+layer "Security Architecture" {
+
+    // ==========================================
+    // 1. Trust boundaries
+    // ==========================================
+    trust_boundary tb_ot_zone "Plant OT Zone (Purdue Levels 0 to 3)" {
+        description "Controllers, SCADA, DCS and the historian, segmented from corporate IT"
+        owner "Chief Information Security Officer"
+        boundary_type "Zone"
+        trust_level "Medium"
+        attr zone_type "IEC 62443 Zone"
+
+        relationships {
+            this encloses app_legacy_scada "Legacy SCADA sits in the OT zone"
+            this encloses app_modern_scada "New SCADA sits in the OT zone"
+            this encloses app_dcs_honeywell "DCS sits in the OT zone"
+            this encloses app_aveva_historian "Historian sits in the OT zone"
+            this encloses inf_scada_hosts "SCADA servers sit in the OT zone"
+            this encloses inf_site_ot_network "OT network is the zone fabric"
+        }
+    }
+
+    trust_boundary tb_industrial_dmz "Industrial DMZ" {
+        description "Brokered connectivity between OT and IT where the edge gateway and patch relay live"
+        owner "Chief Information Security Officer"
+        boundary_type "DMZ"
+        trust_level "Low"
+        attr zone_type "IEC 62443 Conduit"
+
+        relationships {
+            this encloses app_edge_gateway "Gateway is the only path from OT to cloud"
+            this encloses inf_stack_edge_nodes "Edge nodes straddle the DMZ"
+        }
+    }
+
+    trust_boundary tb_corporate_network "Corporate IT Network" {
+        description "Perth and site office networks for business applications and end user devices"
+        owner "Chief Information Security Officer"
+        boundary_type "Network"
+        trust_level "Medium"
+
+        relationships {
+            this encloses app_sap_ecc "ECC is on the corporate network"
+            this encloses app_payroll_as400 "Payroll is on the corporate network"
+            this encloses app_sales_workbook "Workbook back end is on the corporate network"
+            this encloses app_sharepoint_docs "SharePoint is on the corporate network"
+            this encloses inf_oracle_cluster "Database cluster is on the corporate network"
+            this encloses inf_as400 "AS/400 is on the corporate network"
+        }
+    }
+
+    trust_boundary tb_azure_landing_zone "Azure Landing Zone" {
+        description "Hub and spoke Azure subscriptions with private endpoints and policy guardrails"
+        owner "Head of Cloud Platform"
+        boundary_type "Cloud"
+        trust_level "High"
+
+        relationships {
+            this encloses app_databricks_lakehouse "Lakehouse runs in the landing zone"
+            this encloses inf_adls_storage "Storage runs in the landing zone"
+            this encloses inf_databricks_workspace "Workspace runs in the landing zone"
+            this encloses inf_event_hubs "Ingest runs in the landing zone"
+        }
+    }
+
+    trust_boundary tb_ai_enclave "AI Model Enclave" {
+        description "Private endpoints, no public network access and logging for AI model services"
+        owner "Head of Data and Analytics"
+        boundary_type "Logical"
+        trust_level "High"
+
+        relationships {
+            this encloses app_ai_gateway "Gateway fronts all model access"
+            this encloses inf_azure_openai "Model services accept traffic only from the gateway"
+        }
+    }
+
+    trust_boundary tb_public_internet "Public Internet Zone" {
+        description "Untrusted network where contractors, suppliers and mobile users connect"
+        owner "Chief Information Security Officer"
+        boundary_type "Network"
+        trust_level "None"
+
+        relationships {
+            this encloses app_supplier_portal "Portal is internet facing"
+            this encloses app_field_mobile "Mobile back end is internet facing"
+            this encloses app_intelex_hse "SaaS is internet reachable"
+            this encloses app_workday_hcm "SaaS is internet reachable"
+            this encloses app_entra_id "Identity is internet reachable"
+        }
+    }
+
+    // ==========================================
+    // 2. Threats
+    // ==========================================
+    threat threat_ot_ransomware "Ransomware Reaching Plant Control Systems" {
+        description "Ransomware crossing from corporate IT into SCADA servers that cannot be patched, halting processing"
+        owner "Chief Information Security Officer"
+        tags ["Ransomware", "OT"]
+        category "DoS"
+        likelihood "High"
+        impact "Critical"
+        mitigation_status "Open"
+        attr threat_actor "Financially motivated criminal group"
+
+        relationships {
+            this targets app_legacy_scada "Encrypts SCADA servers"
+            this targets inf_scada_hosts "Exploits unsupported operating system"
+            this targets app_aveva_historian "Encrypts plant history"
+        }
+    }
+
+    threat threat_scada_command_spoof "Spoofed Control Commands to PLC and SCADA" {
+        description "Unauthenticated protocols let an attacker with network access issue setpoint changes"
+        owner "Process Control Manager"
+        tags ["OT", "Protocols"]
+        category "Spoofing"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Open"
+        attr attack_vector "Modbus and OPC DA without authentication"
+
+        relationships {
+            this targets app_legacy_scada "Sends forged commands"
+            this targets app_dcs_honeywell "Sends forged commands to controllers"
+        }
+    }
+
+    threat threat_plc_logic_tamper "Unauthorised Change to PLC Logic" {
+        description "Engineering workstation compromise leading to modified interlocks or alarm limits"
+        owner "Process Control Manager"
+        tags ["OT", "Engineering Workstation"]
+        category "Tampering"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Mitigated"
+        attr attack_vector "Compromised vendor laptop"
+
+        relationships {
+            this targets app_modern_scada "Alters control logic"
+            this targets app_dcs_honeywell "Alters control logic"
+        }
+    }
+
+    threat threat_resource_model_exfiltration "Exfiltration of Resource Model" {
+        description "Theft of block models and drill data by a departing employee or targeted intrusion, with market and takeover value"
+        owner "Chief Geologist"
+        tags ["IP", "Geology"]
+        category "Info Disclosure"
+        likelihood "Medium"
+        impact "High"
+        mitigation_status "Mitigated"
+        attr threat_actor "Insider or state sponsored group"
+
+        relationships {
+            this targets app_vulcan_geology "Copies block models from desktops"
+            this targets data_resource_model "Removes model files"
+            this targets app_deswik_planning "Copies schedules"
+        }
+    }
+
+    threat threat_erp_privilege_creep "Privilege Escalation in SAP ECC" {
+        description "Long-serving users and contractors holding roles that allow vendor changes and payment release together"
+        owner "Group Financial Controller"
+        tags ["ERP", "Segregation of Duties"]
+        category "Privilege Escalation"
+        likelihood "Medium"
+        impact "High"
+        mitigation_status "Accepted"
+        attr compensating_review "Quarterly access review"
+
+        relationships {
+            this targets app_sap_ecc "Abuses combined roles"
+            this targets data_vendor_master "Changes bank details"
+        }
+    }
+
+    threat threat_prompt_injection "Prompt Injection of AI Agents" {
+        description "Documents or incident text containing hidden instructions that steer an agent or expose data"
+        owner "Head of Data and Analytics"
+        tags ["AI", "LLM"]
+        category "Tampering"
+        likelihood "High"
+        impact "Medium"
+        mitigation_status "Open"
+        attr attack_vector "Poisoned documents and incident narratives"
+
+        relationships {
+            this targets agent_knowledge_assistant "Hidden instructions in retrieved documents"
+            this targets agent_hse_triage "Instructions embedded in incident text"
+            this targets app_ai_gateway "Attempts to bypass filters"
+        }
+    }
+
+    threat threat_training_data_poisoning "Training Data Poisoning" {
+        description "Bad sensor data or labels shift a predictive model so it misses real failures"
+        owner "Head of Data and Analytics"
+        tags ["AI", "ML"]
+        category "Tampering"
+        likelihood "Low"
+        impact "High"
+        mitigation_status "Accepted"
+        attr attack_vector "Manipulated sensor feeds"
+
+        relationships {
+            this targets agent_predictive_maintenance "Skews failure predictions"
+            this targets data_equipment_condition "Alters condition history"
+        }
+    }
+
+    threat threat_llm_data_leakage "Sensitive Data Leakage Through AI Prompts" {
+        description "Staff paste restricted geology or personal data into AI tools, or agents retrieve data a user should not see"
+        owner "Chief Information Security Officer"
+        tags ["AI", "Data Loss"]
+        category "Info Disclosure"
+        likelihood "High"
+        impact "High"
+        mitigation_status "Open"
+        attr attack_vector "User prompts and over-broad retrieval"
+
+        relationships {
+            this targets agent_geologist_copilot "Exposes drill and model data"
+            this targets data_ai_prompt_logs "Prompt logs contain personal data"
+            this targets app_ai_gateway "Gateway logs hold prompts"
+        }
+    }
+
+    threat threat_gnss_jamming "GNSS Jamming of Autonomous Trucks" {
+        description "Local jamming or spoofing of positioning signals near the pit, causing autonomous trucks to stop"
+        owner "Head of Autonomy"
+        tags ["Autonomy", "Positioning"]
+        category "DoS"
+        likelihood "Medium"
+        impact "High"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_autonomous_haulage "Disrupts truck positioning"
+        }
+    }
+
+    threat threat_supplier_account_takeover "Supplier Account Takeover and Invoice Fraud" {
+        description "Compromised supplier mailboxes lead to changed bank details submitted through the supplier portal"
+        owner "Supply Chain Manager"
+        tags ["Fraud", "BEC"]
+        category "Spoofing"
+        likelihood "High"
+        impact "Medium"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_supplier_portal "Submits fraudulent bank detail changes"
+            this targets data_vendor_master "Alters payee details"
+        }
+    }
+
+    threat threat_permit_repudiation "Disputed Permit Sign-Off" {
+        description "Paper and shared file sign-offs allow a worker to dispute who authorised isolation"
+        owner "Head of Safety"
+        tags ["Safety", "Audit"]
+        category "Repudiation"
+        likelihood "Low"
+        impact "Medium"
+        mitigation_status "Accepted"
+
+        relationships {
+            this targets app_permit_access "No reliable audit trail"
+            this targets proc_permit_to_work "Weakens accountability"
+        }
+    }
+
+    threat threat_vendor_remote_access "Vendor Remote Access Abuse" {
+        description "Shared vendor accounts and always-on remote tools give broad access to plant networks"
+        owner "Chief Information Security Officer"
+        tags ["Third Party", "Remote Access", "OT"]
+        category "Privilege Escalation"
+        likelihood "High"
+        impact "High"
+        mitigation_status "Open"
+
+        relationships {
+            this targets inf_site_ot_network "Uses vendor tunnels to reach controllers"
+            this targets app_autonomous_haulage "Vendor support path into the fleet"
+            this targets tb_ot_zone "Crosses the zone boundary"
+        }
+    }
+
+    // ==========================================
+    // 3. Vulnerabilities
+    // ==========================================
+    vulnerability vuln_eternalblue "SMBv1 Remote Code Execution on Legacy Servers" {
+        description "Unpatched SMBv1 on Windows Server 2008 SCADA hosts allows remote code execution"
+        cve_id "CVE-2017-0144"
+        cvss_score 8.1
+        attr remediation_sla "Replace hosts by 2027-02-28"
+        attr patch_status "No patch available for hosts out of support"
+
+        relationships {
+            this targets inf_scada_hosts "SMBv1 enabled for legacy OPC servers"
+        }
+    }
+
+    vulnerability vuln_bluekeep "RDP Remote Code Execution on HMI Stations" {
+        description "Remote Desktop Services flaw on older operator stations"
+        cve_id "CVE-2019-0708"
+        cvss_score 9.8
+        attr remediation_sla "30 days"
+        attr patch_status "Patched on most stations, 6 stations pending"
+
+        relationships {
+            this targets app_legacy_scada "Operator stations reachable on RDP"
+        }
+    }
+
+    vulnerability vuln_sap_recon "SAP NetWeaver LM Configuration Wizard Missing Authentication" {
+        description "Missing authentication check allows an unauthenticated attacker to create admin users"
+        cve_id "CVE-2020-6287"
+        cvss_score 10.0
+        attr remediation_sla "7 days"
+        attr patch_status "Patched, verification scan pending"
+
+        relationships {
+            this targets app_sap_ecc "Affects the Java stack of the integration hub"
+            this targets comp_sap_po "Affects the PO integration hub"
+        }
+    }
+
+    vulnerability vuln_log4shell "Log4j Remote Code Execution in Maximo Reporting" {
+        description "Log4j 2 JNDI lookup flaw in a reporting component bundled with the maintenance system"
+        cve_id "CVE-2021-44228"
+        cvss_score 10.0
+        attr remediation_sla "7 days"
+        attr patch_status "Mitigated by configuration, vendor fix applied"
+
+        relationships {
+            this targets app_maximo "Reporting component"
+        }
+    }
+
+    vulnerability vuln_libwebp "libwebp Heap Overflow in Mobile Client" {
+        description "Heap buffer overflow in image handling used by the field mobile app"
+        cve_id "CVE-2023-4863"
+        cvss_score 8.8
+        attr remediation_sla "30 days"
+        attr patch_status "Fixed in app release 3.0.2"
+
+        relationships {
+            this targets app_field_mobile "Crafted image in hazard photo upload"
+        }
+    }
+
+    vulnerability vuln_openssl_minor "OpenSSL Side-Channel in Historian Web Client" {
+        description "Timing leak in TLS handshakes on the historian web portal"
+        cve_id "CVE-2022-4304"
+        cvss_score 5.9
+        attr remediation_sla "90 days"
+        attr patch_status "Scheduled with historian replacement"
+
+        relationships {
+            this targets app_aveva_historian "Web client TLS stack"
+        }
+    }
+
+    // ==========================================
+    // 4. Controls
+    // ==========================================
+    control control_ot_firewall "Industrial DMZ Firewalls" {
+        description "Stateful firewalls with protocol inspection between OT, DMZ and corporate networks"
+        owner "Chief Information Security Officer"
+        tags ["Segmentation", "OT"]
+        control_type "Preventive"
+        control_category "Network Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 180000 unit year }
+
+        relationships {
+            this protects app_edge_gateway "Restricts allowed protocols and paths" { mechanism "Monitoring" }
+            this protects app_modern_scada "Restricts access to the OT zone" { mechanism "Monitoring" }
+            this mitigates threat_ot_ransomware "Limits lateral movement to the plant"
+            this mitigates threat_scada_command_spoof "Blocks unapproved sources"
+            this governed_by standard_iec62443 "Zone and conduit requirement"
+        }
+    }
+
+    control control_ot_ids "OT Network Anomaly Detection" {
+        description "Passive monitoring of plant network traffic with alerts for new devices, commands and firmware changes"
+        owner "Chief Information Security Officer"
+        tags ["OT", "Detection"]
+        control_type "Detective"
+        control_category "Security Monitoring"
+        implementation_status "Partially Implemented"
+        effectiveness "Medium"
+        cost { amount 210000 unit year }
+
+        relationships {
+            this protects inf_site_ot_network "Monitors Pilbara and Queensland networks" { mechanism "Monitoring" }
+            this mitigates threat_plc_logic_tamper "Alerts on controller changes"
+            this mitigates threat_scada_command_spoof "Alerts on unusual commands"
+            this governed_by standard_iec62443 "Monitoring requirement"
+        }
+    }
+
+    control control_edr "Endpoint Detection and Response" {
+        description "EDR agents on corporate servers and engineering workstations"
+        owner "Chief Information Security Officer"
+        tags ["Endpoint", "Detection"]
+        control_type "Detective"
+        control_category "Security Monitoring"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 150000 unit year }
+
+        relationships {
+            this protects app_sap_ecc "Agents on application servers" { mechanism "Monitoring" }
+            this protects app_vulcan_geology "Agents on geology servers" { mechanism "Monitoring" }
+            this mitigates threat_ot_ransomware "Detects ransomware staging in IT"
+            this mitigates threat_resource_model_exfiltration "Detects bulk copy of model files"
+            this governed_by standard_essential_eight "Application control and patching support"
+        }
+    }
+
+    control control_entra_mfa "Multifactor Authentication and Conditional Access" {
+        description "Phishing-resistant MFA, device compliance checks and location rules for corporate and contractor access"
+        owner "Chief Information Security Officer"
+        tags ["IAM", "MFA"]
+        control_type "Preventive"
+        control_category "Identity & Access Management"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 90000 unit year }
+
+        relationships {
+            this protects app_supplier_portal "Strong authentication for suppliers"
+            this protects app_field_mobile "Device-bound sign-in"
+            this protects app_databricks_lakehouse "Access to the lakehouse"
+            this mitigates threat_supplier_account_takeover "Blocks stolen passwords"
+            this mitigates threat_erp_privilege_creep "Supports access reviews"
+            this governed_by standard_essential_eight "MFA requirement"
+        }
+    }
+
+    control control_pam "Privileged Access Management" {
+        description "Vaulted admin credentials, session recording and just-in-time vendor access"
+        owner "Chief Information Security Officer"
+        tags ["IAM", "Vendor Access"]
+        control_type "Preventive"
+        control_category "Identity & Access Management"
+        implementation_status "In Progress"
+        effectiveness "Medium"
+        cost { amount 160000 unit year }
+
+        relationships {
+            this protects system_plant_control "Vendor sessions brokered and recorded"
+            this protects app_autonomous_haulage "Vendor access brokered"
+            this mitigates threat_vendor_remote_access "Ends shared vendor accounts"
+            this mitigates threat_plc_logic_tamper "Controls engineering access"
+            this governed_by policy_third_party_access "Policy requirement"
+        }
+    }
+
+    control control_kms_encryption "Encryption and Key Management" {
+        description "Key Vault backed keys for data at rest and TLS for data in transit"
+        owner "Head of Cloud Platform"
+        tags ["Encryption", "Keys"]
+        control_type "Preventive"
+        control_category "Cryptography"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 55000 unit year }
+
+        relationships {
+            this protects data_employee_records "Encrypts records at rest"
+            this protects data_resource_model "Encrypts model files"
+            this protects data_medical_fitness "Encrypts medical data"
+            this protects data_heritage_sites "Encrypts site locations"
+            this mitigates threat_resource_model_exfiltration "Protects stolen files"
+            this governed_by policy_data_classification "Classification handling rules"
+        }
+    }
+
+    control control_ai_guardrails "AI Prompt Filtering and Grounding Checks" {
+        description "Input and output filters, citation checks and role-based retrieval for all agents"
+        owner "Head of Data and Analytics"
+        tags ["AI", "Guardrails"]
+        control_type "Preventive"
+        control_category "Application Security"
+        implementation_status "In Progress"
+        effectiveness "Medium"
+        cost { amount 120000 unit year }
+
+        relationships {
+            this protects app_ai_gateway "Filters traffic at the gateway" { mechanism "Monitoring" }
+            this mitigates threat_prompt_injection "Detects and blocks injected instructions"
+            this mitigates threat_llm_data_leakage "Blocks restricted data in prompts"
+            this governed_by policy_ai_governance "Policy control"
+            this governed_by standard_iso42001 "AI management system control"
+        }
+    }
+
+    control control_dlp "Data Loss Prevention" {
+        description "Endpoint and cloud rules that block bulk copy of restricted files and personal data"
+        owner "Chief Information Security Officer"
+        tags ["DLP", "Data Protection"]
+        control_type "Preventive"
+        control_category "Data Protection"
+        implementation_status "Partially Implemented"
+        effectiveness "Medium"
+        cost { amount 100000 unit year }
+
+        relationships {
+            this protects app_vulcan_geology "Blocks bulk export of models" { mechanism "Monitoring" }
+            this protects app_sharepoint_docs "Labels and blocks restricted documents" { mechanism "Monitoring" }
+            this mitigates threat_resource_model_exfiltration "Blocks bulk copy"
+            this mitigates threat_llm_data_leakage "Blocks restricted data in web AI tools"
+            this governed_by standard_privacy_act "Privacy safeguard"
+        }
+    }
+
+    control control_immutable_backup "Immutable Backups" {
+        description "Offline and immutable backup copies of ERP, plant configuration and lakehouse metadata"
+        owner "Head of IT Operations"
+        tags ["Backup", "Recovery"]
+        control_type "Corrective"
+        control_category "Infrastructure Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 120000 unit year }
+
+        relationships {
+            this protects inf_oracle_cluster "Immutable copies of the ECC database" { mechanism "General" }
+            this protects inf_dr_storage "Immutable copies of lakehouse metadata" { mechanism "General" }
+            this mitigates threat_ot_ransomware "Allows restoration after encryption"
+            this governed_by policy_bcp_dr "Backup requirement"
+        }
+    }
+
+    control control_patch_management "Patch and Vulnerability Management" {
+        description "Monthly patch cycle for IT and quarterly maintenance window patches for OT, with many OT hosts exempt"
+        owner "Head of IT Operations"
+        tags ["Patching", "Vulnerability"]
+        control_type "Preventive"
+        control_category "Technical"
+        implementation_status "Partially Implemented"
+        effectiveness "Low"
+        cost { amount 70000 unit year }
+
+        relationships {
+            this protects app_sap_ecc "Monthly security notes" { mechanism "Monitoring" }
+            this mitigates threat_ot_ransomware "Reduces exploitable flaws"
+            this governed_by standard_essential_eight "Patch applications and operating systems"
+        }
+    }
+
+    control control_gnss_antijam "GNSS Anti-Jam Receivers and Inertial Fallback" {
+        description "Multi-constellation receivers with jamming detection and inertial navigation on autonomous trucks"
+        owner "Head of Autonomy"
+        tags ["Autonomy", "Positioning"]
+        control_type "Preventive"
+        control_category "Technical"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 90000 unit year }
+
+        relationships {
+            this protects app_autonomous_haulage "Keeps trucks positioned during interference" { mechanism "Monitoring" }
+            this mitigates threat_gnss_jamming "Detects and rides through jamming"
+        }
+    }
+
+    control control_security_awareness "Security Awareness and Phishing Simulation" {
+        description "Annual training and monthly simulated phishing, with extra modules for finance and procurement"
+        owner "Chief Information Security Officer"
+        tags ["Awareness", "Training"]
+        control_type "Preventive"
+        control_category "Administrative"
+        implementation_status "Implemented"
+        effectiveness "Medium"
+        cost { amount 45000 unit year }
+
+        relationships {
+            this mitigates threat_supplier_account_takeover "Trains buyers to verify bank changes"
+            this governed_by standard_iso27001 "Awareness requirement"
+        }
+    }
+
+    control control_physical_access "Physical Site and Server Room Access Control" {
+        description "Badge access, CCTV and visitor registers for server rooms and control rooms"
+        owner "Head of Security"
+        tags ["Physical", "Access"]
+        control_type "Deterrent"
+        control_category "Physical"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 65000 unit year }
+
+        relationships {
+            this protects inf_pilbara_vmware "Controls access to the server room" { mechanism "Access Control" }
+            this governed_by standard_iso27001 "Physical control"
+        }
+    }
+
+    // ==========================================
+    // 5. Risk scenarios
+    // ==========================================
+    risk_scenario risk_plant_shutdown_cyber "Cyber Attack Stops Processing" {
+        description "A cyber event takes the plant control layer offline for days, cutting output"
+        owner "Chief Operating Officer"
+        tags ["Cyber", "Operational"]
+        inherent_likelihood "High"
+        inherent_impact "Critical"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets app_legacy_scada "Primary exposure"
+            this targets app_modern_scada "Exposure during transition"
+            this governed_by standard_iec62443 "Industrial security requirement"
+        }
+    }
+
+    risk_scenario risk_unsupported_platforms "Unsupported Platforms Fail or Are Exploited" {
+        description "End-of-support operating systems, AS/400 skills and Access databases fail with no vendor help"
+        owner "Chief Information Officer"
+        tags ["Technical Debt", "Legacy"]
+        inherent_likelihood "High"
+        inherent_impact "High"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets app_payroll_as400 "Key person and hardware risk"
+            this targets app_permit_access "Unsupported and unaudited"
+            this targets app_sap_ecc "Support ending 2027"
+            this governed_by policy_cloud_modernisation "Modernisation policy"
+        }
+    }
+
+    risk_scenario risk_ai_misuse "AI Produces Harmful or Biased Decisions" {
+        description "An agent gives unsafe maintenance advice, misclassifies an incident or leaks restricted data"
+        owner "Head of Data and Analytics"
+        tags ["AI", "Governance"]
+        inherent_likelihood "Medium"
+        inherent_impact "High"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets agent_predictive_maintenance "Missed failure"
+            this targets agent_hse_triage "Wrong severity"
+            this targets agent_invoice_matching "Wrong payment"
+            this governed_by standard_iso42001 "AI management requirement"
+            this governed_by policy_ai_governance "AI policy"
+        }
+    }
+
+    risk_scenario risk_tailings_failure "Tailings Facility Instability Not Detected" {
+        description "Instrument faults or delayed alarms hide early signs of instability in a tailings storage facility"
+        owner "Head of Environment"
+        tags ["Tailings", "Environmental"]
+        inherent_likelihood "Low"
+        inherent_impact "Critical"
+        residual_likelihood "Very Low"
+        residual_impact "Critical"
+        treatment "Mitigate"
+
+        relationships {
+            this targets app_tailings_monitoring "Monitoring gap"
+            this targets proc_tailings_inspection "Inspection gap"
+            this governed_by standard_gistm "Tailings standard"
+        }
+    }
+
+    risk_scenario risk_vendor_dependency "Concentrated Dependence on Few Vendors" {
+        description "Azure, SAP and a small set of OT vendors carry most of the estate, with limited exit options"
+        owner "Chief Information Officer"
+        tags ["Third Party", "Concentration"]
+        inherent_likelihood "Medium"
+        inherent_impact "High"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Accept"
+
+        relationships {
+            this targets inf_databricks_workspace "Platform lock-in"
+            this targets inf_sap_hana_cloud "Managed service dependence"
+            this governed_by policy_third_party_access "Third party policy"
+        }
+    }
+
+    risk_scenario risk_heritage_breach "Ground Disturbance Damages Heritage Site" {
+        description "A change to a pit or haul road disturbs a heritage site because the register was not checked"
+        owner "Head of Community Relations"
+        tags ["Heritage", "Community"]
+        inherent_likelihood "Low"
+        inherent_impact "Critical"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Avoid"
+
+        relationships {
+            this targets app_heritage_gis "Register not integrated with mine planning"
+            this targets data_heritage_sites "Outdated boundaries"
+            this governed_by policy_critical_control "Critical control for ground disturbance"
+        }
+    }
+}

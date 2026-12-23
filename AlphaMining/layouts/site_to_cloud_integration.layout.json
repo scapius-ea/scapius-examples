@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "viewId": "site_to_cloud_integration",
+  "revision": "sha256:e0e87cc82fd42be55f3320eb16e750ddc7b2464070af0f97093084fc23c8693f",
+  "updatedAtUtc": "2026-12-23T01:05:33.688618Z",
+  "nodes": {
+    "agent_predictive_maintenance": {
+      "x": 829,
+      "y": 47,
+      "width": 280,
+      "height": 184
+    },
+    "agent_haul_optimiser": {
+      "x": 40,
+      "y": 1330,
+      "width": 280,
+      "height": 184
+    },
+    "agent_safety_vision": {
+      "x": 829,
+      "y": 305,
+      "width": 280,
+      "height": 184
+    },
+    "app_legacy_scada": {
+      "x": 829,
+      "y": 549,
+      "width": 280,
+      "height": 198
+    },
+    "app_modern_scada": {
+      "x": 829,
+      "y": 1065,
+      "width": 280,
+      "height": 198
+    },
+    "app_aveva_historian": {
+      "x": 1513,
+      "y": 678,
+      "width": 280,
+      "height": 198
+    },
+    "app_dcs_honeywell": {
+      "x": 829,
+      "y": 807,
+      "width": 280,
+      "height": 198
+    },
+    "app_fleet_management": {
+      "x": 829,
+      "y": 1323,
+      "width": 280,
+      "height": 198
+    },
+    "app_autonomous_haulage": {
+      "x": 829,
+      "y": 1581,
+      "width": 280,
+      "height": 198
+    },
+    "app_databricks_lakehouse": {
+      "x": 2309,
+      "y": 536,
+      "width": 280,
+      "height": 198
+    },
+    "app_edge_gateway": {
+      "x": 1513,
+      "y": 1323,
+      "width": 280,
+      "height": 198
+    },
+    "app_ai_gateway": {
+      "x": 3021,
+      "y": 665,
+      "width": 280,
+      "height": 198
+    },
+    "app_power_bi": {
+      "x": 3021,
+      "y": 407,
+      "width": 280,
+      "height": 198
+    },
+    "app_maximo": {
+      "x": 1513,
+      "y": 40,
+      "width": 280,
+      "height": 198
+    },
+    "app_intelex_hse": {
+      "x": 1513,
+      "y": 298,
+      "width": 280,
+      "height": 198
+    }
+  },
+  "edges": {}
+}

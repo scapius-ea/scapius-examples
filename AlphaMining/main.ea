@@ -1,0 +1,29 @@
+workspace alpha_mining "Alpha Mining Enterprise Architecture" {
+    description "Enterprise architecture for Alpha Mining, an iron ore and copper-gold producer running three mine sites, a rail link and a port terminal. The estate mixes 1990s plant control and on-premises ERP with Azure, Databricks and a growing AI agent fleet."
+    owner "Chief Enterprise Architect"
+    icon "pickaxe"
+    tags ["mining", "iron-ore", "copper-gold", "ot-it-convergence", "ai-journey", "legacy-modernization"]
+
+    types {
+        attr_type target_date "date"
+        attr_type data_residency "enum" {
+            values ["On-Site Only", "Australia Only", "Australia and Singapore", "Global"]
+        }
+        attr_type site_scope "enum" {
+            values ["Pilbara Iron Ore", "Queensland Copper-Gold", "Port and Rail", "Corporate", "All Sites"]
+        }
+    }
+
+    styles {
+        theme "default.theme"
+
+        style * where risk == "Critical" {
+            css_class "border-danger bg-danger-subtle text-danger"
+            border_width "3px"
+        }
+
+        style system_plant_control {
+            custom_css "outline: 3px dashed #b45309; outline-offset: 4px;"
+        }
+    }
+}

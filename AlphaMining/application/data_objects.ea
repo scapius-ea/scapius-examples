@@ -1,0 +1,194 @@
+layer "Application Architecture" {
+
+    data_object data_resource_model "Resource and Reserve Block Model" {
+        description "Block models with grade, density and domain attributes used for reserves and the mine plan"
+        owner "Chief Geologist"
+        tags ["Geology", "Resource"]
+        classification "Restricted"
+        pii false
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "Life of mine plus 7 years"
+    }
+
+    data_object data_drill_assay "Drill Hole and Assay Data" {
+        description "Collar, survey, lithology and assay results from exploration and grade control drilling"
+        owner "Principal Geologist"
+        tags ["Geology", "Assay"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "Permanent"
+    }
+
+    data_object data_fleet_telemetry "Fleet Telemetry and Cycle Data" {
+        description "Truck and loader position, payload, cycle times, fuel burn and health codes at one second to one minute intervals"
+        owner "Mine Operations Superintendent"
+        tags ["Fleet", "Telemetry"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "High" }
+        attr data_residency "Australia Only"
+        attr retention_period "5 years"
+    }
+
+    data_object data_scada_tags "Plant Tag and Alarm History" {
+        description "Process values, setpoints, alarms and events from PLC, DCS and SCADA layers"
+        owner "Process Control Manager"
+        tags ["OT", "Process"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "Critical" availability "High" }
+        attr data_residency "On-Site Only"
+        attr retention_period "10 years"
+    }
+
+    data_object data_work_orders "Work Orders and Asset History" {
+        description "Work orders, failure codes, labour hours, parts used and asset hierarchy"
+        owner "Maintenance Planning Manager"
+        tags ["Maintenance"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "Life of asset plus 7 years"
+    }
+
+    data_object data_equipment_condition "Equipment Condition and Health Scores" {
+        description "Vibration spectra, oil analysis results, temperature trends and model-derived health indexes"
+        owner "Reliability Engineering Manager"
+        tags ["Reliability", "Sensors", "AI"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "7 years"
+    }
+
+    data_object data_employee_records "Employee and Contractor Records" {
+        description "Identity, employment, pay, bank, roster and competency records for employees and contractors"
+        owner "Chief People Officer"
+        tags ["HR", "Payroll", "PII"]
+        classification "Restricted"
+        pii true
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Australia Only"
+        attr retention_period "7 years after employment ends"
+    }
+
+    data_object data_incident_records "Incident and Investigation Records" {
+        description "Safety and environmental incident reports, witness statements and investigation findings"
+        owner "Head of Safety"
+        tags ["Safety", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "High" }
+        attr data_residency "Australia Only"
+        attr retention_period "30 years"
+    }
+
+    data_object data_medical_fitness "Fitness for Work and Medical Records" {
+        description "Pre-employment medicals, drug and alcohol results and health surveillance for dust and noise exposure"
+        owner "Occupational Health Manager"
+        tags ["Health", "PHI"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "30 years after last exposure"
+    }
+
+    data_object data_sales_contracts "Sales Contracts and Shipment Records" {
+        description "Customer contract terms, price formulas, nominations, certificates of analysis and invoices"
+        owner "Head of Commercial Operations"
+        tags ["Commercial", "Finance"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "High" availability "Medium" }
+        attr data_residency "Australia and Singapore"
+        attr retention_period "7 years"
+    }
+
+    data_object data_financial_ledger "General Ledger and Financial Postings" {
+        description "Ledger entries, cost allocations, accruals and payment runs"
+        owner "Group Financial Controller"
+        tags ["Finance"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "High" }
+        attr data_residency "Australia Only"
+        attr retention_period "7 years"
+    }
+
+    data_object data_vendor_master "Vendor Master and Bank Details" {
+        description "Supplier identities, ABNs, addresses and bank account details"
+        owner "Supply Chain Manager"
+        tags ["Procurement", "PII", "Fraud Target"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "7 years after last transaction"
+    }
+
+    data_object data_tailings_sensor "Tailings Instrument Readings" {
+        description "Piezometer, inclinometer, seepage and radar readings with alarm thresholds"
+        owner "Head of Environment"
+        tags ["Tailings", "Geotechnical"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+        attr data_residency "Australia Only"
+        attr retention_period "Life of facility plus 10 years"
+    }
+
+    data_object data_emissions_inventory "Emissions Inventory" {
+        description "Fuel, electricity and process emissions by site, source and month"
+        owner "Head of ESG"
+        tags ["ESG", "NGER"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "Low" }
+        attr data_residency "Australia Only"
+        attr retention_period "7 years"
+    }
+
+    data_object data_heritage_sites "Cultural Heritage Site Locations" {
+        description "Coordinates, boundaries and conditions for registered and unregistered heritage sites"
+        owner "Head of Community Relations"
+        tags ["Heritage", "Sensitive"]
+        classification "Restricted"
+        pii false
+        phi false
+        security { confidentiality "Critical" integrity "High" availability "Medium" }
+        attr data_residency "On-Site Only"
+        attr retention_period "Permanent"
+    }
+
+    data_object data_ai_prompt_logs "AI Prompt, Response and Model Logs" {
+        description "Prompts, retrieved passages, responses, filter decisions and model versions for every agent call"
+        owner "Head of Data and Analytics"
+        tags ["AI", "Audit"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "High" availability "Medium" }
+        attr data_residency "Australia Only"
+        attr retention_period "2 years"
+    }
+}

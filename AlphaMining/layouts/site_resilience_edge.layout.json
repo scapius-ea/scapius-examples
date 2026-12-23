@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "viewId": "site_resilience_edge",
+  "revision": "sha256:eee0de5c064b1a74dffdef5a72bb7d55b54a8f5308c04b5a707ede29458cd781",
+  "updatedAtUtc": "2026-12-23T06:36:58.358105Z",
+  "nodes": {
+    "local_ot": {
+      "x": 635,
+      "y": 126,
+      "width": 995,
+      "height": 834,
+      "collapsed": false
+    },
+    "target_edge": {
+      "x": 2170,
+      "y": 511,
+      "width": 1002,
+      "height": 1580,
+      "collapsed": false
+    },
+    "inf_scada_hosts": {
+      "x": 24,
+      "y": 206,
+      "width": 280,
+      "height": 183
+    },
+    "inf_stack_edge_nodes": {
+      "x": 24,
+      "y": 170,
+      "width": 280,
+      "height": 183
+    },
+    "inf_private_lte": {
+      "x": 24,
+      "y": 1373,
+      "width": 280,
+      "height": 183
+    },
+    "act_control_room_operator": {
+      "x": 3627,
+      "y": 156,
+      "width": 280,
+      "height": 184
+    },
+    "act_dispatcher": {
+      "x": 3627,
+      "y": 1820,
+      "width": 280,
+      "height": 184
+    },
+    "agent_haul_optimiser": {
+      "x": 678,
+      "y": 1070,
+      "width": 280,
+      "height": 184
+    },
+    "agent_safety_vision": {
+      "x": 654,
+      "y": 298,
+      "width": 280,
+      "height": 184
+    },
+    "app_legacy_scada": {
+      "x": 665,
+      "y": 366,
+      "width": 280,
+      "height": 198
+    },
+    "app_modern_scada": {
+      "x": 666,
+      "y": 52,
+      "width": 280,
+      "height": 198
+    },
+    "comp_historian_collector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "app_aveva_historian": {
+      "x": 643,
+      "y": 52,
+      "width": 324,
+      "height": 262,
+      "collapsed": false
+    },
+    "app_dcs_honeywell": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_plant_control": {
+      "x": 40,
+      "y": 48,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "app_legacy_dispatch": {
+      "x": 691,
+      "y": 612,
+      "width": 280,
+      "height": 198
+    },
+    "app_autonomous_haulage": {
+      "x": 670,
+      "y": 1302,
+      "width": 280,
+      "height": 198
+    },
+    "comp_opc_ua_connector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "comp_mqtt_broker": {
+      "x": 24,
+      "y": 290,
+      "width": 280,
+      "height": 178
+    },
+    "app_edge_gateway": {
+      "x": 654,
+      "y": 530,
+      "width": 324,
+      "height": 488,
+      "collapsed": false
+    },
+    "note_resilience": {
+      "x": 2504,
+      "y": 681,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "inf_stack_edge_nodes-hosts-app_autonomous_haulage": {
+      "startPoint": {
+        "x": 2494,
+        "y": 801.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2820,
+        "y": 2011.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2494,
+          "y": 1619,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2820,
+          "y": 1619,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_stack_edge_nodes-hosts-agent_haul_optimiser": {
+      "startPoint": {
+        "x": 2494,
+        "y": 836,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2494,
+        "y": 1752,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_private_lte-serves-act_dispatcher": {
+      "startPoint": {
+        "x": 2494,
+        "y": 2081.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3607,
+        "y": 2011.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2494,
+          "y": 2141,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3607,
+          "y": 2141,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "system_plant_control-composed_of-app_legacy_scada": {
+      "startPoint": {
+        "x": 393,
+        "y": 231,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 550,
+        "y": 636,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 486,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 550,
+          "y": 486,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "system_plant_control-composed_of-app_modern_scada": {
+      "startPoint": {
+        "x": 383,
+        "y": 241,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2085,
+        "y": 678,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 1049,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1645,
+          "y": 1049,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1645,
+          "y": 797,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2085,
+          "y": 797,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_dcs_honeywell-serves-act_control_room_operator": {
+      "startPoint": {
+        "x": 383,
+        "y": 211,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3557,
+        "y": 187,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 40,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3557,
+          "y": 40,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_legacy_dispatch-serves-act_dispatcher": {
+      "startPoint": {
+        "x": 1655,
+        "y": 859,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3547,
+        "y": 2075,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1655,
+          "y": 2271,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3547,
+          "y": 2271,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

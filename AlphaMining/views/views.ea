@@ -1,0 +1,953 @@
+// Alpha Mining views organized by stakeholder group.
+// Each diagram answers one concrete decision question and includes only
+// the entities (including components where they clarify the decision)
+// that serve that viewpoint.
+
+group "Executive & Board" {
+    views {
+        dashboard alpha_executive_dashboard "Alpha Mining Portfolio Dashboard" {
+            description "Annual spend, TIME mix, strategic KPIs and capability maturity across legacy and modern systems"
+            tags ["Dashboard", "Executive", "Portfolio"]
+            include *
+
+            headline {
+                widget h_apps "Applications" {
+                    metric alpha_app_count
+                }
+                widget h_spend "Application Spend" {
+                    metric alpha_annual_spend
+                }
+                widget h_retiring "Retiring Spend" {
+                    metric alpha_retiring_spend
+                }
+                widget h_agents "AI Agents" {
+                    metric alpha_agent_count
+                }
+            }
+
+            section finops "Spend and Modernization" {
+                widget spend_by_time "Annual App Spend by TIME" {
+                    include app
+                    measure sum(cost.annual)
+                    group_by time
+                    unit "$"
+                }
+                widget cost_by_layer "Annual Cost by Layer" {
+                    builtin cost_rollup_by_layer
+                }
+                widget portfolio "Application Portfolio Quadrant" {
+                    builtin portfolio_quadrant
+                }
+                widget top_cost_apps "Highest Cost Applications" {
+                    include app
+                    top 6 by cost.annual
+                    unit "$"
+                }
+            }
+
+            section strategy_kpis "KPIs and Capabilities" {
+                widget kpi_cards "Strategic KPIs" {
+                    builtin kpi_scorecards
+                }
+                widget cap_maturity "Capability Maturity" {
+                    builtin capability_maturity
+                }
+            }
+
+            style finops { columns 4 }
+            style spend_by_time { display donut col_span 1 }
+            style cost_by_layer { col_span 1 }
+            style portfolio { col_span 2 row_span 2 }
+            style top_cost_apps { display ranked_list col_span 2 }
+            style strategy_kpis { columns 3 }
+            style kpi_cards { col_span 2 }
+            style cap_maturity { col_span 1 }
+        }
+
+        capability_map enterprise_capabilities "Business Capability Map" {
+            description "Where Alpha Mining invests, sustains or lags from exploration and mine planning to logistics, HSEC and corporate services"
+            tags ["Capabilities", "Executive"]
+            include where kind == "Capability"
+            auto_layout LeftToRight
+        }
+
+        portfolio_matrix application_portfolio "Application Portfolio Matrix" {
+            description "Business value versus technical fit to guide fund, sustain, replatform and retire decisions"
+            tags ["Portfolio", "TIME"]
+            include app
+            include system
+        }
+
+        lifecycle_roadmap legacy_retirement_roadmap "Legacy Exit Roadmap" {
+            description "Which unsupported platforms (Citect 7.2, legacy dispatch, AS/400 payroll, Access permits, SAP ECC) retire, and what replaces each one"
+            tags ["Roadmap", "Modernization"]
+
+            include app_legacy_scada
+            include app_modern_scada
+            include app_aveva_historian
+            include app_databricks_lakehouse
+            include app_legacy_dispatch
+            include app_fleet_management
+            include app_sap_ecc
+            include app_s4hana
+            include app_payroll_as400
+            include app_workday_hcm
+            include app_permit_access
+            include app_intelex_hse
+            include_verb migrates_to
+        }
+
+        landscape goals_kpi_tree "Goals and KPI Tree" {
+            description "Executive strategy scorecard showing only how Alpha Mining KPIs influence corporate goals"
+            tags ["Strategy", "Executive"]
+            include where layer == "Strategy Layer"
+            auto_layout TopToBottom
+        }
+    }
+}
+
+group "Operations & Processing" {
+    views {
+        landscape site_resilience_edge "Site Autonomy and Cutover View" {
+            description "What keeps running locally at Pilbara and Queensland if the WAN drops, and which legacy site systems are being replaced"
+            tags ["Operations", "Edge", "OT"]
+
+            cluster local_ot "Retiring On-Premises Site Systems" {
+                include inf_scada_hosts
+                include app_legacy_scada
+                include app_aveva_historian
+                include app_legacy_dispatch
+            }
+
+            cluster target_edge "Local Edge Autonomy (Azure Stack Edge)" {
+                include inf_stack_edge_nodes
+                include inf_private_lte
+                include app_modern_scada
+                include app_edge_gateway
+                include app_autonomous_haulage
+                include agent_safety_vision
+                include agent_haul_optimiser
+            }
+
+            include act_control_room_operator
+            include act_dispatcher
+            include app_dcs_honeywell
+            exclude component
+
+            auto_layout LeftToRight
+
+            text note_resilience """
+                Target edge nodes keep plant control, autonomous haulage and safety vision running locally if the link to Perth or Azure drops.
+            """ {
+                anchor inf_stack_edge_nodes
+            }
+        }
+
+        integration site_to_cloud_integration "Plant to Cloud Data Spine" {
+            description "Live operational flow from SCADA, DCS and fleet systems through the edge gateway into Databricks, AI gateway and maintenance"
+            tags ["Integration", "OT-IT", "AI"]
+
+            include app_legacy_scada
+            include app_modern_scada
+            include app_aveva_historian
+            include app_dcs_honeywell
+            include app_fleet_management
+            include app_autonomous_haulage
+            include app_edge_gateway
+            include app_databricks_lakehouse
+            include app_ai_gateway
+            include app_power_bi
+            include app_maximo
+            include app_intelex_hse
+            include agent_predictive_maintenance
+            include agent_haul_optimiser
+            include agent_safety_vision
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+        }
+
+        landscape processing_strategy_lineage "Mineral Processing Strategy Lineage" {
+            description "GM Processing view: how plant control and optimisation drive unit cost and downtime KPIs"
+            tags ["Strategy", "Processing"]
+            include goal_unit_cost
+            include kpi_unplanned_downtime
+            include cap_process_optimisation
+            include cap_process_control
+            include app_modern_scada
+            include app_legacy_scada
+            include app_aveva_historian
+            include app_dcs_honeywell
+            include app_databricks_lakehouse
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        landscape mining_strategy_lineage "Mine Operations Strategy Lineage" {
+            description "GM Mining view: how haulage, dispatch and AI optimiser support truck availability and unit cost"
+            tags ["Strategy", "Mining"]
+            include goal_unit_cost
+            include kpi_truck_availability
+            include cap_load_haul
+            include cap_short_term_dispatch
+            include app_fleet_management
+            include app_autonomous_haulage
+            include app_legacy_dispatch
+            include agent_haul_optimiser
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        value_stream_map pit_to_port_stream "Pit to Port Value Stream" {
+            description "From drill and blast to ship loading and customer invoice: where systems support or slow down tonnes"
+            tags ["Value Stream", "Operations"]
+
+            include vs_pit_to_port
+            include proc_blast_design
+            include proc_truck_dispatch
+            include proc_plant_control
+            include proc_shipment_scheduling
+            include proc_grade_control
+            include agent_haul_optimiser
+            include app_fleet_management
+            include app_modern_scada
+
+            auto_layout LeftToRight
+        }
+
+        landscape ot_site_hosting "OT and Site Server Hosting" {
+            description "Physical hosts, VMware clusters and edge nodes running plant and dispatch workloads"
+            tags ["Technology Architecture", "OT", "Edge"]
+
+            include inf_scada_hosts
+            include inf_pilbara_vmware
+            include inf_site_ot_network
+            include inf_stack_edge_nodes
+            include inf_private_lte
+            include app_legacy_scada
+            include app_modern_scada
+            include app_dcs_honeywell
+            include app_aveva_historian
+            include app_legacy_dispatch
+            include app_edge_gateway
+            include app_autonomous_haulage
+            include agent_safety_vision
+            include agent_haul_optimiser
+
+            auto_layout LeftToRight
+        }
+
+        dashboard mine_production_dashboard "Mine Planning and Production Dashboard" {
+            description "Planning, blast design, manned and autonomous haulage, legacy dispatch retirement and fleet security"
+            tags ["Dashboard", "Department", "Mining"]
+            include app_deswik_planning
+            include app_blast_design
+            include app_legacy_dispatch
+            include app_fleet_management
+            include app_autonomous_haulage
+            include agent_haul_optimiser
+            include data_fleet_telemetry
+            include cap_long_term_planning
+            include cap_short_term_dispatch
+            include cap_drill_blast
+            include cap_load_haul
+            include kpi_truck_availability
+            include threat_gnss_jamming
+            include threat_vendor_remote_access
+            include control_gnss_antijam
+            include control_pam
+
+            headline {
+                widget h_mine_apps "Applications" { include app measure count }
+                widget h_mine_spend "Annual App Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_mine_retire "Retiring Apps" { include app where time == "Eliminate" measure count }
+                widget h_mine_agents "AI Agents" { include agent measure count }
+            }
+
+            section mine_portfolio "Fleet Portfolio and Modernization" {
+                widget mine_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget mine_roadmap "Dispatch Retirement Roadmap" { builtin lifecycle_roadmap }
+                widget mine_kpi "Haul Truck Availability" { builtin kpi_scorecards }
+            }
+
+            section mine_security "Autonomy Risk and Controls" {
+                widget mine_agents "Haul Optimiser Oversight" { builtin agent_autonomy_risk }
+                widget mine_threats "Fleet Threats" { builtin threat_landscape_stride }
+                widget mine_controls "Control Effectiveness" { builtin control_effectiveness }
+            }
+
+            style mine_portfolio { columns 3 }
+            style mine_time { display donut }
+            style mine_security { columns 3 }
+        }
+
+        dashboard mineral_processing_ot_dashboard "Mineral Processing and OT Dashboard" {
+            description "Legacy and replacement SCADA, historian, DCS, edge gateway, OT vulnerabilities and IEC 62443 posture"
+            tags ["Dashboard", "Department", "Processing", "OT"]
+            include system_plant_control
+            include app_legacy_scada
+            include app_modern_scada
+            include app_aveva_historian
+            include app_dcs_honeywell
+            include app_edge_gateway
+            include inf_scada_hosts
+            include inf_site_ot_network
+            include data_scada_tags
+            include cap_process_control
+            include cap_process_optimisation
+            include cap_lab_assay
+            include kpi_unplanned_downtime
+            include threat_ot_ransomware
+            include threat_scada_command_spoof
+            include threat_plc_logic_tamper
+            include vuln_eternalblue
+            include vuln_bluekeep
+            include vuln_openssl_minor
+            include control_ot_firewall
+            include control_ot_ids
+            include standard_iec62443
+            include policy_ot_security
+
+            headline {
+                widget h_ot_apps "OT Applications" { include app measure count }
+                widget h_ot_spend "Annual OT Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_ot_open_threats "Open Threats" { include threat where mitigation_status == "Open" measure count }
+                widget h_ot_vulns "Vulnerabilities" { include vulnerability measure count }
+            }
+
+            section ot_modernization "Plant Modernization" {
+                widget ot_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget ot_roadmap "SCADA Retirement Timeline" { builtin lifecycle_roadmap }
+                widget ot_kpi "Unplanned Downtime KPI" { builtin kpi_scorecards }
+            }
+
+            section ot_security "OT Security and IEC 62443" {
+                widget ot_posture "OT Security Posture" { builtin security_posture_score }
+                widget ot_vulns "Vulnerability Severity" { builtin vulnerability_severity }
+                widget ot_compliance "IEC 62443 Readiness" { builtin compliance_readiness_pct }
+            }
+
+            style ot_modernization { columns 3 }
+            style ot_time { display donut }
+            style ot_security { columns 3 }
+        }
+    }
+}
+
+group "Maintenance & Reliability" {
+    views {
+        dashboard maintenance_dashboard "Asset Management and Maintenance Dashboard" {
+            description "Work management, condition monitoring, mobile field app, predictive maintenance AI and software vulnerabilities"
+            tags ["Dashboard", "Department", "Maintenance"]
+            include system_asset_maintenance
+            include app_maximo
+            include app_condition_monitoring
+            include app_field_mobile
+            include agent_predictive_maintenance
+            include agent_knowledge_assistant
+            include data_work_orders
+            include data_equipment_condition
+            include cap_maintenance_planning
+            include cap_condition_monitoring
+            include cap_spares_inventory
+            include kpi_unplanned_downtime
+            include vuln_log4shell
+            include threat_training_data_poisoning
+            include risk_unsupported_platforms
+
+            headline {
+                widget h_mnt_apps "Applications" { include app measure count }
+                widget h_mnt_spend "Annual App Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_mnt_agents "AI Agents" { include agent measure count }
+                widget h_mnt_vulns "Vulnerabilities" { include vulnerability measure count }
+            }
+
+            section mnt_portfolio "Reliability and Spend" {
+                widget mnt_cost "Spend by Application" { include app top 5 by cost.annual unit "$" }
+                widget mnt_caps "Capability Maturity" { builtin capability_maturity }
+                widget mnt_kpi "Unplanned Downtime KPI" { builtin kpi_scorecards }
+            }
+
+            section mnt_ai_risk "Predictive AI and Risk" {
+                widget mnt_agents "Agent Oversight" { builtin agent_autonomy_risk }
+                widget mnt_vulns "Vulnerability Severity" { builtin vulnerability_severity }
+                widget mnt_threats "Threat Status" { builtin mitigation_status }
+            }
+
+            style mnt_portfolio { columns 3 }
+            style mnt_cost { display ranked_list }
+            style mnt_ai_risk { columns 3 }
+        }
+
+        value_stream_map maintenance_stream "Asset Maintenance Value Stream" {
+            description "From condition alert through predictive AI, planner review and closed work order in Maximo"
+            tags ["Value Stream", "Maintenance"]
+
+            include vs_maintenance_lifecycle
+            include proc_condition_review
+            include proc_work_order
+            include agent_predictive_maintenance
+            include app_condition_monitoring
+            include app_maximo
+
+            auto_layout LeftToRight
+        }
+
+        landscape maintenance_strategy_lineage "Maintenance Strategy Lineage" {
+            description "Head of Maintenance view: how condition monitoring and predictive AI cut unplanned plant stops"
+            tags ["Strategy", "Maintenance"]
+            include goal_unit_cost
+            include kpi_unplanned_downtime
+            include cap_condition_monitoring
+            include app_condition_monitoring
+            include app_maximo
+            include agent_predictive_maintenance
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        container plant_control_container "Plant Control System Internals" {
+            description "Internal SCADA, historian and DCS applications and plant tag history inside system_plant_control"
+            tags ["Container", "OT", "Plant"]
+            include system_plant_control
+            include data_scada_tags
+            auto_layout LeftToRight
+        }
+
+        container erp_container "ERP System Internals" {
+            description "SAP ECC, Oracle 12c DB, SAP PO hub, S/4HANA, AS/400 payroll and financial ledger inside system_erp"
+            tags ["Container", "ERP"]
+            include system_erp
+            include data_financial_ledger
+            auto_layout LeftToRight
+        }
+
+        container data_ai_container "Data and AI Platform Internals" {
+            description "Lakehouse Delta/Unity Catalog, edge connectors, AI gateway prompt filter and MLflow registry"
+            tags ["Container", "Data", "AI"]
+            include system_data_ai
+            include data_ai_prompt_logs
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "CIO & Modernization" {
+    views {
+        data_flow erp_cutover_checklist "ERP and AS/400 Cutover Dependencies" {
+            description "Every feed, database and workbook touching SAP ECC, AS/400 payroll and Access permits that must be moved before decommissioning"
+            tags ["Modernization", "ERP", "Cutover"]
+
+            include app_sap_ecc
+            include app_s4hana
+            include app_payroll_as400
+            include app_workday_hcm
+            include app_sales_workbook
+            include app_supplier_portal
+            include app_maximo
+            include app_databricks_lakehouse
+            include data_financial_ledger
+            include data_vendor_master
+            include data_employee_records
+            include agent_invoice_matching
+            include agent_procurement_assistant
+            exclude system
+
+            auto_layout LeftToRight
+
+            text note_cutover """
+                SAP ECC still carries payroll journals, Excel sales invoices, supplier portal feeds and Maximo cost postings.
+            """ {
+                anchor app_sap_ecc
+            }
+        }
+
+        landscape cloud_data_ai_hosting "Azure Data, AI and DR Hosting" {
+            description "Impact of an Azure Australia East outage: which data, AI, mobile and supplier workloads fall over to Southeast DR"
+            tags ["Technology Architecture", "Azure", "AI"]
+
+            include env_azure_aue
+            include env_azure_ase
+            include inf_databricks_workspace
+            include inf_adls_storage
+            include comp_delta_lake
+            include inf_event_hubs
+            include inf_azure_openai
+            include inf_aks_apps
+            include inf_dr_storage
+            include app_databricks_lakehouse
+            include app_edge_gateway
+            include app_ai_gateway
+            include app_field_mobile
+            include app_supplier_portal
+            include agent_predictive_maintenance
+            include agent_geologist_copilot
+            include agent_hse_triage
+            include agent_invoice_matching
+
+            auto_layout LeftToRight
+        }
+
+        landscape erp_saas_hosting "Perth DC, SAP RISE and SaaS Hosting" {
+            description "On-premises Perth colocation transitioning to SAP RISE alongside core SaaS tenants"
+            tags ["Technology Architecture", "ERP", "SaaS"]
+
+            include inf_as400
+            include inf_oracle_cluster
+            include inf_sap_hana_cloud
+            include inf_saas_tenants
+            include app_payroll_as400
+            include app_sap_ecc
+            include app_s4hana
+            include app_workday_hcm
+            include app_intelex_hse
+            include app_servicenow
+            include app_entra_id
+            include app_power_bi
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "CISO & OT Security" {
+    views {
+        dashboard alpha_ai_security_dashboard "AI Governance and OT Security Dashboard" {
+            description "AI agent oversight, open threats, vulnerabilities, compliance readiness and sensitive data exposure"
+            tags ["Dashboard", "AI", "Security", "OT"]
+            include agent
+            include app
+            include where layer == "Security Architecture"
+            include where layer == "Governance & Policy"
+            include data_object
+
+            headline {
+                widget h_ai_fleet "AI Agents" { metric alpha_agent_count }
+                widget h_threats "Open Threats" { metric alpha_open_threats }
+                widget h_vulns "Vulnerabilities" { include vulnerability measure count }
+                widget h_controls "Security Controls" { include control measure count }
+            }
+
+            section ai_fleet "AI Fleet and Spend" {
+                widget agent_autonomy "Autonomy and Oversight" { builtin agent_autonomy_risk }
+                widget agent_spend "Annual Spend by AI Agent" { include agent top 6 by cost.annual unit "$" }
+            }
+
+            section security_compliance "Threats and Compliance" {
+                widget sec_posture "Security Posture Score" { builtin security_posture_score }
+                widget stride_mix "STRIDE Threat Landscape" { builtin threat_landscape_stride }
+                widget compliance_pct "Compliance Readiness" { builtin compliance_readiness_pct }
+                widget sensitive_exposure "Sensitive Data Exposure" { builtin data_exposure_risk_ranked }
+            }
+
+            style ai_fleet { columns 2 }
+            style agent_spend { display ranked_list }
+            style security_compliance { columns 2 }
+        }
+
+        threat_model ot_ransomware_threat_model "OT and Plant Ransomware Threat Model" {
+            description "Can ransomware or vendor remote access cross the industrial DMZ into Pilbara PLCs and SCADA?"
+            tags ["Security", "OT", "Ransomware"]
+
+            include tb_ot_zone
+            include tb_industrial_dmz
+            include inf_scada_hosts
+            include inf_site_ot_network
+            include app_legacy_scada
+            include app_modern_scada
+            include app_dcs_honeywell
+            include app_aveva_historian
+            include app_edge_gateway
+            include threat_ot_ransomware
+            include threat_scada_command_spoof
+            include threat_plc_logic_tamper
+            include threat_vendor_remote_access
+            include vuln_eternalblue
+            include vuln_bluekeep
+            include control_ot_firewall
+            include control_ot_ids
+            include control_edr
+            include risk_plant_shutdown_cyber
+
+            auto_layout LeftToRight
+        }
+
+        threat_model ai_cloud_threat_model "AI Enclave Exposure and Guardrail Impact" {
+            description "Which AI agents and prompt logs are exposed if prompt filtering or DLP fails, and how risk changes when retiring legacy access"
+            tags ["Security", "AI", "Cloud"]
+
+            include tb_ai_enclave
+            include app_ai_gateway
+            include agent_knowledge_assistant
+            include agent_geologist_copilot
+            include agent_hse_triage
+            include data_ai_prompt_logs
+            include threat_prompt_injection
+            include threat_llm_data_leakage
+            include control_ai_guardrails
+            include control_dlp
+            include risk_ai_misuse
+
+            auto_layout LeftToRight
+        }
+
+        attack_surface external_attack_surface "External and OT Attack Surface" {
+            description "Internet-facing services, trust boundaries, incoming threats, CVEs and perimeter controls"
+            tags ["Security", "Attack Surface"]
+
+            include tb_public_internet
+            include tb_ot_zone
+            include_verb targets incoming
+            include_verb protects incoming
+            include vuln_eternalblue
+            include vuln_bluekeep
+            include vuln_sap_recon
+            include vuln_libwebp
+            include control_ot_firewall
+            include control_entra_mfa
+
+            auto_layout TopToBottom
+        }
+
+        risk_heatmap enterprise_risk_heatmap "Enterprise Risk Heatmap" {
+            description "Likelihood versus impact across threats and inherent versus residual risk scenarios"
+            tags ["Risk", "Heatmap"]
+            include risk_scenario
+            include threat
+            auto_layout TopToBottom
+        }
+    }
+}
+
+group "HSEC & Compliance" {
+    views {
+        dashboard hsec_sustainability_dashboard "HSEC and Sustainability Dashboard" {
+            description "Safety, permits, tailings, emissions, heritage records, safety and ESG AI agents and regulatory compliance"
+            tags ["Dashboard", "Department", "HSEC", "ESG"]
+            include system_hsec
+            include app_intelex_hse
+            include app_permit_access
+            include app_tailings_monitoring
+            include app_carbon_platform
+            include app_heritage_gis
+            include agent_safety_vision
+            include agent_hse_triage
+            include agent_esg_reporter
+            include data_incident_records
+            include data_medical_fitness
+            include data_tailings_sensor
+            include data_emissions_inventory
+            include data_heritage_sites
+            include cap_safety_management
+            include cap_environment_tailings
+            include cap_emissions_esg
+            include cap_community_heritage
+            include kpi_ltifr
+            include kpi_scope12
+            include threat_permit_repudiation
+            include risk_tailings_failure
+            include risk_heritage_breach
+            include standard_gistm
+            include standard_nger
+            include standard_privacy_act
+            include policy_critical_control
+
+            headline {
+                widget h_hsec_apps "Applications" { include app measure count }
+                widget h_hsec_spend "Annual App Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_hsec_agents "AI Agents" { include agent measure count }
+                widget h_hsec_retire "Retiring Apps" { include app where time == "Eliminate" measure count }
+            }
+
+            section hsec_kpis "Safety and Emissions KPIs" {
+                widget hsec_kpi "LTIFR and Scope 1 and 2" { builtin kpi_scorecards }
+                widget hsec_roadmap "Permit System Retirement" { builtin lifecycle_roadmap }
+                widget hsec_caps "Capability Maturity" { builtin capability_maturity }
+            }
+
+            section hsec_governance "AI, Data Privacy and Compliance" {
+                widget hsec_agents "Agent Oversight" { builtin agent_autonomy_risk }
+                widget hsec_data "Sensitive Data Exposure" { builtin data_exposure_risk_ranked }
+                widget hsec_compliance "GISTM, NGER and Privacy" { builtin compliance_readiness_pct }
+            }
+
+            style hsec_kpis { columns 3 }
+            style hsec_governance { columns 3 }
+        }
+
+        value_stream_map incident_stream "Incident to Corrective Action Value Stream" {
+            description "From field hazard or safety vision event through HSE triage and verified corrective work order"
+            tags ["Value Stream", "Safety"]
+
+            include vs_incident_to_action
+            include proc_incident_reporting
+            include proc_permit_to_work
+            include agent_safety_vision
+            include agent_hse_triage
+            include app_intelex_hse
+
+            auto_layout LeftToRight
+        }
+
+        landscape hsec_strategy_lineage "HSEC and ESG Strategy Lineage" {
+            description "Head of Safety & ESG view: how safety and emissions capabilities link to zero harm and Scope 1 and 2 goals"
+            tags ["Strategy", "HSEC", "ESG"]
+            include goal_zero_harm
+            include goal_decarbonise
+            include kpi_ltifr
+            include kpi_scope12
+            include cap_safety_management
+            include cap_emissions_esg
+            include app_intelex_hse
+            include app_carbon_platform
+            include agent_safety_vision
+            include agent_esg_reporter
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        data_flow workforce_privacy_flow "Workforce and Medical Privacy Flow" {
+            description "How employee PII and medical fitness PHI flow across AS/400 payroll, Workday and Intelex"
+            tags ["Data", "Privacy", "PII", "PHI"]
+            include data_employee_records
+            include data_medical_fitness
+            include app_payroll_as400
+            include app_workday_hcm
+            include app_intelex_hse
+            auto_layout LeftToRight
+        }
+
+        compliance_matrix compliance_traceability "Regulatory and Policy Compliance Matrix" {
+            description "Proof of coverage for IEC 62443, ISO 27001, ISO 42001, Essential Eight, Privacy Act, GISTM, NGER and JORC"
+            tags ["Governance", "Compliance"]
+
+            include where layer == "Governance & Policy"
+            include app_legacy_scada
+            include app_modern_scada
+            include app_sap_ecc
+            include app_ai_gateway
+            include app_tailings_monitoring
+            include app_carbon_platform
+            include app_vulcan_geology
+            include data_employee_records
+            include data_medical_fitness
+            include_verb governed_by
+        }
+    }
+}
+
+group "Data & AI Leadership" {
+    views {
+        landscape ai_agent_fleet "AI Agent Fleet and Oversight" {
+            description "Which AI agents act autonomously versus with human sign-off, and which humans own every output"
+            tags ["AI", "Agents", "Governance"]
+
+            cluster autonomous_agents "Autonomous (No Human in Loop)" {
+                include agent_invoice_matching
+                include agent_data_quality
+            }
+
+            cluster supervised_agents "Supervised (Human in Loop)" {
+                include agent_predictive_maintenance
+                include agent_haul_optimiser
+                include agent_safety_vision
+                include agent_geologist_copilot
+                include agent_grade_prediction
+                include agent_hse_triage
+                include agent_procurement_assistant
+                include agent_knowledge_assistant
+                include agent_esg_reporter
+            }
+
+            include app_ai_gateway
+            include app_databricks_lakehouse
+            include act_reliability_engineer
+            include act_dispatcher
+            include act_hse_advisor
+            include act_geologist
+            include act_maintenance_planner
+            include act_data_scientist
+            include cap_data_ai
+            include proc_procure_to_pay
+            exclude component
+
+            text note_ai_oversight """
+                Only two agents act without human sign-off (invoice matching capped at AUD 5,000, data quality quarantine). All other agents route drafts to a named human role.
+            """ {
+                anchor app_ai_gateway
+            }
+
+            auto_layout LeftToRight
+        }
+
+        landscape ai_modernization_lineage "Data, AI and Legacy Exit Lineage" {
+            description "CDO and CIO view: how data/AI and cyber capabilities back AI rollout and legacy retirement goals"
+            tags ["Strategy", "AI", "Modernization"]
+            include goal_ai_operations
+            include goal_single_data_platform
+            include goal_retire_legacy
+            include kpi_ai_use_cases
+            include kpi_legacy_apps
+            include cap_data_ai
+            include cap_cyber_it
+            include app_databricks_lakehouse
+            include app_ai_gateway
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        data_flow ai_prompt_data_flow "AI Gateway Prompt and Audit Flow" {
+            description "How prompts, model logs and lakehouse context move through app_ai_gateway"
+            tags ["Data", "AI", "Audit"]
+            include app_databricks_lakehouse
+            include app_ai_gateway
+            include data_ai_prompt_logs
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Geology & Commercial" {
+    views {
+        dashboard geology_dashboard "Exploration and Geology Dashboard" {
+            description "Geological modelling, assay data, AI assistants, JORC compliance and block model security"
+            tags ["Dashboard", "Department", "Geology"]
+            include app_vulcan_geology
+            include app_lims
+            include data_resource_model
+            include data_drill_assay
+            include agent_geologist_copilot
+            include agent_grade_prediction
+            include cap_geological_modelling
+            include cap_resource_estimation
+            include cap_grade_control
+            include kpi_grade_variance
+            include standard_jorc
+            include threat_resource_model_exfiltration
+            include control_kms_encryption
+            include control_dlp
+
+            headline {
+                widget h_geo_apps "Applications" { include app measure count }
+                widget h_geo_spend "Annual App Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_geo_agents "AI Agents" { include agent measure count }
+                widget h_geo_threats "Threats" { include threat measure count }
+            }
+
+            section geo_portfolio "Portfolio and KPIs" {
+                widget geo_kpi "Grade Reconciliation KPI" { builtin kpi_scorecards }
+                widget geo_caps "Capability Maturity" { builtin capability_maturity }
+                widget geo_app_cost "Spend by Application" { include app top 5 by cost.annual unit "$" }
+            }
+
+            section geo_risk "AI and Data Security" {
+                widget geo_agents "Agent Oversight" { builtin agent_autonomy_risk }
+                widget geo_data "Sensitive Data Exposure" { builtin data_exposure_risk_ranked }
+                widget geo_compliance "JORC Readiness" { builtin compliance_readiness_pct }
+            }
+
+            style geo_portfolio { columns 3 }
+            style geo_app_cost { display ranked_list }
+            style geo_risk { columns 3 }
+        }
+
+        landscape geology_strategy_lineage "Geology Strategy Lineage" {
+            description "Chief Geologist view: how grade control and resource estimation narrow reconciliation variance"
+            tags ["Strategy", "Geology"]
+            include goal_single_data_platform
+            include kpi_grade_variance
+            include cap_grade_control
+            include cap_resource_estimation
+            include app_vulcan_geology
+            include agent_grade_prediction
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        data_flow geology_ip_lineage "Restricted Geology IP Lineage" {
+            description "How drill assays and block models move from laboratory to mine planning and AI assistants"
+            tags ["Geology", "IP", "JORC"]
+
+            include app_lims
+            include app_vulcan_geology
+            include app_deswik_planning
+            include app_blast_design
+            include agent_geologist_copilot
+            include agent_grade_prediction
+            include data_drill_assay
+            include data_resource_model
+
+            auto_layout LeftToRight
+        }
+
+        data_flow commercial_recon_chain "Shipment to Invoice Reconciliation" {
+            description "Exposes the manual Excel workbook sitting between rail/port scheduling and SAP ECC invoicing"
+            tags ["Commercial", "Logistics", "Spreadsheet Risk"]
+
+            include app_rail_port_scheduler
+            include app_sales_workbook
+            include app_sap_ecc
+            include app_s4hana
+            include data_sales_contracts
+            include data_financial_ledger
+            exclude system
+
+            auto_layout LeftToRight
+
+            text note_excel """
+                Sales Contract Workbook is end-user Excel/SQL between port loading and SAP ECC, flagged for replacement in FY27.
+            """ {
+                anchor app_sales_workbook
+            }
+        }
+
+        dashboard logistics_commercial_dashboard "Logistics and Commercial Dashboard" {
+            description "Rail and port scheduling, sales workbooks, supplier portal, ERP migration, invoice AI and fraud risk"
+            tags ["Dashboard", "Department", "Logistics", "Commercial"]
+            include app_rail_port_scheduler
+            include app_sales_workbook
+            include app_supplier_portal
+            include app_sap_ecc
+            include app_s4hana
+            include agent_procurement_assistant
+            include agent_invoice_matching
+            include data_sales_contracts
+            include data_vendor_master
+            include data_financial_ledger
+            include cap_rail_port
+            include cap_sales_contracts
+            include cap_finance_procurement
+            include kpi_c1_cost
+            include threat_supplier_account_takeover
+            include threat_erp_privilege_creep
+            include control_entra_mfa
+            include control_security_awareness
+            include policy_third_party_access
+
+            headline {
+                widget h_log_apps "Applications" { include app measure count }
+                widget h_log_spend "Annual App Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_log_agents "AI Agents" { include agent measure count }
+                widget h_log_threats "Threats" { include threat measure count }
+            }
+
+            section log_portfolio "Commercial and ERP Portfolio" {
+                widget log_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget log_top "Highest Cost Applications" { include app top 5 by cost.annual unit "$" }
+                widget log_kpi "C1 Cash Cost KPI" { builtin kpi_scorecards }
+            }
+
+            section log_risk "Automation and Fraud Controls" {
+                widget log_agents "Agent Oversight" { builtin agent_autonomy_risk }
+                widget log_threats "Threat Status" { builtin mitigation_status }
+                widget log_controls "Control Effectiveness" { builtin control_effectiveness }
+            }
+
+            style log_portfolio { columns 3 }
+            style log_time { display donut }
+            style log_top { display ranked_list }
+            style log_risk { columns 3 }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+workspace meridian_health "Meridian Health Enterprise Architecture" {
+    description "Enterprise architecture for Meridian Health, a regional hospital and outpatient network with four acute hospitals, twenty-two clinics, diagnostic labs and imaging centres. The estate combines legacy HL7v2 and on-premises clinical systems with cloud EHR, FHIR APIs, a clinical lakehouse and governed AI agents."
+    owner "Chief Enterprise Architect"
+    icon "heart-pulse"
+    tags ["healthcare", "hospitals", "phi", "fhir", "legacy-modernization", "ai-governance"]
+
+    types {
+        attr_type target_date "date"
+        attr_type clinical_tier "enum" {
+            values ["Life Safety", "Direct Care", "Diagnostics", "Administrative"]
+        }
+        attr_type data_residency "enum" {
+            values ["On-Site Only", "Domestic Cloud", "Approved Research Enclave"]
+        }
+    }
+
+    styles {
+        theme "default.theme"
+
+        style * where risk == "Critical" {
+            css_class "border-danger bg-danger-subtle text-danger"
+            border_width "3px"
+        }
+
+        style system_clinical_core {
+            custom_css "outline: 3px dashed #0284c7; outline-offset: 4px;"
+        }
+    }
+}

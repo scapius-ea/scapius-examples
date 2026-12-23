@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "viewId": "order_flow_integration",
+  "revision": "sha256:7830fcbfbb516d05edad8a3655239bcb094dbaa4e1da95256bc1da5a4202f0f9",
+  "updatedAtUtc": "2026-12-23T03:06:37.328531Z",
+  "nodes": {
+    "app_payment_gateway": {
+      "x": 647,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_edi_b2b_gateway": {
+      "x": 2496,
+      "y": 394,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_na": {
+      "x": 647,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_eu": {
+      "x": 647,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_ios": {
+      "x": 647,
+      "y": 853,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_android": {
+      "x": 647,
+      "y": 1124,
+      "width": 280,
+      "height": 211
+    },
+    "app_marketplace_hub": {
+      "x": 1854,
+      "y": 440,
+      "width": 280,
+      "height": 211
+    },
+    "app_b2b_portal": {
+      "x": 1854,
+      "y": 711,
+      "width": 280,
+      "height": 211
+    },
+    "app_pos_core": {
+      "x": 40,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_dom_oms": {
+      "x": 2496,
+      "y": 665,
+      "width": 280,
+      "height": 211
+    },
+    "app_inventory_hub": {
+      "x": 1854,
+      "y": 982,
+      "width": 280,
+      "height": 211
+    },
+    "app_order_promise": {
+      "x": 40,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_wms_na": {
+      "x": 3110,
+      "y": 801,
+      "width": 280,
+      "height": 211
+    },
+    "app_wes_robotics": {
+      "x": 2496,
+      "y": 936,
+      "width": 280,
+      "height": 211
+    },
+    "app_parcel_gateway": {
+      "x": 2496,
+      "y": 1207,
+      "width": 280,
+      "height": 211
+    },
+    "app_api_gateway": {
+      "x": 1275,
+      "y": 718,
+      "width": 280,
+      "height": 211
+    },
+    "app_kafka_mesh": {
+      "x": 40,
+      "y": 1395,
+      "width": 280,
+      "height": 211
+    },
+    "app_snowflake_dw": {
+      "x": 647,
+      "y": 1395,
+      "width": 280,
+      "height": 211
+    },
+    "app_ai_gateway": {
+      "x": 1275,
+      "y": 1395,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "app_api_gateway-flows_to-app_dom_oms": {
+      "startPoint": {
+        "x": 1565,
+        "y": 788,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2426,
+        "y": 707,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1565,
+          "y": 379,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2426,
+          "y": 379,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "viewId": "processing_strategy_lineage",
+  "revision": "sha256:f59994c8d1e23b93f420ce55687d0cccdbfb3b18536263a9e17aeda5cf5ae538",
+  "updatedAtUtc": "2026-12-23T06:29:08.329551Z",
+  "nodes": {
+    "cap_process_control": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_process_optimisation": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_mineral_processing": {
+      "x": 891,
+      "y": 1373,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_legacy_scada": {
+      "x": 221,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_modern_scada": {
+      "x": 325,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "app_aveva_historian": {
+      "x": 24,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "app_dcs_honeywell": {
+      "x": 653,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "system_plant_control": {
+      "x": 792,
+      "y": 40,
+      "width": 953,
+      "height": 618,
+      "collapsed": false
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 593,
+      "y": 868,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_unit_cost": {
+      "x": 1261,
+      "y": 1873,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_unplanned_downtime": {
+      "x": 1607,
+      "y": 1461,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

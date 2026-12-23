@@ -1,0 +1,238 @@
+layer "Technology Architecture" {
+
+    environment env_hospital_dc "Hospital Primary Data Centre (On-Premises)" {
+        description "Dual server rooms on the main hospital campus running legacy EHR, pharmacy, LIS, HL7 broker and PACS archive"
+        owner "Head of IT Operations"
+        tags ["On-Premises", "Hospital", "Legacy"]
+        provider "On-Premises"
+        region "onprem-main"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_hospital_vmware "Hospital VMware Cluster" {
+            description "Hyperconverged cluster hosting pharmacy, LIS and remaining outpatient EHR servers"
+            owner "Head of IT Operations"
+            tags ["VMware", "On-Premises"]
+            provider "VMware"
+            time "Tolerate"
+            risk "Medium"
+            criticality "Mission-Critical"
+            internet_facing false
+            cost { amount 420000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this hosts app_pharmacy_system "Runs pharmacy servers"
+                this hosts app_lis "Runs LIS application and DB"
+                this hosts app_ehr_legacy_onprem "Runs legacy outpatient EHR"
+                this hosts app_ris_radiology "Runs RIS application servers"
+                this hosts app_biomed_cmms "Runs biomedical CMMS"
+                this governed_by policy_hipaa_safeguards "Physical and logical safeguards"
+            }
+        }
+
+        infrastructure inf_legacy_lab_hosts "Legacy Windows 2012 HL7 and Lab Hosts" {
+            description "Unsupported servers running the legacy HL7v2 broker and older analyser gateways"
+            owner "Integration Architecture Lead"
+            tags ["Windows 2012", "End of Support", "Legacy"]
+            provider "Dell"
+            time "Eliminate"
+            risk "High"
+            criticality "Mission-Critical"
+            internet_facing false
+            cost { amount 120000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_legacy_hl7_broker "Runs HL7v2 broker"
+                this hosts app_legacy_fax_gateway "Runs legacy e-fax server"
+                this migrates_to env_azure_prod "Interfaces move to Azure Health Data Services"
+            }
+        }
+
+        infrastructure inf_legacy_storage "Legacy PACS Storage Array and AS/400" {
+            description "Aging RAID storage for historical imaging and IBM Power8 host for legacy patient billing"
+            owner "Head of IT Operations"
+            tags ["Storage", "AS/400", "End of Support"]
+            provider "IBM"
+            time "Eliminate"
+            risk "High"
+            criticality "Business-Critical"
+            internet_facing false
+            cost { amount 185000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+
+            relationships {
+                this hosts app_legacy_pacs "Stores historical DICOM studies"
+                this hosts app_legacy_billing "Runs legacy billing partition"
+                this migrates_to env_azure_prod "Workloads retire to cloud services"
+            }
+        }
+    }
+
+    environment env_iomt_edge "Hospital Ward IoMT Edge" {
+        description "Segmented clinical network collecting bedside vitals, smart pumps and telemetry gateways across four hospitals"
+        owner "Clinical Engineering Manager"
+        tags ["IoMT", "Edge", "Medical Devices"]
+        provider "Cisco"
+        region "onprem-wards"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_iomt_gateways "Clinical Telemetry Gateways" {
+            description "Redundant edge collectors on isolated hospital VLANs"
+            owner "Clinical Engineering Manager"
+            tags ["IoMT", "Edge"]
+            provider "Cisco"
+            time "Invest"
+            risk "High"
+            criticality "Mission-Critical"
+            internet_facing false
+            cost { amount 210000 unit year }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this hosts app_iomt_telemetry "Collects live bedside vitals"
+                this hosts comp_iomt_broker "Runs medical device collector"
+                this governed_by policy_iomt_segmentation "Isolated IoMT VLAN policy"
+            }
+        }
+    }
+
+    environment env_azure_prod "Microsoft Azure (Primary Domestic Cloud)" {
+        description "HIPAA-eligible Azure landing zone hosting FHIR APIs, lakehouse, AI gateway, cloud PACS and patient apps"
+        owner "Head of Cloud Platform"
+        tags ["Cloud", "Azure", "HIPAA", "Primary"]
+        provider "Azure"
+        region "eastus2"
+        env_type "Production"
+        is_production true
+        attr data_residency "Domestic Cloud"
+
+        infrastructure inf_azure_fhir "Azure Health Data Services and APIM" {
+            description "Managed FHIR R4 service and API gateway with customer-managed encryption keys"
+            owner "Integration Architecture Lead"
+            tags ["FHIR", "APIM", "Azure"]
+            provider "Azure"
+            time "Invest"
+            internet_facing true
+            cost { amount 310000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this hosts app_fhir_gateway "Hosts FHIR APIs"
+                this hosts comp_fhir_validator "Runs schema and consent checks"
+                this serves act_patient "Patient Access API ingress"
+            }
+        }
+
+        infrastructure inf_azure_aks "Azure Kubernetes Service (Clinical Apps)" {
+            description "Multi-AZ cluster hosting the patient web portal, mobile BFF and integration workers"
+            owner "Head of Cloud Platform"
+            tags ["AKS", "Kubernetes", "Azure"]
+            provider "Azure"
+            time "Invest"
+            internet_facing true
+            cost { amount 390000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_patient_portal "Runs portal pods"
+                this hosts app_patient_mobile "Runs mobile BFF pods"
+                this hosts app_bed_management "Runs bed management APIs"
+                this hosts app_siem_iomt_security "Runs security collectors and correlation"
+            }
+        }
+
+        infrastructure inf_azure_databricks "Azure Databricks and Research Enclave" {
+            description "Unity Catalog governed lakehouse, model serving and isolated de-identified research workspace"
+            owner "Head of Data and AI"
+            tags ["Databricks", "Analytics", "Azure"]
+            provider "Databricks"
+            time "Invest"
+            internet_facing false
+            cost { amount 880000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_clinical_lakehouse "Hosts clinical tables"
+                this hosts comp_research_enclave "Hosts de-identified research data"
+                this hosts agent_sepsis_monitor "Serves sepsis scoring model"
+                this hosts agent_deid_pipeline "Runs de-identification QA"
+            }
+        }
+
+        infrastructure inf_azure_ai "Azure OpenAI and ML GPU Pool" {
+            description "Private-endpoint OpenAI deployments, Content Safety and GPU nodes for radiology vision screening"
+            owner "Head of Data and AI"
+            tags ["Azure OpenAI", "GPU", "AI"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 540000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+
+            relationships {
+                this hosts app_ai_gateway "Hosts AI gateway"
+                this hosts comp_phi_scrubber "Runs PHI redaction filter"
+                this hosts agent_triage_assistant "Serves triage LLM"
+                this hosts agent_clinical_scribe "Serves scribe LLM"
+                this hosts agent_radiology_vision "Runs imaging vision model"
+                this hosts agent_pharmacy_interaction "Serves pharmacy LLM"
+                this hosts agent_medical_coding "Serves coding LLM"
+                this hosts agent_prior_auth "Serves prior auth LLM"
+                this hosts agent_appointment_scheduler "Serves scheduling LLM"
+            }
+        }
+
+        infrastructure inf_azure_pacs_storage "Azure Blob Archive (Cloud PACS)" {
+            description "Zone-redundant DICOM storage with immutable backup snapshots"
+            owner "Chief Radiologist"
+            tags ["Storage", "DICOM", "Azure"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 460000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+
+            relationships {
+                this hosts app_cloud_pacs "Stores cloud imaging archive"
+                this governed_by policy_hipaa_safeguards "Encryption and immutability"
+            }
+        }
+    }
+
+    environment env_saas_clinical "Clinical and Corporate SaaS" {
+        description "Vendor-managed SaaS tenants bound by Business Associate Agreements"
+        owner "Head of IT Operations"
+        tags ["SaaS", "BAA"]
+        provider "SaaS"
+        region "domestic"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_saas_clinical_tenants "BAA-Covered SaaS Tenants" {
+            description "Cloud EHR, clearinghouse, SAP S/4HANA, Workday, Entra ID and ServiceNow"
+            owner "Head of IT Operations"
+            tags ["SaaS", "Third Party"]
+            provider "Multiple SaaS Vendors"
+            time "Invest"
+            internet_facing true
+            cost { amount 90000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+
+            relationships {
+                this hosts app_cloud_ehr "Vendor hosted"
+                this hosts app_clearinghouse "Vendor hosted"
+                this hosts app_s4hana_finance "Vendor hosted"
+                this hosts app_workday_hcm "Vendor hosted"
+                this hosts app_entra_id "Vendor hosted"
+                this hosts app_servicenow "Vendor hosted"
+                this hosts app_telehealth "Vendor hosted"
+                this hosts app_contact_centre "Vendor hosted"
+                this hosts app_cac_coding "Vendor hosted"
+                this governed_by policy_vendor_baa "Requires signed BAA and annual SOC 2"
+            }
+        }
+    }
+}

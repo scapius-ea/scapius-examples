@@ -1,0 +1,289 @@
+layer "Business Architecture" {
+
+    capability cap_digital_commerce "Digital Commerce and Storefronts" {
+        description "Web, mobile, marketplace and B2B digital selling channels"
+        owner "Chief Digital Officer"
+        tags ["Ecommerce", "Channels"]
+        number "1.0"
+        maturity "Optimizing"
+        score { business_value 9.6 tech_fit 8.5 }
+        lifecycle { phase Run start "2012-01-01" }
+
+        capability cap_web_storefront "Web Storefronts and Headless CMS" {
+            description "Global and regional online storefronts, search, content and cart"
+            owner "VP Digital Commerce"
+            number "1.1"
+            maturity "Optimizing"
+            score { business_value 9.6 tech_fit 8.6 }
+            lifecycle { phase Run start "2016-01-01" }
+        }
+
+        capability cap_mobile_commerce "Mobile Shopping App" {
+            description "Native iOS and Android shopping, barcode scan and curbside check-in"
+            owner "VP Mobile"
+            number "1.2"
+            maturity "Optimizing"
+            score { business_value 9.3 tech_fit 8.8 }
+            lifecycle { phase Run start "2018-01-01" }
+        }
+
+        capability cap_marketplace_b2b "Marketplaces and B2B Wholesale" {
+            description "Third-party marketplace syndication, drop-ship sellers and B2B ordering"
+            owner "VP Digital Commerce"
+            number "1.3"
+            maturity "Defined"
+            score { business_value 8.4 tech_fit 7.6 }
+            lifecycle { phase Run start "2020-01-01" }
+        }
+    }
+
+    capability cap_store_operations "Store Operations and Point of Sale" {
+        description "Checkout, self-checkout, clienteling, store tasks and back-office systems across 340 stores"
+        owner "Chief Operating Officer"
+        tags ["Stores", "POS"]
+        number "2.0"
+        maturity "Managed"
+        score { business_value 9.5 tech_fit 6.4 }
+        lifecycle { phase Run start "2006-01-01" }
+
+        capability cap_pos_checkout "Point of Sale and Self-Checkout" {
+            description "In-store register, mobile POS, self-checkout and offline resilience"
+            owner "VP Store Systems"
+            number "2.1"
+            maturity "Managed"
+            score { business_value 9.7 tech_fit 6.5 }
+            lifecycle { phase Run start "2008-01-01" }
+        }
+
+        capability cap_store_workforce_tasks "Store Tasks, Loss Prevention and Footfall" {
+            description "Shift execution, digital price tags, traffic counters and shrink monitoring"
+            owner "VP Store Operations"
+            number "2.2"
+            maturity "Defined"
+            score { business_value 8.2 tech_fit 7.2 }
+            lifecycle { phase Run start "2017-01-01" }
+        }
+
+        capability cap_bopis_clienteling "Click-and-Collect and Clienteling" {
+            description "In-store order pickup, ship-from-store packing and associate selling apps"
+            owner "VP Store Operations"
+            number "2.3"
+            maturity "Defined"
+            score { business_value 8.9 tech_fit 7.9 }
+            lifecycle { phase Run start "2019-01-01" }
+        }
+    }
+
+    capability cap_customer_loyalty "Customer, Loyalty and Marketing" {
+        description "CDP, loyalty points, promotions messaging, personalisation and contact centre"
+        owner "Chief Marketing Officer"
+        tags ["Customer", "Loyalty", "CRM"]
+        number "3.0"
+        maturity "Defined"
+        score { business_value 9.1 tech_fit 8.0 }
+        lifecycle { phase Run start "2015-01-01" }
+
+        capability cap_cdp_loyalty "CDP and Loyalty Management" {
+            description "Unified customer profiles, tier rules, points ledger and reward redemption"
+            owner "VP Loyalty"
+            number "3.1"
+            maturity "Defined"
+            score { business_value 9.2 tech_fit 8.4 }
+            lifecycle { phase Run start "2020-01-01" }
+        }
+
+        capability cap_marketing_automation "Campaigns, Personalisation and Retail Media" {
+            description "Email, SMS, push, recommendation engines and supplier-funded retail media"
+            owner "VP Marketing Tech"
+            number "3.2"
+            maturity "Defined"
+            score { business_value 8.8 tech_fit 8.2 }
+            lifecycle { phase Run start "2018-01-01" }
+        }
+
+        capability cap_customer_service "Customer Support and Order Care" {
+            description "Omnichannel support tickets, chat, refunds and delivery escalations"
+            owner "VP Customer Experience"
+            number "3.3"
+            maturity "Managed"
+            score { business_value 8.5 tech_fit 7.8 }
+            lifecycle { phase Run start "2016-01-01" }
+        }
+    }
+
+    capability cap_merchandising "Merchandising, Pricing and Catalog" {
+        description "Product lifecycle, assortment, PIM, pricing, promotions and markdowns"
+        owner "Chief Merchandising Officer"
+        tags ["Merchandising", "Pricing"]
+        number "4.0"
+        maturity "Managed"
+        score { business_value 9.3 tech_fit 6.2 }
+        lifecycle { phase Run start "2004-01-01" }
+
+        capability cap_pim_plm "Product Information and Lifecycle (PIM/PLM)" {
+            description "SKU master, attributes, digital assets, private-label design and compliance specs"
+            owner "VP Product Data"
+            number "4.1"
+            maturity "Defined"
+            score { business_value 9.0 tech_fit 7.6 }
+            lifecycle { phase Run start "2014-01-01" }
+        }
+
+        capability cap_assortment_allocation "Assortment, Space and Allocation" {
+            description "Range planning, planograms, initial allocation and seasonal replenishment"
+            owner "VP Planning"
+            number "4.2"
+            maturity "Managed"
+            score { business_value 8.9 tech_fit 6.0 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+
+        capability cap_pricing_promotions "Pricing, Promotions and Markdowns" {
+            description "Everyday pricing, competitor scraping, coupons and clearance optimisation"
+            owner "VP Pricing"
+            number "4.3"
+            maturity "Defined"
+            score { business_value 9.4 tech_fit 7.0 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+    }
+
+    capability cap_supply_chain "Supply Chain Planning and Fulfilment" {
+        description "Demand forecasting, OMS, WMS, transportation, yard and reverse logistics"
+        owner "Chief Supply Chain Officer"
+        tags ["Supply Chain", "WMS", "TMS"]
+        number "5.0"
+        maturity "Defined"
+        score { business_value 9.6 tech_fit 7.2 }
+        lifecycle { phase Run start "2006-01-01" }
+
+        capability cap_demand_planning "Demand Forecasting and Inventory Planning" {
+            description "SKU-location demand planning, safety stock and supplier forecasting"
+            owner "VP Planning"
+            number "5.1"
+            maturity "Defined"
+            score { business_value 9.3 tech_fit 7.5 }
+            lifecycle { phase Run start "2015-01-01" }
+        }
+
+        capability cap_oms_atp "Order Management and Global ATP" {
+            description "Distributed order management, sourcing rules, split-order logic and real-time ATP"
+            owner "VP Fulfilment"
+            number "5.2"
+            maturity "Optimizing"
+            score { business_value 9.7 tech_fit 8.8 }
+            lifecycle { phase Run start "2021-01-01" }
+        }
+
+        capability cap_warehouse_wms "Warehouse Management and Automation (WMS)" {
+            description "Receiving, putaway, picking, AS/RS robotics, packing and cycle counting"
+            owner "VP Distribution"
+            number "5.3"
+            maturity "Managed"
+            score { business_value 9.5 tech_fit 6.8 }
+            lifecycle { phase Run start "2008-01-01" }
+        }
+
+        capability cap_tms_returns "Transportation, Yard and Returns" {
+            description "Carrier booking, parcel tracking, yard gates, last-mile and reverse logistics"
+            owner "VP Logistics"
+            number "5.4"
+            maturity "Managed"
+            score { business_value 9.0 tech_fit 7.4 }
+            lifecycle { phase Run start "2013-01-01" }
+        }
+    }
+
+    capability cap_payments_finance "Payments, ERP and Finance" {
+        description "Card acquiring, fraud, gift cards, ERP, accounting, tax and treasury"
+        owner "Chief Financial Officer"
+        tags ["Payments", "ERP", "PCI-DSS"]
+        number "6.0"
+        maturity "Managed"
+        score { business_value 9.2 tech_fit 6.8 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_payments_fraud "Payments, Tokenisation and Checkout Fraud" {
+            description "Card acquiring, wallets, BNPL, gift cards, chargebacks and fraud scoring"
+            owner "VP Payments"
+            number "6.1"
+            maturity "Optimizing"
+            score { business_value 9.6 tech_fit 8.5 }
+            lifecycle { phase Run start "2016-01-01" }
+        }
+
+        capability cap_erp_finance "ERP, General Ledger, Tax and Treasury" {
+            description "Order-to-cash, accounts payable, sales tax, treasury and statutory close"
+            owner "Group Controller"
+            number "6.2"
+            maturity "Managed"
+            score { business_value 9.0 tech_fit 6.4 }
+            lifecycle { phase Run start "2008-01-01" }
+        }
+
+        capability cap_procurement_vendor "Sourcing, Procurement and Supplier Portal" {
+            description "Vendor onboarding, POs, ASN, EDI, rebates and ethical sourcing audits"
+            owner "VP Procurement"
+            number "6.3"
+            maturity "Managed"
+            score { business_value 8.3 tech_fit 6.8 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+    }
+
+    capability cap_data_ai "Enterprise Data, Analytics and AI" {
+        description "Lakehouse, event streaming, BI, experimentation and AI agent platform"
+        owner "Chief Data Officer"
+        tags ["Data", "AI", "Analytics"]
+        number "7.0"
+        maturity "Defined"
+        score { business_value 9.3 tech_fit 8.6 }
+        lifecycle { phase Build start "2024-02-01" }
+
+        capability cap_data_platform "Lakehouse, Streaming and BI Reporting" {
+            description "Unified retail data platform, real-time Kafka events and executive analytics"
+            owner "VP Data Engineering"
+            number "7.1"
+            maturity "Optimizing"
+            score { business_value 9.4 tech_fit 8.9 }
+            lifecycle { phase Run start "2022-05-01" }
+        }
+
+        capability cap_ai_mlops "AI Gateway, Feature Store and MLOps" {
+            description "Model registry, LLM routing, prompt filtering and online inference"
+            owner "VP AI and ML"
+            number "7.2"
+            maturity "Defined"
+            score { business_value 9.2 tech_fit 8.8 }
+            lifecycle { phase Run start "2024-09-01" }
+        }
+    }
+
+    capability cap_tech_corporate "Corporate HR, IT and Cyber Security" {
+        description "Workforce, payroll, identity, observability and enterprise security"
+        owner "Chief Information Officer"
+        tags ["Corporate", "Cyber", "IT"]
+        number "8.0"
+        maturity "Managed"
+        score { business_value 8.4 tech_fit 7.8 }
+        lifecycle { phase Run start "2008-01-01" }
+
+        capability cap_hr_workforce "HR, Recruiting, Store Scheduling and Payroll" {
+            description "Core HR, hourly shift scheduling, time clocks, payroll and learning"
+            owner "Chief People Officer"
+            number "8.1"
+            maturity "Managed"
+            score { business_value 8.2 tech_fit 7.6 }
+            lifecycle { phase Run start "2014-01-01" }
+        }
+
+        capability cap_iam_observability "Identity, ITSM, Observability and Cyber" {
+            description "SSO, MFA, WAF, SIEM, APM, Chaos testing and PCI network controls"
+            owner "Chief Information Security Officer"
+            number "8.2"
+            maturity "Optimizing"
+            score { business_value 9.3 tech_fit 8.8 }
+            lifecycle { phase Run start "2018-01-01" }
+        }
+    }
+}

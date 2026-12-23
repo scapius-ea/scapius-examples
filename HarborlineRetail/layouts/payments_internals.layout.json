@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "viewId": "payments_internals",
+  "revision": "sha256:2ce8b74d1160afbf567338d35bc4843838a9447a26e00f5f9c73c549b1a50138",
+  "updatedAtUtc": "2026-12-23T06:51:18.347238Z",
+  "nodes": {
+    "comp_pci_vault": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 542,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_fraud_scoring": {
+      "x": 609,
+      "y": 519,
+      "width": 280,
+      "height": 198
+    },
+    "app_chargeback_mgmt": {
+      "x": 48,
+      "y": 1064,
+      "width": 280,
+      "height": 197
+    },
+    "app_gift_card_ledger": {
+      "x": 48,
+      "y": 818,
+      "width": 280,
+      "height": 198
+    },
+    "app_bnpl_connector": {
+      "x": 48,
+      "y": 64,
+      "width": 280,
+      "height": 197
+    },
+    "app_payment_legacy_switch": {
+      "x": 48,
+      "y": 309,
+      "width": 280,
+      "height": 185
+    },
+    "system_payments_finance": {
+      "x": 40,
+      "y": 40,
+      "width": 909,
+      "height": 1281,
+      "collapsed": false
+    },
+    "data_payment_tokens": {
+      "x": 1271,
+      "y": 672,
+      "width": 280,
+      "height": 190
+    }
+  },
+  "edges": {}
+}

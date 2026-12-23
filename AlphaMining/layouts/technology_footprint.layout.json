@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "viewId": "technology_footprint",
+  "revision": "sha256:6b3e422c9c87bc401d7f5940a13cc1eeabd53bfb072f168c4a499d69ca28d4dd",
+  "updatedAtUtc": "2026-12-23T01:01:26.615736Z",
+  "nodes": {
+    "inf_scada_hosts": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_pilbara_vmware": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_site_ot_network": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "env_pilbara_dc": {
+      "x": 40,
+      "y": 3102,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "inf_as400": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_oracle_cluster": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_perth_dc": {
+      "x": 856,
+      "y": 8377,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "inf_databricks_workspace": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_adls_storage": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "inf_event_hubs": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_openai": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "inf_aks_apps": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_aue": {
+      "x": 2337,
+      "y": 3779,
+      "width": 324,
+      "height": 1331,
+      "collapsed": false
+    },
+    "inf_dr_storage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_ase": {
+      "x": 2460,
+      "y": 5496,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "inf_stack_edge_nodes": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_private_lte": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_stack_edge_sites": {
+      "x": 843,
+      "y": 1575,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "inf_sap_hana_cloud": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_sap_rise": {
+      "x": 2088,
+      "y": 8853,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "inf_saas_tenants": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_saas_services": {
+      "x": 80,
+      "y": 7228,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_predictive_maintenance": {
+      "x": 3431,
+      "y": 1124,
+      "width": 280,
+      "height": 211
+    },
+    "agent_haul_optimiser": {
+      "x": 1716,
+      "y": 1396,
+      "width": 280,
+      "height": 211
+    },
+    "agent_safety_vision": {
+      "x": 1716,
+      "y": 1037,
+      "width": 280,
+      "height": 211
+    },
+    "agent_geologist_copilot": {
+      "x": 4982,
+      "y": 5648,
+      "width": 280,
+      "height": 211
+    },
+    "agent_grade_prediction": {
+      "x": 3431,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "agent_hse_triage": {
+      "x": 4982,
+      "y": 1600,
+      "width": 280,
+      "height": 211
+    },
+    "agent_procurement_assistant": {
+      "x": 4982,
+      "y": 7539,
+      "width": 280,
+      "height": 211
+    },
+    "agent_invoice_matching": {
+      "x": 3431,
+      "y": 6180,
+      "width": 280,
+      "height": 211
+    },
+    "agent_data_quality": {
+      "x": 3431,
+      "y": 853,
+      "width": 280,
+      "height": 211
+    },
+    "agent_knowledge_assistant": {
+      "x": 4982,
+      "y": 6423,
+      "width": 280,
+      "height": 211
+    },
+    "agent_esg_reporter": {
+      "x": 4982,
+      "y": 1329,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_scada": {
+      "x": 51,
+      "y": 100,
+      "width": 280,
+      "height": 211
+    },
+    "app_modern_scada": {
+      "x": 768,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "comp_historian_collector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_aveva_historian": {
+      "x": 29,
+      "y": 359,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_dcs_honeywell": {
+      "x": 29,
+      "y": 681,
+      "width": 280,
+      "height": 211
+    },
+    "system_plant_control": {
+      "x": 1716,
+      "y": 2803,
+      "width": 1068,
+      "height": 912,
+      "collapsed": false
+    },
+    "app_vulcan_geology": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_blast_design": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_dispatch": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_autonomous_haulage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 1716,
+      "y": 1667,
+      "width": 324,
+      "height": 1072,
+      "collapsed": false
+    },
+    "comp_oracle_ecc_db": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "comp_sap_po": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_sap_ecc": {
+      "x": 29,
+      "y": 323,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_s4hana": {
+      "x": 642,
+      "y": 316,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_as400": {
+      "x": 51,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_sales_workbook": {
+      "x": 29,
+      "y": 852,
+      "width": 280,
+      "height": 211
+    },
+    "system_erp": {
+      "x": 3431,
+      "y": 8110,
+      "width": 942,
+      "height": 1083,
+      "collapsed": false
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_unity_catalog": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_databricks_lakehouse": {
+      "x": 29,
+      "y": 323,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_edge_gateway": {
+      "x": 29,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "comp_prompt_shield": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_model_registry": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 27,
+      "y": 879,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_power_bi": {
+      "x": 29,
+      "y": 1435,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 3633,
+      "y": 4424,
+      "width": 373,
+      "height": 1666,
+      "collapsed": false
+    },
+    "app_condition_monitoring": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_asset_maintenance": {
+      "x": 822,
+      "y": 6260,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_intelex_hse": {
+      "x": 624,
+      "y": 180,
+      "width": 280,
+      "height": 211
+    },
+    "app_permit_access": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_tailings_monitoring": {
+      "x": 24,
+      "y": 528,
+      "width": 280,
+      "height": 211
+    },
+    "app_carbon_platform": {
+      "x": 24,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "system_hsec": {
+      "x": 3431,
+      "y": 7166,
+      "width": 924,
+      "height": 759,
+      "collapsed": false
+    },
+    "app_lims": {
+      "x": 822,
+      "y": 5989,
+      "width": 280,
+      "height": 211
+    },
+    "app_rail_port_scheduler": {
+      "x": 1716,
+      "y": 8494,
+      "width": 280,
+      "height": 211
+    },
+    "app_workday_hcm": {
+      "x": 4982,
+      "y": 8126,
+      "width": 280,
+      "height": 211
+    },
+    "app_field_mobile": {
+      "x": 3431,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_supplier_portal": {
+      "x": 3431,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_entra_id": {
+      "x": 2112,
+      "y": 6702,
+      "width": 280,
+      "height": 211
+    },
+    "app_servicenow": {
+      "x": 873,
+      "y": 6619,
+      "width": 280,
+      "height": 211
+    },
+    "app_sharepoint_docs": {
+      "x": 2112,
+      "y": 6973,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "inf_pilbara_vmware-hosts-app_legacy_dispatch": {
+      "startPoint": {
+        "x": 433,
+        "y": 3451,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1219,
+        "y": 2096,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 433,
+          "y": 2318,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1219,
+          "y": 2318,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_pilbara_vmware-hosts-app_lims": {
+      "startPoint": {
+        "x": 364,
+        "y": 3583,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 443,
+        "y": 6095,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 3809,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 443,
+          "y": 3809,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_as400-migrates_to-env_azure_aue": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 623,
+        "y": -6,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_oracle_cluster-hosts-app_sales_workbook": {
+      "startPoint": {
+        "x": 1219,
+        "y": 8881,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3346,
+        "y": 9067,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1219,
+          "y": 9212,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3346,
+          "y": 9212,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_oracle_cluster-hosts-app_sharepoint_docs": {
+      "startPoint": {
+        "x": 1229,
+        "y": 8730,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1229,
+        "y": 7078,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_databricks_workspace-hosts-agent_predictive_maintenance": {
+      "startPoint": {
+        "x": 2843,
+        "y": 4228,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2843,
+        "y": 1230,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_databricks_workspace-hosts-agent_grade_prediction": {
+      "startPoint": {
+        "x": 2823,
+        "y": 4144,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2823,
+        "y": 688,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_databricks_workspace-hosts-agent_data_quality": {
+      "startPoint": {
+        "x": 2833,
+        "y": 4186,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2833,
+        "y": 959,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_geologist_copilot": {
+      "startPoint": {
+        "x": 2823,
+        "y": 5010,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4902,
+        "y": 5789,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2823,
+          "y": 6641,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4402,
+          "y": 6641,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4402,
+          "y": 6451,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4902,
+          "y": 6451,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_hse_triage": {
+      "startPoint": {
+        "x": 2863,
+        "y": 4931,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2863,
+        "y": 1741,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_knowledge_assistant": {
+      "startPoint": {
+        "x": 2813,
+        "y": 5037,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4412,
+        "y": 6529,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2813,
+          "y": 6742,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4412,
+          "y": 6742,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_esg_reporter": {
+      "startPoint": {
+        "x": 2853,
+        "y": 4905,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4902,
+        "y": 1399,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2853,
+          "y": 1422,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4902,
+          "y": 1422,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_procurement_assistant": {
+      "startPoint": {
+        "x": 2803,
+        "y": 5063,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4902,
+        "y": 7679,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2803,
+          "y": 8016,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4902,
+          "y": 8016,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aks_apps-hosts-app_field_mobile": {
+      "startPoint": {
+        "x": 2813,
+        "y": 3983,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2813,
+        "y": 417,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aks_apps-hosts-app_supplier_portal": {
+      "startPoint": {
+        "x": 2803,
+        "y": 3913,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2803,
+        "y": 146,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_stack_edge_nodes-hosts-app_modern_scada": {
+      "startPoint": {
+        "x": 1167,
+        "y": 1744.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2464,
+        "y": 2972.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1167,
+          "y": 1643,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2464,
+          "y": 1643,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_stack_edge_nodes-hosts-app_edge_gateway": {
+      "startPoint": {
+        "x": 1229,
+        "y": 1709,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3386,
+        "y": 4558,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1229,
+          "y": 1308,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2873,
+          "y": 1308,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2873,
+          "y": 1860,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3386,
+          "y": 1860,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_sap_hana_cloud-hosts-app_s4hana": {
+      "startPoint": {
+        "x": 3346,
+        "y": 9022,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4035,
+        "y": 8567,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 3346,
+          "y": 8951,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4035,
+          "y": 8951,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_tenants-hosts-app_workday_hcm": {
+      "startPoint": {
+        "x": 423,
+        "y": 7480,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4902,
+        "y": 8196,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 423,
+          "y": 8041,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4902,
+          "y": 8041,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_tenants-hosts-app_intelex_hse": {
+      "startPoint": {
+        "x": 404,
+        "y": 7397.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4035,
+        "y": 7451.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 404,
+          "y": 7206,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4035,
+          "y": 7206,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_tenants-hosts-app_condition_monitoring": {
+      "startPoint": {
+        "x": 443,
+        "y": 7339,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 443,
+        "y": 6430,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_aveva_historian-migrates_to-app_databricks_lakehouse": {
+      "startPoint": {
+        "x": 2883,
+        "y": 3226,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3366,
+        "y": 4894,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2883,
+          "y": 4219,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3366,
+          "y": 4219,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ai_gateway-serves-agent_hse_triage": {
+      "startPoint": {
+        "x": 4402,
+        "y": 5472,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4902,
+        "y": 1670,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 4402,
+          "y": 1680,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4902,
+          "y": 1680,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ai_gateway-serves-agent_esg_reporter": {
+      "startPoint": {
+        "x": 4392,
+        "y": 5387,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4392,
+        "y": 1470,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_entra_id-serves-app_intelex_hse": {
+      "startPoint": {
+        "x": 2813,
+        "y": 6843,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3346,
+        "y": 7451,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2813,
+          "y": 7422,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3346,
+          "y": 7422,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

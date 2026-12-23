@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "viewId": "oms_internals",
+  "revision": "sha256:899bb9303994dd93f8e0f2d9fbcfc12ecb98ada98b93fdcd3d5f1e7b09df18b9",
+  "updatedAtUtc": "2026-12-23T06:53:06.858076Z",
+  "nodes": {
+    "data_orders": {
+      "x": 1327,
+      "y": 536,
+      "width": 280,
+      "height": 190
+    },
+    "data_inventory_positions": {
+      "x": 1327,
+      "y": 786,
+      "width": 280,
+      "height": 191
+    },
+    "app_demand_planning": {
+      "x": 561,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_safety_stock": {
+      "x": 24,
+      "y": 1344,
+      "width": 280,
+      "height": 198
+    },
+    "app_legacy_forecast": {
+      "x": 24,
+      "y": 850,
+      "width": 280,
+      "height": 199
+    },
+    "app_weather_feed": {
+      "x": 24,
+      "y": 65,
+      "width": 280,
+      "height": 197
+    },
+    "comp_atp_cache": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_dom_oms": {
+      "x": 561,
+      "y": 556,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_inventory_hub": {
+      "x": 24,
+      "y": 604,
+      "width": 280,
+      "height": 198
+    },
+    "app_order_promise": {
+      "x": 609,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_oms_legacy": {
+      "x": 24,
+      "y": 1097,
+      "width": 280,
+      "height": 199
+    },
+    "system_planning_oms": {
+      "x": 40,
+      "y": 40,
+      "width": 909,
+      "height": 1562,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_inventory_hub-writes-data_inventory_positions": {
+      "startPoint": {
+        "x": 354,
+        "y": 811,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 968,
+        "y": 959,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 354,
+          "y": 870,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 968,
+          "y": 870,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 297,
+        "y": 76,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

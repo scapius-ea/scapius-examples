@@ -1,0 +1,195 @@
+layer "Strategy Layer" {
+
+    goal goal_patient_safety "Reduce Preventable Clinical Harm" {
+        description "Detect patient deterioration earlier, reduce medication errors and tighten critical alarm response across all four hospitals"
+        owner "Chief Medical Officer"
+        tags ["Safety", "Clinical", "Board Priority"]
+        priority "Critical"
+        attr target_date "2028-06-30"
+        attr executive_sponsor "Chief Medical Officer"
+    }
+
+    goal goal_fhir_interop "Standardise on FHIR R4 APIs" {
+        description "Replace point-to-point HL7v2 feeds with governed FHIR R4 APIs across hospitals, clinics, labs and patient apps"
+        owner "Chief Information Officer"
+        tags ["Interoperability", "FHIR", "Modernization"]
+        priority "High"
+        attr target_date "2027-12-31"
+        attr executive_sponsor "Chief Information Officer"
+    }
+
+    goal goal_clinician_time "Give Clinicians Back Two Hours per Shift" {
+        description "Cut charting, coding and prior-authorisation paperwork using ambient scribing and supervised AI assistants"
+        owner "Chief Nursing Officer"
+        tags ["AI", "Workforce", "Burnout"]
+        priority "High"
+        attr target_date "2028-03-31"
+        attr executive_sponsor "Chief Nursing Officer"
+    }
+
+    goal goal_retire_legacy_clinical "Retire End-of-Support Clinical Systems" {
+        description "Decommission the legacy HL7v2 broker, on-premises PACS archive, legacy billing system and unsupported lab gateway hosts"
+        owner "Chief Information Officer"
+        tags ["Modernization", "Technical Debt", "Decommissioning"]
+        priority "Critical"
+        attr target_date "2027-06-30"
+        attr executive_sponsor "Chief Information Officer"
+    }
+
+    goal goal_zero_breach "Zero Reportable PHI Breaches" {
+        description "Protect patient medical records, imaging and billing identities through segmentation, encryption, MFA and audited AI access"
+        owner "Chief Information Security Officer"
+        tags ["Security", "HIPAA", "Privacy"]
+        priority "Critical"
+        attr target_date "2028-12-31"
+        attr executive_sponsor "Chief Information Security Officer"
+    }
+
+    goal goal_financial_health "Lower Cost per Adjusted Discharge by 8 Percent" {
+        description "Reduce claim denials, rework in medical coding and duplicate imaging through shared clinical data"
+        owner "Chief Financial Officer"
+        tags ["Finance", "Revenue Cycle"]
+        priority "High"
+        attr target_date "2027-12-31"
+        attr executive_sponsor "Chief Financial Officer"
+    }
+
+    kpi kpi_sepsis_lead_time "Sepsis Alert Lead Time" {
+        description "Median minutes from early warning model alert to clinician bedside review"
+        owner "Chief Medical Officer"
+        tags ["Safety", "Clinical", "AI"]
+        target_value 10.0
+        current_value 18.5
+        unit "minutes"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Weekly"
+    }
+
+    kpi kpi_charting_time "Clinician Documentation Time" {
+        description "Average hours per shift spent entering clinical notes in the EHR"
+        owner "Chief Nursing Officer"
+        tags ["Workforce", "AI"]
+        target_value 1.5
+        current_value 2.9
+        unit "hours/shift"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_claim_denial_rate "Initial Claim Denial Rate" {
+        description "Percentage of submitted claims denied on first pass due to coding or prior-authorisation gaps"
+        owner "Chief Financial Officer"
+        tags ["Revenue Cycle", "Finance"]
+        target_value 4.5
+        current_value 8.2
+        unit "%"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_fhir_coverage "FHIR R4 Interface Coverage" {
+        description "Share of active clinical and partner interfaces running on FHIR R4 instead of legacy HL7v2"
+        owner "Chief Information Officer"
+        tags ["Interoperability", "FHIR"]
+        target_value 85.0
+        current_value 46.0
+        unit "%"
+        trend "Up"
+        attr reporting_frequency "Quarterly"
+    }
+
+    kpi kpi_legacy_count "End-of-Support Systems Remaining" {
+        description "Clinical and billing applications still running on unsupported software or hardware"
+        owner "Chief Enterprise Architect"
+        tags ["Modernization", "Technical Debt"]
+        target_value 2
+        current_value 8
+        unit "count"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Quarterly"
+    }
+
+    kpi kpi_portal_adoption "Patient Portal Active Usage" {
+        description "Share of outpatient patients who booked, messaged or viewed results online in the past 90 days"
+        owner "Head of Digital Experience"
+        tags ["Patient Experience", "Digital"]
+        target_value 72.0
+        current_value 58.0
+        unit "%"
+        trend "Up"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_ed_wait_time "ED Door-to-Provider Time" {
+        description "Median minutes from emergency department arrival to first evaluation by a clinician"
+        owner "Emergency Medicine Director"
+        tags ["Operations", "Emergency"]
+        target_value 18.0
+        current_value 27.0
+        unit "minutes"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Weekly"
+    }
+
+    kpi kpi_ai_governed "AI Models Passing Governance Review" {
+        description "Number of clinical and operational AI agents approved for production with monitoring active"
+        owner "Head of Data and AI"
+        tags ["AI", "Governance"]
+        target_value 10
+        current_value 9
+        unit "count"
+        trend "Up"
+        attr reporting_frequency "Quarterly"
+    }
+
+    kpi_sepsis_lead_time influences goal_patient_safety "Faster bedside review improves patient outcomes"
+    kpi_charting_time influences goal_clinician_time "Direct measure of clinician documentation burden"
+    kpi_claim_denial_rate influences goal_financial_health "Lower denials cut rework and speed cash collection"
+    kpi_fhir_coverage influences goal_fhir_interop "Direct measure of interoperability migration"
+    kpi_legacy_count influences goal_retire_legacy_clinical "Tracks retirement of unsupported platforms"
+    kpi_portal_adoption influences goal_clinician_time "Self-service scheduling reduces call and desk workload"
+    kpi_ed_wait_time influences goal_patient_safety "Shorter triage waits reduce risk for high-acuity arrivals"
+    kpi_ai_governed influences goal_zero_breach "Reviewed models enforce PHI and audit controls"
+    goal_fhir_interop influences goal_retire_legacy_clinical "FHIR APIs unlock decommissioning the HL7v2 broker"
+    goal_clinician_time influences goal_patient_safety "Lower burnout lowers clinical error rates"
+}
+
+metric mh_app_count "Applications" {
+    include app
+    measure count
+}
+
+metric mh_annual_spend "Application Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric mh_retiring_spend "Retiring Legacy Spend" {
+    include app where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 200000
+        critical >= 700000
+    }
+}
+
+metric mh_agent_count "Clinical & Ops AI Agents" {
+    include agent
+    measure count
+}
+
+metric mh_open_threats "Open Threats" {
+    include threat where mitigation_status == "Open"
+    measure count
+    thresholds {
+        warn >= 3
+        critical >= 6
+    }
+}

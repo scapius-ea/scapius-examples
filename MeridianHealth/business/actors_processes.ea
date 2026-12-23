@@ -1,0 +1,256 @@
+layer "Business Architecture" {
+
+    actor act_patient "Patient" {
+        description "Individual receiving inpatient, emergency or outpatient care at Meridian Health"
+        owner "Head of Digital Experience"
+        tags ["Patient", "External"]
+        role "Patient"
+        is_external true
+    }
+
+    actor act_physician "Attending Physician" {
+        description "Hospitalist or specialist diagnosing patients, ordering tests and signing clinical notes"
+        owner "Chief Medical Officer"
+        tags ["Clinician", "Internal"]
+        role "Physician"
+        is_external false
+    }
+
+    actor act_nurse "Registered Nurse" {
+        description "Inpatient or emergency nurse administering medication, monitoring vitals and performing triage"
+        owner "Chief Nursing Officer"
+        tags ["Clinician", "Internal"]
+        role "Nurse"
+        is_external false
+    }
+
+    actor act_radiologist "Radiologist" {
+        description "Specialist interpreting CT, MRI and X-ray studies and issuing diagnostic reports"
+        owner "Chief Radiologist"
+        tags ["Diagnostics", "Internal"]
+        role "Radiologist"
+        is_external false
+    }
+
+    actor act_pharmacist "Clinical Pharmacist" {
+        description "Reviews prescriptions, drug interactions and dosing before inpatient dispensing"
+        owner "Director of Pharmacy"
+        tags ["Pharmacy", "Internal"]
+        role "Pharmacist"
+        is_external false
+    }
+
+    actor act_lab_scientist "Laboratory Scientist" {
+        description "Runs pathology assays, validates analyser output and releases critical results"
+        owner "Laboratory Director"
+        tags ["Pathology", "Internal"]
+        role "Lab Scientist"
+        is_external false
+    }
+
+    actor act_medical_coder "Medical Coder" {
+        description "Reviews clinical notes and assigns ICD-10 and DRG codes for billing"
+        owner "Health Information Management Lead"
+        tags ["Revenue Cycle", "Internal"]
+        role "Medical Coder"
+        is_external false
+    }
+
+    actor act_billing_specialist "Revenue Cycle Specialist" {
+        description "Handles prior authorisations, claim submissions and payer denial appeals"
+        owner "Revenue Cycle Director"
+        tags ["Revenue Cycle", "Internal"]
+        role "Billing Specialist"
+        is_external false
+    }
+
+    actor act_researcher "Clinical Researcher" {
+        description "Approved investigator querying de-identified cohorts for clinical trials and outcomes studies"
+        owner "Clinical Research Director"
+        tags ["Research", "Internal"]
+        role "Researcher"
+        is_external false
+    }
+
+    actor act_data_scientist "Healthcare Data Scientist" {
+        description "Trains, validates and monitors clinical AI models and prompt safety filters"
+        owner "Head of Data and AI"
+        tags ["Data", "AI", "Internal"]
+        role "Data Scientist"
+        is_external false
+    }
+
+    actor act_payer "Health Insurer / Payer" {
+        description "Commercial and government payers adjudicating prior authorisations and claims"
+        owner "Revenue Cycle Director"
+        tags ["Payer", "External"]
+        role "Payer"
+        is_external true
+    }
+
+    actor act_regulator "Health Regulator" {
+        description "National privacy and medical device regulator overseeing HIPAA, FHIR and SaMD compliance"
+        owner "Chief Compliance Officer"
+        tags ["Regulator", "External"]
+        role "Regulator"
+        is_external true
+    }
+
+    process proc_ed_triage "Emergency Intake and Triage" {
+        description "Check-in, initial vital signs, acuity scoring and emergency bed assignment"
+        owner "Emergency Medicine Director"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Assisted"
+        sla "Triage completed within 10 minutes of arrival"
+        attr duration "10 minutes"
+    }
+
+    process proc_clinical_doc "Clinical Encounter Documentation" {
+        description "Capturing history, exam findings, diagnoses, orders and discharge summaries"
+        owner "Chief Medical Information Officer"
+        criticality "Mission-Critical"
+        risk "Medium"
+        automation_level "Assisted"
+        sla "Note signed within 24 hours of encounter"
+        attr duration "15 to 30 minutes"
+    }
+
+    process proc_medication_order "Medication Ordering and Verification" {
+        description "Electronic prescribing, interaction screening, pharmacist check and administration"
+        owner "Director of Pharmacy"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Stat orders verified within 15 minutes"
+        attr duration "15 minutes"
+    }
+
+    process proc_sepsis_response "Sepsis Early Warning Response" {
+        description "Automated vitals screening with nurse and physician bedside review on alert"
+        owner "Chief Nursing Officer"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Bedside review within 15 minutes of alert"
+        attr duration "Continuous"
+    }
+
+    process proc_imaging_workflow "Diagnostic Imaging Order to Report" {
+        description "Order placement, study acquisition, PACS archival, radiologist interpretation and report sign-off"
+        owner "Chief Radiologist"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Urgent reads within 60 minutes"
+        attr duration "1 to 24 hours"
+    }
+
+    process proc_lab_result_flow "Pathology Sample to Result" {
+        description "Specimen collection, analyser processing, quality validation and critical value escalation"
+        owner "Laboratory Director"
+        criticality "Business-Critical"
+        risk "High"
+        automation_level "Automated"
+        sla "Critical results telephoned within 15 minutes"
+        attr duration "45 minutes to 4 hours"
+    }
+
+    process proc_appointment_booking "Outpatient Scheduling" {
+        description "Online and call-centre appointment booking, referral matching and reminders"
+        owner "Patient Access Manager"
+        criticality "Operational"
+        risk "Low"
+        automation_level "Automated"
+        sla "Confirmation sent within 2 minutes"
+        attr duration "3 minutes"
+    }
+
+    process proc_medical_coding "Encounter Coding and DRG Assignment" {
+        description "Extracting diagnoses and procedures from signed notes and validating code accuracy"
+        owner "Health Information Management Lead"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Coded within 48 hours of discharge"
+        attr duration "1 to 2 days"
+    }
+
+    process proc_prior_auth "Prior Authorisation Submission" {
+        description "Checking policy eligibility, attaching clinical evidence and tracking insurer decision"
+        owner "Revenue Cycle Director"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Automated"
+        sla "Submitted 5 days before elective procedure"
+        attr duration "Hours to 3 days"
+    }
+
+    process proc_claim_submission "Claim Submission and Reconciliation" {
+        description "Generating electronic claims, sending to payers, tracking remittance and reworking denials"
+        owner "Revenue Cycle Director"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Clean claims sent within 72 hours of coding"
+        attr duration "3 to 30 days"
+    }
+
+    process proc_research_deid "Research Cohort De-Identification" {
+        description "Stripping direct and indirect identifiers and verifying k-anonymity before research export"
+        owner "Clinical Research Director"
+        criticality "Business-Critical"
+        risk "High"
+        automation_level "Automated"
+        sla "Dataset cleared before study release"
+        attr duration "1 day"
+    }
+
+    // Actor triggers
+    act_patient triggers proc_appointment_booking "Books or reschedules outpatient visits"
+    act_patient triggers proc_ed_triage "Arrives at emergency department"
+    act_nurse triggers proc_ed_triage "Records vitals and assigns acuity"
+    act_nurse triggers proc_sepsis_response "Reviews early warning alerts at bedside"
+    act_physician triggers proc_clinical_doc "Completes encounter notes and orders"
+    act_physician triggers proc_medication_order "Orders prescriptions"
+    act_pharmacist triggers proc_medication_order "Verifies dosing and interactions"
+    act_radiologist triggers proc_imaging_workflow "Reads studies and signs reports"
+    act_lab_scientist triggers proc_lab_result_flow "Validates and releases lab results"
+    act_medical_coder triggers proc_medical_coding "Reviews drafted codes"
+    act_billing_specialist triggers proc_prior_auth "Handles exception authorisations"
+    act_billing_specialist triggers proc_claim_submission "Submits and appeals claims"
+    act_payer triggers proc_prior_auth "Approves or denies requests"
+    act_researcher triggers proc_research_deid "Requests approved research cohorts"
+    act_regulator triggers proc_research_deid "Sets de-identification rules"
+
+    // Process chaining
+    proc_ed_triage triggers proc_clinical_doc "Transfers triaged patient to clinician"
+    proc_clinical_doc triggers proc_medical_coding "Signed note unlocks coding"
+    proc_medical_coding triggers proc_claim_submission "Coded encounter feeds claim build"
+    proc_prior_auth triggers proc_claim_submission "Approval number attaches to claim"
+
+    // Processes realize capabilities
+    proc_appointment_booking realizes cap_scheduling_intake "Runs outpatient scheduling"
+    proc_ed_triage realizes cap_emergency_triage "Runs emergency triage"
+    proc_clinical_doc realizes cap_ehr_charting "Captures medical record"
+    proc_medication_order realizes cap_medication_mgmt "Controls medication safety"
+    proc_sepsis_response realizes cap_bedside_monitoring "Executes deterioration response"
+    proc_imaging_workflow realizes cap_radiology_imaging "Delivers diagnostic imaging"
+    proc_lab_result_flow realizes cap_lab_pathology "Delivers pathology testing"
+    proc_medical_coding realizes cap_medical_coding "Assigns billing codes"
+    proc_prior_auth realizes cap_prior_auth "Secures insurer approval"
+    proc_claim_submission realizes cap_claims_billing "Submits and reconciles claims"
+    proc_research_deid realizes cap_deid_research "Clears de-identified cohorts"
+
+    // Capabilities influence goals and KPIs
+    cap_bedside_monitoring influences kpi_sepsis_lead_time "Early alerts shorten response time"
+    cap_ehr_charting influences kpi_charting_time "Documentation tooling drives shift time"
+    cap_patient_portal influences kpi_portal_adoption "Portal features drive patient usage"
+    cap_emergency_triage influences kpi_ed_wait_time "Triage speed governs door-to-provider time"
+    cap_api_exchange influences kpi_fhir_coverage "FHIR adoption tracks API rollout"
+    cap_prior_auth influences kpi_claim_denial_rate "Upfront auth prevents denials"
+    cap_medical_coding influences kpi_claim_denial_rate "Accurate codes reduce rework"
+    cap_ai_governance_ops influences kpi_ai_governed "Governance gates production models"
+    cap_identity_cyber influences goal_zero_breach "Strong controls reduce PHI breach likelihood"
+    cap_clinical_lakehouse influences goal_financial_health "Shared data cuts duplicate tests and rework"
+}

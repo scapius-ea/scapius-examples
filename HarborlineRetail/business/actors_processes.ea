@@ -1,0 +1,261 @@
+layer "Business Architecture" {
+
+    actor act_shopper "Omnichannel Shopper" {
+        description "Retail customer browsing and buying across web, mobile app, marketplaces and physical stores"
+        owner "Chief Digital Officer"
+        role "Customer"
+        is_external true
+    }
+
+    actor act_loyalty_member "Loyalty Member" {
+        description "Enrolled customer earning points, receiving targeted offers and using priority returns"
+        owner "Chief Marketing Officer"
+        role "Loyalty Member"
+        is_external true
+    }
+
+    actor act_store_associate "Store Associate" {
+        description "Cashier, floor associate and click-and-collect picker working in the 340 stores"
+        owner "Chief Operating Officer"
+        role "Store Associate"
+        is_external false
+    }
+
+    actor act_store_manager "Store Manager" {
+        description "Runs daily sales, labour scheduling, shrink controls and inventory counts at a store"
+        owner "Chief Operating Officer"
+        role "Store Manager"
+        is_external false
+    }
+
+    actor act_warehouse_worker "Warehouse Associate" {
+        description "Receives stock, picks orders, packs parcels and handles returns at regional DCs"
+        owner "VP Distribution"
+        role "Warehouse Associate"
+        is_external false
+    }
+
+    actor act_merchandiser "Category Buyer / Merchandiser" {
+        description "Plans seasonal ranges, sets prices, negotiates supplier terms and runs markdowns"
+        owner "Chief Merchandising Officer"
+        role "Merchandiser"
+        is_external false
+    }
+
+    actor act_demand_planner "Demand Planner" {
+        description "Reviews SKU-location forecasts, safety stock targets and allocation exceptions"
+        owner "VP Planning"
+        role "Demand Planner"
+        is_external false
+    }
+
+    actor act_support_agent "Customer Care Agent" {
+        description "Resolves order queries, lost parcels, refunds and loyalty account issues"
+        owner "VP Customer Experience"
+        role "Support Agent"
+        is_external false
+    }
+
+    actor act_supplier "Wholesale Supplier" {
+        description "Vendor supplying branded and private-label inventory via EDI, ASN and portal"
+        owner "VP Procurement"
+        role "Supplier"
+        is_external true
+    }
+
+    actor act_carrier "Parcel and Freight Carrier" {
+        description "Third-party logistics carrier moving freight to DCs and parcels to shoppers"
+        owner "VP Logistics"
+        role "Carrier"
+        is_external true
+    }
+
+    actor act_payment_network "Card Network / Acquirer" {
+        description "Processes card authorisations, settlements, wallets, BNPL and chargebacks"
+        owner "VP Payments"
+        role "Payment Network"
+        is_external true
+    }
+
+    actor act_data_engineer "Data Scientist / ML Engineer" {
+        description "Builds demand, pricing, recommendation and AI agent workflows on the lakehouse"
+        owner "Chief Data Officer"
+        role "Data Engineer"
+        is_external false
+    }
+
+    process proc_online_checkout "Online Browse to Checkout" {
+        description "Product search, cart, promo calculation, fraud check, payment auth and order capture"
+        owner "VP Digital Commerce"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Automated"
+        sla "p99 checkout under 400ms"
+    }
+
+    process proc_pos_checkout "In-Store POS Checkout" {
+        description "Item scan, loyalty lookup, promotion pricing, card tap and receipt generation"
+        owner "VP Store Systems"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Automated"
+        sla "Offline-capable register failover"
+    }
+
+    process proc_order_routing "Distributed Order Sourcing" {
+        description "Checking global ATP and splitting orders across DCs and ship-from-store locations"
+        owner "VP Fulfilment"
+        criticality "Mission-Critical"
+        risk "Medium"
+        automation_level "Automated"
+        sla "Routed within 30 seconds"
+    }
+
+    process proc_bopis_pickup "Click-and-Collect Fulfilment" {
+        description "Picking online orders in store, staging lockers and completing curbside handover"
+        owner "VP Store Operations"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Ready within 2 hours"
+    }
+
+    process proc_dc_fulfilment "DC Pick, Pack and Ship" {
+        description "Wave release, AS/RS picking, packing, carrier label printing and dock load"
+        owner "VP Distribution"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Same-day dispatch before 4pm cutoff"
+    }
+
+    process proc_returns_reverse "Returns and Reverse Logistics" {
+        description "Return initiation, refund decision, inspection, restock, refurbish or liquidation"
+        owner "VP Logistics"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Refund issued within 48 hours of scan"
+    }
+
+    process proc_demand_forecast "Weekly Demand Forecasting" {
+        description "Generating SKU-store forecasts, adjusting for promos/weather and locking safety stock"
+        owner "VP Planning"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Automated"
+        sla "Published Monday 6am"
+    }
+
+    process proc_pricing_markdown "Dynamic Pricing and Markdowns" {
+        description "Monitoring competitor prices, setting promotions and optimising end-of-season markdowns"
+        owner "VP Pricing"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Assisted"
+        sla "Price updates pushed overnight"
+    }
+
+    process proc_supplier_po "Supplier PO to Goods Receipt" {
+        description "Issuing EDI 850 purchase orders, receiving ASNs, yard scheduling and three-way invoice match"
+        owner "VP Procurement"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Invoices paid net 30"
+    }
+
+    process proc_fraud_review "Payment Fraud and Chargeback Review" {
+        description "Real-time checkout scoring, manual review queue and chargeback evidence packets"
+        owner "VP Payments"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Decision under 200ms inline"
+    }
+
+    process proc_customer_support "Customer Order Care" {
+        description "Handling delivery delays, damaged items, refunds and loyalty queries"
+        owner "VP Customer Experience"
+        criticality "Business-Critical"
+        risk "Low"
+        automation_level "Assisted"
+        sla "First response under 2 minutes"
+    }
+
+    process proc_store_replenishment "Store Inventory Replenishment" {
+        description "Cycle counts, out-of-stock alerts, allocation waves and store delivery receiving"
+        owner "VP Store Operations"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Replenished within 48 hours"
+    }
+
+    process proc_financial_close "Period-End Financial Close" {
+        description "POS/e-commerce settlement matching, tax filing, accruals and statutory reporting"
+        owner "Group Controller"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Closed within 5 business days"
+    }
+
+    process proc_campaign_execution "Personalised Campaign Execution" {
+        description "Audience segmentation, offer assignment, A/B testing and omnichannel message delivery"
+        owner "VP Marketing Tech"
+        criticality "Operational"
+        risk "Low"
+        automation_level "Automated"
+        sla "Triggered messages under 5 minutes"
+    }
+
+    act_shopper triggers proc_online_checkout "Places online orders"
+    act_shopper triggers proc_pos_checkout "Pays at store register"
+    act_shopper triggers proc_returns_reverse "Initiates product returns"
+    act_shopper triggers proc_customer_support "Contacts support"
+    act_loyalty_member triggers proc_campaign_execution "Responds to offers"
+    act_store_associate triggers proc_pos_checkout "Operates POS"
+    act_store_associate triggers proc_bopis_pickup "Picks and hands over orders"
+    act_store_manager triggers proc_store_replenishment "Approves stock counts"
+    act_warehouse_worker triggers proc_dc_fulfilment "Picks and packs orders"
+    act_merchandiser triggers proc_pricing_markdown "Sets pricing and promos"
+    act_demand_planner triggers proc_demand_forecast "Reviews forecast exceptions"
+    act_supplier triggers proc_supplier_po "Sends ASNs and invoices"
+    act_carrier triggers proc_dc_fulfilment "Picks up outbound freight"
+    act_payment_network triggers proc_fraud_review "Sends auth and chargebacks"
+    act_support_agent triggers proc_customer_support "Resolves escalated tickets"
+
+    proc_online_checkout triggers proc_order_routing "Captured order routes for fulfilment"
+    proc_order_routing triggers proc_dc_fulfilment "DC-allocated orders"
+    proc_order_routing triggers proc_bopis_pickup "Store-allocated orders"
+    proc_online_checkout triggers proc_fraud_review "Inline risk scoring"
+
+    proc_online_checkout realizes cap_web_storefront "Runs digital checkout"
+    proc_pos_checkout realizes cap_pos_checkout "Runs store checkout"
+    proc_order_routing realizes cap_oms_atp "Routes orders using ATP"
+    proc_bopis_pickup realizes cap_bopis_clienteling "Delivers click-and-collect"
+    proc_dc_fulfilment realizes cap_warehouse_wms "Executes DC fulfilment"
+    proc_returns_reverse realizes cap_tms_returns "Handles reverse logistics"
+    proc_demand_forecast realizes cap_demand_planning "Forecasts demand"
+    proc_pricing_markdown realizes cap_pricing_promotions "Manages pricing"
+    proc_supplier_po realizes cap_procurement_vendor "Procures merchandise"
+    proc_fraud_review realizes cap_payments_fraud "Protects checkout revenue"
+    proc_customer_support realizes cap_customer_service "Supports shoppers"
+    proc_store_replenishment realizes cap_assortment_allocation "Replenishes stores"
+    proc_financial_close realizes cap_erp_finance "Closes books"
+    proc_campaign_execution realizes cap_marketing_automation "Runs campaigns"
+
+    cap_web_storefront influences kpi_conversion_rate "Speed and UX drive conversion"
+    cap_mobile_commerce influences kpi_online_share "App adoption grows digital share"
+    cap_oms_atp influences kpi_inv_accuracy "Unified ATP depends on stock accuracy"
+    cap_warehouse_wms influences kpi_otif "DC efficiency drives OTIF"
+    cap_tms_returns influences kpi_cost_per_order "Carrier and return rates drive unit cost"
+    cap_tms_returns influences kpi_return_rate "Self-service return policy affects rate"
+    cap_pricing_promotions influences kpi_gross_margin "Markdown quality drives margin"
+    cap_demand_planning influences kpi_forecast_error "Models cut forecast error"
+    cap_cdp_loyalty influences kpi_loyalty_repeat "Unified profiles raise repeat rate"
+    cap_payments_fraud influences kpi_pci_controls "Tokenisation reduces PCI scope"
+    cap_pos_checkout influences kpi_checkout_uptime "Register uptime drives peak trade"
+    cap_iam_observability influences goal_pci_zero_trust "Security controls enforce PCI posture"
+}

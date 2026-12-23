@@ -1,0 +1,651 @@
+// Meridian Health views organized by stakeholder group.
+// Each diagram answers one decision question and includes only the entities
+// (including components where they clarify the decision) that serve that viewpoint.
+
+group "Executive & Board" {
+    views {
+        dashboard mh_executive_dashboard "Meridian Health Portfolio Dashboard" {
+            description "Spend, TIME posture, KPIs and capability maturity across Meridian Health"
+            tags ["Dashboard", "Executive", "Portfolio"]
+            include *
+
+            headline {
+                widget h_apps "Applications" { metric mh_app_count }
+                widget h_spend "Application Spend" { metric mh_annual_spend }
+                widget h_retiring "Retiring Legacy Spend" { metric mh_retiring_spend }
+                widget h_agents "AI Agents" { metric mh_agent_count }
+            }
+
+            section finops "Spend and Modernization" {
+                widget spend_by_time "Annual App Spend by TIME" {
+                    include app
+                    measure sum(cost.annual)
+                    group_by time
+                    unit "$"
+                }
+                widget cost_by_layer "Annual Cost by Layer" { builtin cost_rollup_by_layer }
+                widget portfolio "Application Portfolio Quadrant" { builtin portfolio_quadrant }
+                widget top_cost_apps "Highest Cost Applications" {
+                    include app
+                    top 6 by cost.annual
+                    unit "$"
+                }
+            }
+
+            section strategy_kpis "KPIs and Capabilities" {
+                widget kpi_cards "Strategic Healthcare KPIs" { builtin kpi_scorecards }
+                widget cap_maturity "Capability Maturity" { builtin capability_maturity }
+            }
+
+            style finops { columns 4 }
+            style spend_by_time { display donut col_span 1 }
+            style cost_by_layer { col_span 1 }
+            style portfolio { col_span 2 row_span 2 }
+            style top_cost_apps { display ranked_list col_span 2 }
+            style strategy_kpis { columns 3 }
+            style kpi_cards { col_span 2 }
+            style cap_maturity { col_span 1 }
+        }
+
+        capability_map enterprise_capabilities "Healthcare Capability Map" {
+            description "Where Meridian Health invests, sustains or modernizes across patient access, care, diagnostics, interoperability and revenue cycle"
+            tags ["Capabilities", "Healthcare"]
+            include where kind == "Capability"
+            auto_layout LeftToRight
+        }
+
+        portfolio_matrix application_portfolio "Healthcare Application Portfolio Matrix" {
+            description "Business value versus technical fit across all 27 apps to guide invest, sustain, migrate and retire decisions"
+            tags ["Portfolio", "TIME"]
+            include app
+            include system
+        }
+
+        lifecycle_roadmap clinical_modernization_roadmap "Legacy Clinical Retirement Roadmap" {
+            description "Migration paths from retiring HL7v2, PACS archive, fax gateway, AS/400 billing, RIS and on-premises EHR"
+            tags ["Roadmap", "Modernization"]
+
+            include app_ehr_legacy_onprem
+            include app_cloud_ehr
+            include app_legacy_hl7_broker
+            include app_fhir_gateway
+            include app_legacy_pacs
+            include app_cloud_pacs
+            include app_legacy_billing
+            include app_clearinghouse
+            include app_legacy_fax_gateway
+            include app_ris_radiology
+            include_verb migrates_to
+        }
+
+        landscape goals_kpi_tree "Healthcare Goals and KPI Tree" {
+            description "Board strategy scorecard showing only how Meridian Health KPIs influence goals"
+            tags ["Strategy", "Executive"]
+            include where layer == "Strategy Layer"
+            auto_layout TopToBottom
+        }
+    }
+}
+
+group "Clinical Care & Nursing" {
+    views {
+        dashboard clinical_care_dashboard "Clinical Care Department Dashboard" {
+            description "EHR, pharmacy, bedside monitoring, clinical AI assistants and patient safety KPIs"
+            tags ["Dashboard", "Department", "Clinical"]
+            include system_clinical_core
+            include app_cloud_ehr
+            include app_ehr_legacy_onprem
+            include app_pharmacy_system
+            include app_iomt_telemetry
+            include app_telehealth
+            include app_bed_management
+            include app_contact_centre
+            include app_biomed_cmms
+            include agent_triage_assistant
+            include agent_clinical_scribe
+            include agent_sepsis_monitor
+            include agent_pharmacy_interaction
+            include data_ehr_records
+            include data_vitals_stream
+            include data_medication_orders
+            include cap_ehr_charting
+            include cap_emergency_triage
+            include cap_medication_mgmt
+            include cap_bedside_monitoring
+            include kpi_sepsis_lead_time
+            include kpi_charting_time
+            include kpi_ed_wait_time
+            include threat_iomt_spoofing
+            include threat_prompt_injection_clinical
+            include control_entra_mfa
+            include control_iomt_nac
+            include standard_hipaa
+
+            headline {
+                widget h_cc_apps "Clinical Apps" { include app measure count }
+                widget h_cc_spend "Annual Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_cc_agents "Clinical AI Agents" { include agent measure count }
+                widget h_cc_threats "Threats" { include threat measure count }
+            }
+
+            section cc_kpis "Patient Safety and Burden KPIs" {
+                widget cc_kpi "Clinical KPIs" { builtin kpi_scorecards }
+                widget cc_caps "Capability Maturity" { builtin capability_maturity }
+            }
+
+            section cc_ai_sec "AI Oversight and PHI" {
+                widget cc_agents "Agent Oversight" { builtin agent_autonomy_risk }
+                widget cc_phi "PHI Exposure" { builtin data_exposure_risk_ranked }
+            }
+
+            style cc_kpis { columns 2 }
+            style cc_ai_sec { columns 2 }
+        }
+
+        landscape clinical_safety_lineage "Clinical Safety Strategy Lineage" {
+            description "CMO and CNO view: how bedside monitoring, EHR charting and triage drive patient safety and clinician time"
+            tags ["Strategy", "Clinical"]
+            include goal_patient_safety
+            include goal_clinician_time
+            include kpi_sepsis_lead_time
+            include kpi_charting_time
+            include kpi_ed_wait_time
+            include cap_bedside_monitoring
+            include cap_ehr_charting
+            include cap_emergency_triage
+            include app_cloud_ehr
+            include agent_sepsis_monitor
+            include agent_clinical_scribe
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        value_stream_map patient_care_stream "Emergency to Discharge Value Stream" {
+            description "Patient flow from ED arrival and triage to diagnosis, treatment, monitoring and discharge"
+            tags ["Value Stream", "Clinical"]
+
+            include vs_patient_care
+            include proc_ed_triage
+            include proc_clinical_doc
+            include proc_medication_order
+            include proc_sepsis_response
+            include proc_appointment_booking
+            include agent_triage_assistant
+            include agent_clinical_scribe
+            include agent_sepsis_monitor
+            include app_cloud_ehr
+
+            auto_layout LeftToRight
+        }
+
+        landscape clinical_campus_edge_hosting "Hospital Campus and IoMT Edge Hosting" {
+            description "On-premises hospital server rooms, retiring legacy hosts and isolated ward IoMT edge collectors"
+            tags ["Technology", "On-Premises", "IoMT"]
+
+            include inf_hospital_vmware
+            include inf_legacy_lab_hosts
+            include inf_legacy_storage
+            include inf_iomt_gateways
+            include app_pharmacy_system
+            include app_lis
+            include app_ehr_legacy_onprem
+            include app_ris_radiology
+            include app_biomed_cmms
+            include app_legacy_hl7_broker
+            include app_legacy_fax_gateway
+            include app_legacy_pacs
+            include app_legacy_billing
+            include app_iomt_telemetry
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Diagnostics & Imaging" {
+    views {
+        dashboard diagnostics_dashboard "Diagnostics and Imaging Dashboard" {
+            description "Cloud and legacy PACS, RIS, LIS, radiology AI screener and archive retirement"
+            tags ["Dashboard", "Department", "Diagnostics"]
+            include system_diagnostics
+            include app_cloud_pacs
+            include app_legacy_pacs
+            include app_ris_radiology
+            include app_lis
+            include agent_radiology_vision
+            include data_imaging_studies
+            include data_lab_results
+            include cap_radiology_imaging
+            include cap_lab_pathology
+            include vuln_dicom_parser
+            include threat_imaging_drift
+            include control_ai_drift_monitor
+            include standard_fda_samd
+
+            headline {
+                widget h_dx_apps "Diagnostics Apps" { include app measure count }
+                widget h_dx_spend "Annual Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_dx_retire "Retiring Apps" { include app where time == "Eliminate" measure count }
+                widget h_dx_vulns "Vulnerabilities" { include vulnerability measure count }
+            }
+
+            section dx_main "Modernization and Safety" {
+                widget dx_roadmap "Legacy PACS Retirement" { builtin lifecycle_roadmap }
+                widget dx_vulns "Vulnerability Severity" { builtin vulnerability_severity }
+                widget dx_agents "Radiology AI Oversight" { builtin agent_autonomy_risk }
+            }
+
+            style dx_main { columns 3 }
+        }
+
+        value_stream_map diagnostic_stream "Diagnostic Order to Result Value Stream" {
+            description "Specimen and imaging workflow from order to AI screen and validated clinical report"
+            tags ["Value Stream", "Diagnostics"]
+
+            include vs_diagnostic_turnaround
+            include proc_lab_result_flow
+            include proc_imaging_workflow
+            include agent_radiology_vision
+            include app_cloud_pacs
+            include app_lis
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Revenue Cycle & Finance" {
+    views {
+        dashboard revenue_cycle_dashboard "Revenue Cycle Department Dashboard" {
+            description "Claims clearinghouse, CAC coding workbench, retiring AS/400 billing, SAP S/4HANA, coding and prior-auth AI"
+            tags ["Dashboard", "Department", "Revenue Cycle"]
+            include system_revenue_cycle
+            include app_clearinghouse
+            include app_cac_coding
+            include app_legacy_billing
+            include app_s4hana_finance
+            include agent_medical_coding
+            include agent_prior_auth
+            include data_claims_records
+            include data_financial_ledger
+            include cap_medical_coding
+            include cap_prior_auth
+            include cap_claims_billing
+            include kpi_claim_denial_rate
+            include threat_claim_repudiation
+
+            headline {
+                widget h_rc_apps "Revenue Apps" { include app measure count }
+                widget h_rc_spend "Annual Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_rc_agents "AI Agents" { include agent measure count }
+                widget h_rc_retire "Retiring Apps" { include app where time == "Eliminate" measure count }
+            }
+
+            section rc_main "Denials, Retirement and Automation" {
+                widget rc_kpi "Claim Denial Rate" { builtin kpi_scorecards }
+                widget rc_roadmap "AS/400 Billing Retirement" { builtin lifecycle_roadmap }
+                widget rc_agents "Agent Oversight" { builtin agent_autonomy_risk }
+            }
+
+            style rc_main { columns 3 }
+        }
+
+        landscape revenue_cycle_lineage "Revenue Cycle Strategy Lineage" {
+            description "CFO view: how prior auth and medical coding lower claim denial rate"
+            tags ["Strategy", "Revenue Cycle"]
+            include goal_financial_health
+            include kpi_claim_denial_rate
+            include cap_prior_auth
+            include cap_medical_coding
+            include app_clearinghouse
+            include app_cac_coding
+            include agent_prior_auth
+            include agent_medical_coding
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        value_stream_map revenue_cycle_stream "Encounter to Cash Value Stream" {
+            description "Prior auth, coding, claim transmission and denial reconciliation"
+            tags ["Value Stream", "Revenue Cycle"]
+
+            include vs_revenue_cycle
+            include proc_prior_auth
+            include proc_medical_coding
+            include proc_claim_submission
+            include agent_prior_auth
+            include agent_medical_coding
+            include app_clearinghouse
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "CIO, Interoperability & Data" {
+    views {
+        dashboard interop_data_ai_dashboard "Interoperability, Data and AI Dashboard" {
+            description "FHIR R4 rollout, HL7v2 broker and fax retirement, Databricks lakehouse, research enclave and AI gateway"
+            tags ["Dashboard", "Department", "FHIR", "AI"]
+            include system_data_interop
+            include app_fhir_gateway
+            include app_legacy_hl7_broker
+            include app_legacy_fax_gateway
+            include app_clinical_lakehouse
+            include app_ai_gateway
+            include agent_deid_pipeline
+            include data_research_cohort
+            include data_ai_audit_logs
+            include cap_api_exchange
+            include cap_event_brokering
+            include cap_clinical_lakehouse
+            include cap_deid_research
+            include cap_ai_governance_ops
+            include kpi_fhir_coverage
+            include kpi_ai_governed
+            include kpi_legacy_count
+            include threat_fhir_priv_esc
+            include threat_llm_phi_leak
+            include control_waf_apim
+            include control_ai_safety_shield
+            include standard_fhir_r4
+
+            headline {
+                widget h_id_apps "Platform Apps" { include app measure count }
+                widget h_id_spend "Annual Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_id_retire "Retiring Brokers" { include app where time == "Eliminate" measure count }
+                widget h_id_threats "Threats" { include threat measure count }
+            }
+
+            section id_main "FHIR Migration and AI Governance" {
+                widget id_kpi "Interoperability and AI KPIs" { builtin kpi_scorecards }
+                widget id_roadmap "HL7v2 Broker Retirement" { builtin lifecycle_roadmap }
+                widget id_compliance "FHIR R4 Readiness" { builtin compliance_readiness_pct }
+            }
+
+            style id_main { columns 3 }
+        }
+
+        integration clinical_fhir_integration "FHIR Migration and Blast-Radius View" {
+            description "Which clinical, imaging, lab and claims integrations must switch over before retiring the legacy HL7v2 broker"
+            tags ["Integration", "FHIR", "HL7v2", "AI"]
+
+            include app_cloud_ehr
+            include app_ehr_legacy_onprem
+            include app_legacy_hl7_broker
+            include app_pharmacy_system
+            include app_lis
+            include app_cloud_pacs
+            include app_iomt_telemetry
+            include app_patient_portal
+            include app_patient_mobile
+            include app_fhir_gateway
+            include app_clinical_lakehouse
+            include app_ai_gateway
+            include app_clearinghouse
+            include app_s4hana_finance
+            include agent_sepsis_monitor
+            include agent_clinical_scribe
+            include agent_radiology_vision
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+        }
+
+        landscape fhir_ai_lineage "FHIR and AI Strategy Lineage" {
+            description "CIO and Data Lead view: how FHIR R4 APIs and AI governance support legacy retirement and safe models"
+            tags ["Strategy", "FHIR", "AI"]
+            include goal_fhir_interop
+            include goal_retire_legacy_clinical
+            include kpi_fhir_coverage
+            include kpi_legacy_count
+            include kpi_ai_governed
+            include cap_api_exchange
+            include cap_ai_governance_ops
+            include app_fhir_gateway
+            include app_ai_gateway
+            exclude component
+            auto_layout TopToBottom
+        }
+
+        container clinical_core_container "Clinical Core Internals" {
+            description "EHR orders module, IoMT collector and clinical data inside system_clinical_core"
+            tags ["Container", "Clinical"]
+            include system_clinical_core
+            include data_ehr_records
+            include data_vitals_stream
+            auto_layout LeftToRight
+        }
+
+        container data_interop_container "Interoperability, Data and AI Internals" {
+            description "FHIR validator, de-identified research enclave and PHI scrubber inside system_data_interop"
+            tags ["Container", "FHIR", "AI"]
+            include system_data_interop
+            include data_research_cohort
+            include data_ai_audit_logs
+            auto_layout LeftToRight
+        }
+
+        landscape cloud_phi_hosting "Azure PHI Enclave and BAA SaaS Hosting" {
+            description "Domestic Azure landing zone and BAA-covered SaaS hosting FHIR, lakehouse, AI gateway, cloud PACS and EHR"
+            tags ["Technology", "Azure", "SaaS", "HIPAA"]
+
+            include inf_azure_fhir
+            include inf_azure_aks
+            include inf_azure_databricks
+            include inf_azure_ai
+            include inf_azure_pacs_storage
+            include inf_saas_clinical_tenants
+            include app_fhir_gateway
+            include app_patient_portal
+            include app_patient_mobile
+            include app_clinical_lakehouse
+            include app_ai_gateway
+            include app_cloud_pacs
+            include app_cloud_ehr
+            include app_clearinghouse
+            include agent_clinical_scribe
+            include agent_radiology_vision
+            include agent_sepsis_monitor
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "CISO & Compliance" {
+    views {
+        dashboard mh_ai_security_dashboard "Clinical AI and HIPAA Security Dashboard" {
+            description "AI agent oversight, open threats, CVEs, PHI exposure and regulatory readiness"
+            tags ["Dashboard", "AI", "Security", "HIPAA"]
+            include agent
+            include app
+            include where layer == "Security Architecture"
+            include where layer == "Governance & Policy"
+            include data_object
+
+            headline {
+                widget h_ai_fleet "AI Agents" { metric mh_agent_count }
+                widget h_threats "Open Threats" { metric mh_open_threats }
+                widget h_vulns "Vulnerabilities" { include vulnerability measure count }
+                widget h_controls "Security Controls" { include control measure count }
+            }
+
+            section ai_fleet "AI Fleet and Inference Spend" {
+                widget agent_autonomy "Autonomy and Oversight" { builtin agent_autonomy_risk }
+                widget agent_spend "Annual Spend by AI Agent" { include agent top 6 by cost.annual unit "$" }
+            }
+
+            section security_compliance "Threats, PHI and Compliance" {
+                widget sec_posture "Security Posture Score" { builtin security_posture_score }
+                widget stride_mix "STRIDE Threat Landscape" { builtin threat_landscape_stride }
+                widget compliance_pct "Compliance Readiness" { builtin compliance_readiness_pct }
+                widget phi_exposure "PHI Exposure Risk" { builtin data_exposure_risk_ranked }
+            }
+
+            style ai_fleet { columns 2 }
+            style agent_spend { display ranked_list }
+            style security_compliance { columns 2 }
+        }
+
+        threat_model clinical_ransomware_threat_model "Clinical Ransomware Blast-Radius Model" {
+            description "If legacy HL7v2 or Windows 2012 hosts are compromised, which hospital and IoMT systems sit in the blast radius and what stops lateral movement"
+            tags ["Security", "IoMT", "Ransomware"]
+
+            include tb_iomt_zone
+            include tb_hospital_core
+            include inf_legacy_lab_hosts
+            include inf_iomt_gateways
+            include app_legacy_hl7_broker
+            include app_legacy_pacs
+            include app_iomt_telemetry
+            include data_vitals_stream
+            include threat_ransomware_hospital
+            include threat_iomt_spoofing
+            include vuln_hl7_win2012
+            include vuln_dicom_parser
+            include control_iomt_nac
+            include control_immutable_backup
+            include risk_hospital_downtime
+
+            auto_layout LeftToRight
+        }
+
+        threat_model phi_ai_threat_model "PHI Cloud and Clinical AI Threat Model" {
+            description "FHIR API authorization, PHI exfiltration, prompt injection and clinical AI safety controls"
+            tags ["Security", "HIPAA", "AI"]
+
+            include tb_phi_cloud_enclave
+            include tb_public_dmz
+            include app_cloud_ehr
+            include app_fhir_gateway
+            include app_patient_portal
+            include app_ai_gateway
+            include app_clinical_lakehouse
+            include agent_triage_assistant
+            include agent_clinical_scribe
+            include agent_radiology_vision
+            include data_ehr_records
+            include data_ai_audit_logs
+            include threat_phi_exfiltration
+            include threat_fhir_priv_esc
+            include threat_prompt_injection_clinical
+            include threat_llm_phi_leak
+            include control_waf_apim
+            include control_entra_mfa
+            include control_ai_safety_shield
+            include control_hsm_cmk
+            include risk_ai_clinical_harm
+
+            auto_layout LeftToRight
+        }
+
+        attack_surface external_attack_surface "External and IoMT Attack Surface" {
+            description "Public DMZ, IoMT network zone, incoming threats, CVEs and perimeter controls"
+            tags ["Security", "Attack Surface"]
+
+            include tb_public_dmz
+            include tb_iomt_zone
+            include_verb targets incoming
+            include_verb protects incoming
+            include vuln_hl7_win2012
+            include vuln_dicom_parser
+            include vuln_portal_jwt
+            include control_waf_apim
+            include control_iomt_nac
+
+            auto_layout TopToBottom
+        }
+
+        risk_heatmap enterprise_risk_heatmap "Healthcare Risk Heatmap" {
+            description "Likelihood and impact distribution across threats and inherent versus residual risk scenarios"
+            tags ["Risk", "Heatmap"]
+            include risk_scenario
+            include threat
+            auto_layout TopToBottom
+        }
+
+        compliance_matrix compliance_traceability "HIPAA, FHIR, SaMD and ISO Compliance Matrix" {
+            description "Standards and policy coverage across clinical apps, data objects and AI governance"
+            tags ["Governance", "Compliance", "HIPAA", "FHIR"]
+
+            include where layer == "Governance & Policy"
+            include app_cloud_ehr
+            include app_fhir_gateway
+            include app_cloud_pacs
+            include app_clinical_lakehouse
+            include app_ai_gateway
+            include app_patient_portal
+            include app_clearinghouse
+            include app_pharmacy_system
+            include data_ehr_records
+            include data_imaging_studies
+            include_verb governed_by
+        }
+    }
+}
+
+group "AI & Clinical Research" {
+    views {
+        landscape ai_agent_fleet "Clinical and Operational AI Agent Fleet" {
+            description "Nine AI agents split by human-in-the-loop clinical support versus autonomous administrative work"
+            tags ["AI", "Agents", "Safety"]
+
+            cluster clinical_ai "Human-in-the-Loop Clinical AI" {
+                include agent_triage_assistant
+                include agent_clinical_scribe
+                include agent_radiology_vision
+                include agent_sepsis_monitor
+                include agent_pharmacy_interaction
+                include agent_medical_coding
+            }
+
+            cluster autonomous_ai "Autonomous Operational AI" {
+                include agent_prior_auth
+                include agent_appointment_scheduler
+                include agent_deid_pipeline
+            }
+
+            include app_ai_gateway
+            include app_clinical_lakehouse
+            include act_nurse
+            include act_physician
+            include act_radiologist
+            include act_pharmacist
+            include act_medical_coder
+            include act_billing_specialist
+            include act_patient
+            include act_data_scientist
+            include act_researcher
+            include cap_deid_research
+            exclude component
+
+            auto_layout LeftToRight
+        }
+
+        data_flow phi_data_lineage "PHI and Research De-Identification Flow" {
+            description "Lineage of medical records, imaging, pathology, medications, vitals and de-identified research cohorts"
+            tags ["Data", "PHI", "HIPAA", "Privacy"]
+
+            include data_ehr_records
+            include data_patient_demographics
+            include data_imaging_studies
+            include data_lab_results
+            include data_medication_orders
+            include data_vitals_stream
+            include data_research_cohort
+            include data_ai_audit_logs
+            include app_cloud_ehr
+            include app_cloud_pacs
+            include app_lis
+            include app_pharmacy_system
+            include app_iomt_telemetry
+            include app_clinical_lakehouse
+            include app_ai_gateway
+            include agent_deid_pipeline
+
+            auto_layout LeftToRight
+        }
+    }
+}

@@ -1,0 +1,658 @@
+layer "Application Architecture" {
+
+    system system_omnichannel_commerce "Omnichannel Commerce Platform" {
+        description "Web storefronts, mobile apps, marketplace hub and B2B portals"
+        owner "Chief Digital Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_web_na "North America Web Storefront" {
+            description "Primary Next.js headless storefront for US and Canada"
+            owner "VP Digital Commerce"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 2800000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Connected-to"
+            attr region_footprint "Global"
+
+            component comp_na_checkout "Checkout Micro-Frontend" {
+                technology "React / Next.js"
+                api_type "REST"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this serves act_shopper "Browses and checks out"
+                this serves proc_online_checkout "Primary checkout UI"
+                this flows_to app_api_gateway "Calls commerce APIs"
+                this flows_to app_payment_gateway "Submits payment auth"
+            }
+        }
+
+        app app_web_eu "Europe Web Storefront" {
+            description "Regional headless storefront supporting 12 languages and VAT"
+            owner "VP Digital Commerce"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 1650000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Connected-to"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this serves act_shopper "EU online shopping"
+                this flows_to app_api_gateway "Calls EU commerce APIs"
+            }
+        }
+
+        app app_web_apac "APAC Web Storefront" {
+            description "Regional storefront for Australia, Japan and Singapore"
+            owner "VP Digital Commerce"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 1100000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this serves act_shopper "APAC online shopping"
+            }
+        }
+
+        app app_web_outlet "Outlet Clearance Microsite" {
+            description "Separate promotional site for end-of-season clearance"
+            owner "VP Digital Commerce"
+            tags ["Tolerate", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 340000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this serves act_shopper "Outlet deals"
+            }
+        }
+
+        app app_web_legacy_monolith "Legacy Monolith E-Commerce (ATG)" {
+            description "Acquired regional storefront still handling two legacy brands"
+            owner "VP Digital Commerce"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing true
+            cost { amount 1450000 unit year }
+            score { business_value 2.0 tech_fit 1.5 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-04-30"
+            }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this migrates_to app_web_na "Brands cut over to headless platform"
+            }
+        }
+
+        app app_headless_cms "Headless Content Platform (Contentful)" {
+            description "Editorial banners, landing pages and product storytelling"
+            owner "VP Marketing Tech"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 480000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this flows_to app_web_na "Delivers storefront content"
+            }
+        }
+
+        app app_search_algolia "Site Search and Merchandising" {
+            description "Sub-50ms product search, facets and synonym tuning"
+            owner "VP Digital Commerce"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 720000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this reads data_product_catalog "Indexes SKUs and prices"
+                this flows_to app_web_na "Serves search results"
+            }
+        }
+
+        app app_ab_testing "Web Experimentation Platform" {
+            description "A/B testing and feature flags for checkout and landing pages"
+            owner "VP Digital Commerce"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 290000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this flows_to app_web_na "Runs live experiments"
+            }
+        }
+
+        app app_cdn_edge "Global CDN and Edge Compute" {
+            description "Image optimisation, caching and edge redirects across storefronts"
+            owner "VP Infrastructure"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 840000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_web_storefront "Supports web storefront"
+                this flows_to app_web_na "Accelerates assets"
+            }
+        }
+
+        app app_mobile_ios "Harborline iOS Shopping App" {
+            description "Native Swift app with Apple Pay, barcode scan and curbside alerts"
+            owner "VP Mobile"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 1350000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Connected-to"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_mobile_commerce "Supports mobile commerce"
+                this serves act_shopper "iOS mobile shopping"
+                this flows_to app_api_gateway "Calls BFF APIs"
+            }
+        }
+
+        app app_mobile_android "Harborline Android Shopping App" {
+            description "Native Kotlin app with Google Pay and in-store wayfinding"
+            owner "VP Mobile"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 1220000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Connected-to"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_mobile_commerce "Supports mobile commerce"
+                this serves act_shopper "Android mobile shopping"
+                this flows_to app_api_gateway "Calls BFF APIs"
+            }
+        }
+
+        app app_mobile_legacy_hybrid "Legacy Hybrid Coupon App" {
+            description "Deprecated Cordova app superseded by the native apps"
+            owner "VP Mobile"
+            tags ["Eliminate", "Cloud"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 280000 unit year }
+            score { business_value 2.4 tech_fit 1.8 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-03-15"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_mobile_commerce "Supports mobile commerce"
+                this migrates_to app_mobile_ios "Users prompted to update"
+            }
+        }
+
+        app app_marketplace_hub "Marketplace Syndication Hub" {
+            description "Feeds listings and orders to Amazon, eBay and regional marketplaces"
+            owner "VP Digital Commerce"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 620000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketplace_b2b "Supports marketplace b2b"
+                this flows_to app_dom_oms "Injects marketplace orders"
+            }
+        }
+
+        app app_dropship_portal "Drop-Ship Seller Portal" {
+            description "Vendor portal for direct-to-consumer drop-ship fulfilment"
+            owner "VP Digital Commerce"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 390000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketplace_b2b "Supports marketplace b2b"
+                this serves act_supplier "Receives drop-ship orders"
+            }
+        }
+
+        app app_b2b_portal "B2B Wholesale Ordering Portal" {
+            description "Account-based pricing, bulk CSV orders and net-30 invoicing"
+            owner "VP Digital Commerce"
+            tags ["Invest", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 540000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketplace_b2b "Supports marketplace b2b"
+                this flows_to app_dom_oms "Submits wholesale orders"
+            }
+        }
+
+    }
+
+    system system_store_operations "Store Operations Platform" {
+        description "POS, self-checkout, mobile POS, shelf labels and BOPIS across 340 stores"
+        owner "Chief Operating Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_pos_core "Modern Cloud POS" {
+            description "Next-generation register platform deployed to 210 stores"
+            owner "VP Store Systems"
+            tags ["Invest", "Hybrid"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 3200000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            component comp_pos_offline "Offline Sales Queue" {
+                technology "SQLite / Event"
+                api_type "Event"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_pos_checkout "Supports pos checkout"
+                this serves act_store_associate "Ring sales and returns"
+                this serves proc_pos_checkout "Store checkout"
+                this writes data_pos_transactions "Streams sales events"
+                this flows_to app_payment_gateway "Authorises cards"
+            }
+        }
+
+        app app_pos_legacy_na "Legacy POS (Region A)" {
+            description "On-premises register software in 90 stores awaiting rollout"
+            owner "VP Store Systems"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 1600000 unit year }
+            score { business_value 6.6 tech_fit 3.0 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pos_checkout "Supports pos checkout"
+                this migrates_to app_pos_core "Store upgrade wave 2027"
+            }
+        }
+
+        app app_pos_legacy_acquired "Acquired Brand POS (AS/400 Back End)" {
+            description "Older register stack in 40 acquired stores"
+            owner "VP Store Systems"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 980000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-05-31"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pos_checkout "Supports pos checkout"
+                this migrates_to app_pos_core "Replaced during rebrand"
+            }
+        }
+
+        app app_self_checkout "Self-Checkout Lane Software" {
+            description "Scan-bag-pay kiosks with weight scale and camera checks"
+            owner "VP Store Systems"
+            tags ["Invest", "Hybrid"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 1450000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pos_checkout "Supports pos checkout"
+                this serves act_shopper "Self-service checkout"
+            }
+        }
+
+        app app_mobile_pos "Associate Mobile POS (Line-Busting)" {
+            description "Handheld checkout tablets for peak queues and floor sales"
+            owner "VP Store Systems"
+            tags ["Invest", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 560000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pos_checkout "Supports pos checkout"
+                this serves act_store_associate "Checks out anywhere in store"
+            }
+        }
+
+        app app_electronic_shelf_labels "Electronic Shelf Label Platform" {
+            description "Wireless e-ink price tags synced from central pricing"
+            owner "VP Store Operations"
+            tags ["Invest", "Hybrid"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 680000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_store_workforce_tasks "Supports store workforce tasks"
+                this reads data_pricing_rules "Updates shelf prices"
+            }
+        }
+
+        app app_footfall_analytics "Store Footfall and Traffic Counter" {
+            description "Overhead sensor traffic analytics for conversion and staffing"
+            owner "VP Store Operations"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 270000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_store_workforce_tasks "Supports store workforce tasks"
+                this serves act_store_manager "Daily traffic KPIs"
+            }
+        }
+
+        app app_loss_prevention "Loss Prevention and Shrink Suite" {
+            description "Exception-based POS reporting and CCTV incident linking"
+            owner "VP Store Operations"
+            tags ["Tolerate", "Hybrid"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 440000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_store_workforce_tasks "Supports store workforce tasks"
+                this reads data_pos_transactions "Flags void and refund anomalies"
+            }
+        }
+
+        app app_store_task_mgmt "Store Task and Audit App" {
+            description "Daily checklists, merchandising photos and compliance audits"
+            owner "VP Store Operations"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 310000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_store_workforce_tasks "Supports store workforce tasks"
+                this serves act_store_manager "Assigns shift tasks"
+            }
+        }
+
+        app app_bopis_app "Click-and-Collect Picker App" {
+            description "Mobile picking, locker staging and curbside arrival alerts"
+            owner "VP Store Operations"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 620000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_bopis_clienteling "Supports bopis clienteling"
+                this serves act_store_associate "Picks BOPIS orders"
+                this serves proc_bopis_pickup "Curbside handover"
+            }
+        }
+
+        app app_clienteling "Store Clienteling App" {
+            description "Gives floor associates shopper history, wishlists and styling tips"
+            owner "VP Store Operations"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 410000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_bopis_clienteling "Supports bopis clienteling"
+                this reads data_customer_profiles "Shows member preferences"
+            }
+        }
+
+    }
+}

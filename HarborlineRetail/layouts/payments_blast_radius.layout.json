@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "viewId": "payments_blast_radius",
+  "revision": "sha256:c8f4668b209ec7cb8cc51fa79734d108cf9bd1615c921d0111a41bb875bdbc5d",
+  "updatedAtUtc": "2026-12-23T06:14:22.76486Z",
+  "nodes": {
+    "app_payment_gateway": {
+      "x": 1261,
+      "y": 617,
+      "width": 280,
+      "height": 211
+    },
+    "app_fraud_scoring": {
+      "x": 40,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_gift_card_ledger": {
+      "x": 40,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_sap_s4hana": {
+      "x": 40,
+      "y": 853,
+      "width": 280,
+      "height": 211
+    },
+    "app_tax_engine": {
+      "x": 40,
+      "y": 1124,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_na": {
+      "x": 661,
+      "y": 1124,
+      "width": 280,
+      "height": 211
+    },
+    "app_pos_core": {
+      "x": 661,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_dom_oms": {
+      "x": 1840,
+      "y": 1159,
+      "width": 280,
+      "height": 211
+    },
+    "app_api_gateway": {
+      "x": 1261,
+      "y": 1159,
+      "width": 280,
+      "height": 211
+    },
+    "note_pay_impact": {
+      "x": 1571,
+      "y": 617,
+      "width": 340,
+      "height": 156
+    }
+  },
+  "edges": {}
+}

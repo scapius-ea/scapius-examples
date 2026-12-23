@@ -1,0 +1,417 @@
+layer "Security Architecture" {
+
+    trust_boundary tb_pci_cde "PCI-DSS Cardholder Data Environment" {
+        description "Strictly segmented zone housing payment orchestration, tokenisation vault, store POS and card switches"
+        owner "Chief Information Security Officer"
+        boundary_type "Zone"
+        trust_level "High"
+
+        relationships {
+            this encloses app_payment_gateway "Primary payment orchestration"
+            this encloses app_payment_legacy_switch "Legacy switch awaiting retirement"
+            this encloses app_pos_core "Cloud POS terminals"
+            this encloses app_self_checkout "Self-checkout terminals"
+        }
+    }
+
+    trust_boundary tb_public_edge "Public Storefront and API Edge" {
+        description "Internet-facing WAF and CDN edge serving shoppers, mobile apps, marketplaces and suppliers"
+        owner "Chief Information Security Officer"
+        boundary_type "DMZ"
+        trust_level "Low"
+
+        relationships {
+            this encloses app_web_na "North America storefront"
+            this encloses app_web_eu "Europe storefront"
+            this encloses app_web_apac "APAC storefront"
+            this encloses app_mobile_ios "iOS mobile ingress"
+            this encloses app_mobile_android "Android mobile ingress"
+            this encloses app_api_gateway "Public API gateway"
+            this encloses app_edi_b2b_gateway "Supplier EDI edge"
+        }
+    }
+
+    trust_boundary tb_supply_cloud "AWS Supply Chain and OMS Zone" {
+        description "Private cloud VPC running OMS, inventory hub, WMS and pricing engines"
+        owner "VP Infrastructure"
+        boundary_type "Cloud"
+        trust_level "High"
+
+        relationships {
+            this encloses app_dom_oms "Distributed OMS"
+            this encloses app_inventory_hub "Global ATP hub"
+            this encloses app_wms_na "Core cloud WMS"
+            this encloses app_pricing_engine "Central pricing engine"
+        }
+    }
+
+    trust_boundary tb_ai_enclave "Azure AI and Data Enclave" {
+        description "Private-endpoint zone for Snowflake, Databricks, AI gateway and feature store"
+        owner "Chief Data Officer"
+        boundary_type "Cloud"
+        trust_level "High"
+
+        relationships {
+            this encloses app_snowflake_dw "Data cloud"
+            this encloses app_databricks_ml "ML training platform"
+            this encloses app_ai_gateway "AI model gateway"
+            this encloses app_feature_store "Online feature store"
+        }
+    }
+
+    trust_boundary tb_legacy_dc "Legacy Acquired Data Centre Zone" {
+        description "Colocated racks hosting AS/400, ATG monolith, legacy WMS and ECC during decommissioning"
+        owner "VP Infrastructure"
+        boundary_type "Network"
+        trust_level "Low"
+
+        relationships {
+            this encloses app_web_legacy_monolith "Legacy monolith"
+            this encloses app_legacy_sku_as400 "AS/400 item master"
+            this encloses app_sap_ecc_legacy "Legacy ECC"
+            this encloses app_wms_legacy_eu "Legacy EU WMS"
+        }
+    }
+
+    // STRIDE threats
+    threat threat_magecart_skimming "Client-Side Checkout Skimming (Magecart)" {
+        description "Injected JavaScript on storefronts stealing card details before tokenisation"
+        owner "Chief Information Security Officer"
+        category "Tampering"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_web_na "Checkout page scripts"
+            this targets app_web_legacy_monolith "Legacy storefront scripts"
+        }
+    }
+
+    threat threat_credential_stuffing "Account Takeover and Loyalty Point Theft" {
+        description "Automated bots testing leaked passwords against shopper accounts to steal loyalty balances"
+        owner "Chief Information Security Officer"
+        category "Spoofing"
+        likelihood "High"
+        impact "High"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_mobile_ios "Login API"
+            this targets app_loyalty_ledger "Points redemption"
+            this targets data_loyalty_ledger "Stolen reward balances"
+        }
+    }
+
+    threat threat_peak_ddos "Peak-Season Volumetric DDoS" {
+        description "Traffic floods during Black Friday degrading storefront checkout and API gateway"
+        owner "VP Infrastructure"
+        category "DoS"
+        likelihood "High"
+        impact "Critical"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_web_na "Storefront edge"
+            this targets app_api_gateway "Commerce APIs"
+        }
+    }
+
+    threat threat_pos_ransomware "Ransomware Affecting Store POS or DC WMS" {
+        description "Lateral movement from legacy racks into store registers or regional warehouses halting fulfilment"
+        owner "Chief Information Security Officer"
+        category "DoS"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_pos_legacy_acquired "Unsupported store stack"
+            this targets app_wms_legacy_eu "Legacy warehouse host"
+            this targets inf_legacy_as400_racks "Aging host OS"
+        }
+    }
+
+    threat threat_payment_data_exfil "Card Token or PII Exfiltration" {
+        description "Unauthorised bulk extraction from payment vault, CDP or customer order history"
+        owner "Chief Information Security Officer"
+        category "Info Disclosure"
+        likelihood "Low"
+        impact "Critical"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets data_payment_tokens "Token vault"
+            this targets data_customer_profiles "18M shopper profiles"
+            this targets app_cdp_core "CDP API"
+        }
+    }
+
+    threat threat_supplier_bec "Supplier Invoice and Bank Fraud" {
+        description "Compromised vendor accounts submitting altered bank details in Coupa or onboarding portal"
+        owner "VP Procurement"
+        category "Spoofing"
+        likelihood "High"
+        impact "Medium"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_procurement_coupa "Invoice submission"
+            this targets data_supplier_master "Vendor bank details"
+        }
+    }
+
+    threat threat_prompt_injection_concierge "Prompt Injection in Shopping Concierge" {
+        description "Crafted inputs attempting to force unauthorized discounts, refunds or cross-customer lookups"
+        owner "VP AI and ML"
+        category "Tampering"
+        likelihood "High"
+        impact "Medium"
+        mitigation_status "Open"
+
+        relationships {
+            this targets agent_shopping_concierge "Chat prompt"
+            this targets agent_support_resolver "Support ticket input"
+            this targets app_ai_gateway "Model proxy"
+        }
+    }
+
+    threat threat_api_priv_esc "Broken Authorization in Order Status API" {
+        description "Order number enumeration exposing another shopper's shipping address and items"
+        owner "VP Digital Commerce"
+        category "Privilege Escalation"
+        likelihood "Medium"
+        impact "High"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_api_gateway "Public order endpoints"
+            this targets data_orders "Customer order records"
+        }
+    }
+
+    threat threat_price_tamper "Unauthorised Dynamic Price Manipulation" {
+        description "Misconfigured agent or compromised pricing rule pushing negative or deep-discount prices live"
+        owner "VP Pricing"
+        category "Tampering"
+        likelihood "Low"
+        impact "High"
+        mitigation_status "Accepted"
+
+        relationships {
+            this targets app_pricing_engine "Price book publish"
+            this targets agent_dynamic_pricer "Automated price suggestions"
+        }
+    }
+
+    threat threat_audit_repudiation "Disputed Refund or Discount Override" {
+        description "Lack of immutable audit trail on legacy POS refunds or manual support credits"
+        owner "VP Store Operations"
+        category "Repudiation"
+        likelihood "Low"
+        impact "Medium"
+        mitigation_status "Accepted"
+
+        relationships {
+            this targets app_pos_legacy_na "Legacy register voids"
+        }
+    }
+
+    // CVEs
+    vulnerability vuln_atg_rce "Oracle ATG Deserialization RCE" {
+        cve_id "CVE-2023-21839"
+        cvss_score 9.8
+        relationships { this targets app_web_legacy_monolith "Legacy commerce stack" }
+    }
+    vulnerability vuln_sap_ecc_auth "SAP NetWeaver Missing Auth" {
+        cve_id "CVE-2020-6287"
+        cvss_score 10.0
+        relationships { this targets app_sap_ecc_legacy "Legacy ECC instance" }
+    }
+    vulnerability vuln_cognos_log4j "Log4j RCE in Cognos Reporting" {
+        cve_id "CVE-2021-44228"
+        cvss_score 10.0
+        relationships { this targets app_bi_legacy_cognos "Legacy BI server" }
+    }
+    vulnerability vuln_informatica_xxe "XML Entity Injection in Legacy ETL" {
+        cve_id "CVE-2023-34455"
+        cvss_score 7.8
+        relationships { this targets app_etl_legacy_informatica "Batch ingestion engine" }
+    }
+    vulnerability vuln_pos_tls "Weak TLS Cipher on Legacy POS" {
+        cve_id "CVE-2024-2511"
+        cvss_score 5.3
+        relationships { this targets app_pos_legacy_na "Legacy store network stack" }
+    }
+    vulnerability vuln_api_jwt "JWT Library Validation Bug" {
+        cve_id "CVE-2024-38816"
+        cvss_score 7.5
+        relationships { this targets app_api_gateway "Middleware update scheduled" }
+    }
+
+    // Controls
+    control control_waf_bot "Edge WAF, Bot Defence and DDoS Scrubbing" {
+        owner "Chief Information Security Officer"
+        control_type "Preventive"
+        control_category "Network Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 640000 unit year }
+        relationships {
+            this protects app_web_na "Protects storefront" { mechanism "Monitoring" }
+            this protects app_api_gateway "Protects commerce APIs" { mechanism "Monitoring" }
+            this mitigates threat_peak_ddos "Absorbs volumetric spikes"
+            this mitigates threat_credential_stuffing "Blocks automated login bots"
+            this mitigates threat_api_priv_esc "Inspects API abuse patterns"
+            this governed_by standard_pci_dss "Req 6.4 / DDoS"
+        }
+    }
+
+    control control_p2pe_hsm "P2PE Tokenisation and HSM Encryption" {
+        owner "VP Payments"
+        control_type "Preventive"
+        control_category "Cryptography"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 480000 unit year }
+        relationships {
+            this protects data_payment_tokens "Vault encryption"
+            this protects data_customer_profiles "Encryption at rest"
+            this protects data_financial_ledger "Ledger encryption"
+            this mitigates threat_payment_data_exfil "Neutralises stolen ciphertexts"
+            this governed_by standard_pci_dss "Req 3.5"
+        }
+    }
+
+    control control_csp_sri "Checkout Script Integrity (PCI 6.4.3)" {
+        owner "VP Digital Commerce"
+        control_type "Preventive"
+        control_category "Application Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 190000 unit year }
+        relationships {
+            this protects app_web_na "Subresource integrity checks" { mechanism "Monitoring" }
+            this mitigates threat_magecart_skimming "Blocks tampered JS"
+            this governed_by standard_pci_dss "Req 6.4.3 & 11.6.1"
+        }
+    }
+
+    control control_okta_mfa "Zero-Trust SSO and MFA" {
+        owner "Chief Information Security Officer"
+        control_type "Preventive"
+        control_category "Identity & Access Management"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 310000 unit year }
+        relationships {
+            this protects app_sap_s4hana "Protects ERP"
+            this protects app_cdp_core "Protects shopper PII"
+            this protects app_procurement_coupa "Protects vendor approvals"
+            this mitigates threat_supplier_bec "Stops stolen password login"
+            this governed_by standard_sox "Access control"
+        }
+    }
+
+    control control_ai_guardrails "AI Guardrails and Refund Limits" {
+        owner "VP AI and ML"
+        control_type "Preventive"
+        control_category "Application Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 220000 unit year }
+        relationships {
+            this protects app_ai_gateway "Screens prompts and outputs" { mechanism "Monitoring" }
+            this mitigates threat_prompt_injection_concierge "Blocks injection"
+            this governed_by standard_iso42001 "AI safety controls"
+        }
+    }
+
+    control control_immutable_backup "Immutable Cloud and DC Backups" {
+        owner "VP Infrastructure"
+        control_type "Corrective"
+        control_category "Data Protection"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 360000 unit year }
+        relationships {
+            this protects inf_legacy_as400_racks "Recovery copies" { mechanism "General" }
+            this protects inf_aws_eks_supply "OMS/WMS recovery" { mechanism "General" }
+            this mitigates threat_pos_ransomware "Restores affected stores and DCs"
+            this governed_by standard_iso27001 "Backup control"
+        }
+    }
+
+    control control_siem_soc "24x7 Retail SOC and SIEM Correlation" {
+        owner "Chief Information Security Officer"
+        control_type "Detective"
+        control_category "Security Monitoring"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 520000 unit year }
+        relationships {
+            this protects app_payment_gateway "Monitors CDE events" { mechanism "Monitoring" }
+            this mitigates threat_pos_ransomware "Detects lateral movement"
+            this mitigates threat_payment_data_exfil "Detects bulk queries"
+            this governed_by standard_pci_dss "Req 10 logging"
+        }
+    }
+
+    // Risk scenarios
+    risk_scenario risk_peak_outage "Black Friday Checkout or OMS Outage" {
+        owner "Chief Information Officer"
+        inherent_likelihood "High"
+        inherent_impact "Critical"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Mitigate"
+        relationships {
+            this targets app_web_na "Revenue impact"
+            this targets app_dom_oms "Fulfilment impact"
+            this governed_by policy_peak_change_freeze "Change freeze policy"
+        }
+    }
+
+    risk_scenario risk_pci_breach "Cardholder Data Compromise" {
+        owner "Chief Information Security Officer"
+        inherent_likelihood "Medium"
+        inherent_impact "Critical"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Mitigate"
+        relationships {
+            this targets app_payment_gateway "CDE exposure"
+            this targets app_payment_legacy_switch "Legacy exposure"
+            this governed_by standard_pci_dss "PCI obligation"
+        }
+    }
+
+    risk_scenario risk_legacy_consolidation "Acquired Stack Delay Extends Tech Debt" {
+        owner "Chief Enterprise Architect"
+        inherent_likelihood "High"
+        inherent_impact "High"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Mitigate"
+        relationships {
+            this targets app_web_legacy_monolith "ATG retirement"
+            this targets app_legacy_sku_as400 "AS/400 retirement"
+            this targets app_wms_legacy_eu "EU WMS replatform"
+            this governed_by policy_consolidation "Consolidation policy"
+        }
+    }
+
+    risk_scenario risk_ai_pricing_error "Autonomous AI Causes Margin or Refund Loss" {
+        owner "Chief Merchandising Officer"
+        inherent_likelihood "Medium"
+        inherent_impact "High"
+        residual_likelihood "Low"
+        residual_impact "Medium"
+        treatment "Mitigate"
+        relationships {
+            this targets agent_dynamic_pricer "Pricing floor guardrails"
+            this targets agent_support_resolver "Auto-refund cap"
+            this governed_by policy_ai_oversight "AI oversight policy"
+        }
+    }
+}

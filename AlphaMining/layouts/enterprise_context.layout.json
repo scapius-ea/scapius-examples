@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "viewId": "enterprise_context",
+  "revision": "sha256:cad50b15b558f83f70de2b5c6122001ba7019a279a9cd1737ab4cc69cbcc527b",
+  "updatedAtUtc": "2026-12-23T01:29:16.982777Z",
+  "nodes": {
+    "act_control_room_operator": {
+      "x": 1531,
+      "y": 89,
+      "width": 280,
+      "height": 184
+    },
+    "act_dispatcher": {
+      "x": 1531,
+      "y": 613,
+      "width": 280,
+      "height": 184
+    },
+    "act_geologist": {
+      "x": 1531,
+      "y": 982,
+      "width": 280,
+      "height": 184
+    },
+    "act_maintenance_planner": {
+      "x": 1531,
+      "y": 3118,
+      "width": 280,
+      "height": 184
+    },
+    "act_hse_advisor": {
+      "x": 1531,
+      "y": 3464,
+      "width": 280,
+      "height": 184
+    },
+    "act_data_scientist": {
+      "x": 1531,
+      "y": 2363,
+      "width": 280,
+      "height": 184
+    },
+    "app_legacy_scada": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_modern_scada": {
+      "x": 715,
+      "y": 97,
+      "width": 280,
+      "height": 198
+    },
+    "system_plant_control": {
+      "x": 40,
+      "y": 40,
+      "width": 1015,
+      "height": 315,
+      "collapsed": false
+    },
+    "app_vulcan_geology": {
+      "x": 24,
+      "y": 556,
+      "width": 280,
+      "height": 198
+    },
+    "app_fleet_management": {
+      "x": 24,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_autonomous_haulage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_mine_operations": {
+      "x": 731,
+      "y": 419,
+      "width": 324,
+      "height": 774,
+      "collapsed": false
+    },
+    "comp_oracle_ecc_db": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "comp_sap_po": {
+      "x": 24,
+      "y": 290,
+      "width": 280,
+      "height": 178
+    },
+    "app_sap_ecc": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 488,
+      "collapsed": false
+    },
+    "app_s4hana": {
+      "x": 637,
+      "y": 211,
+      "width": 280,
+      "height": 198
+    },
+    "system_erp": {
+      "x": 82,
+      "y": 1257,
+      "width": 937,
+      "height": 572,
+      "collapsed": false
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 163
+    },
+    "comp_unity_catalog": {
+      "x": 24,
+      "y": 275,
+      "width": 280,
+      "height": 163
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 458,
+      "collapsed": false
+    },
+    "comp_prompt_shield": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "comp_model_registry": {
+      "x": 24,
+      "y": 290,
+      "width": 280,
+      "height": 178
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 574,
+      "width": 324,
+      "height": 488,
+      "collapsed": false
+    },
+    "system_data_ai": {
+      "x": 683,
+      "y": 1897,
+      "width": 368,
+      "height": 1082,
+      "collapsed": false
+    },
+    "app_maximo": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_asset_maintenance": {
+      "x": 731,
+      "y": 3047,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "app_intelex_hse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_hsec": {
+      "x": 731,
+      "y": 3393,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "note_estate": {
+      "x": 1065,
+      "y": 1961,
+      "width": 340,
+      "height": 156
+    }
+  },
+  "edges": {
+    "app_legacy_scada-serves-act_control_room_operator": {
+      "startPoint": {
+        "x": 354,
+        "y": 174,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1451,
+        "y": 151,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 354,
+          "y": 128,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1451,
+          "y": 128,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 565,
+        "y": 29,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

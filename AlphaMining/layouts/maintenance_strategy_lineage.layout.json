@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "viewId": "maintenance_strategy_lineage",
+  "revision": "sha256:e6d83b89e921fdb5648bef82349bf540cab9751a77f03284f367d704d021c970",
+  "updatedAtUtc": "2026-12-23T06:28:32.537064Z",
+  "nodes": {
+    "cap_condition_monitoring": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_asset_management": {
+      "x": 470,
+      "y": 545,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_predictive_maintenance": {
+      "x": 148,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_maximo": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_condition_monitoring": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_asset_maintenance": {
+      "x": 488,
+      "y": 40,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_unit_cost": {
+      "x": 494,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_unplanned_downtime": {
+      "x": 494,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

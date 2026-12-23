@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "viewId": "erp_saas_hosting",
+  "revision": "sha256:9d8edba6a7424e302f6a665ee1e8376d97751e08845bd166b35acbf99ff66b77",
+  "updatedAtUtc": "2026-12-23T05:36:22.392862Z",
+  "nodes": {
+    "inf_as400": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_oracle_cluster": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_perth_dc": {
+      "x": 40,
+      "y": 378,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "inf_sap_hana_cloud": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_sap_rise": {
+      "x": 728,
+      "y": 869,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "inf_saas_tenants": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_saas_services": {
+      "x": 1948,
+      "y": 966,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_oracle_ecc_db": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "comp_sap_po": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_sap_ecc": {
+      "x": 29,
+      "y": 323,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_s4hana": {
+      "x": 642,
+      "y": 317,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_as400": {
+      "x": 51,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_erp": {
+      "x": 1330,
+      "y": 40,
+      "width": 942,
+      "height": 847,
+      "collapsed": false
+    },
+    "app_power_bi": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 2886,
+      "y": 1074,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_intelex_hse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_hsec": {
+      "x": 4118,
+      "y": 966,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_workday_hcm": {
+      "x": 2886,
+      "y": 228,
+      "width": 280,
+      "height": 211
+    },
+    "app_entra_id": {
+      "x": 3555,
+      "y": 1065,
+      "width": 280,
+      "height": 211
+    },
+    "app_servicenow": {
+      "x": 2908,
+      "y": 803,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "inf_sap_hana_cloud-hosts-app_s4hana": {
+      "startPoint": {
+        "x": 1245,
+        "y": 1039,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1934,
+        "y": 497,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1245,
+          "y": 881,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1934,
+          "y": 881,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 319,
+        "y": -192,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_saas_tenants-hosts-app_intelex_hse": {
+      "startPoint": {
+        "x": 2301,
+        "y": 1100,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4033,
+        "y": 1100,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2301,
+          "y": 551,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4033,
+          "y": 551,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_tenants-hosts-app_entra_id": {
+      "startPoint": {
+        "x": 2291,
+        "y": 1206,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3475,
+        "y": 1206,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2291,
+          "y": 1433,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3475,
+          "y": 1433,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

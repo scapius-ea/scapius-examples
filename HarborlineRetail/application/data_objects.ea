@@ -1,0 +1,182 @@
+layer "Application Architecture" {
+
+    data_object data_customer_profiles "Customer Profiles and Consent" {
+        description "Unified identity, preferences, marketing consent and addresses across 18M shoppers"
+        owner "VP Loyalty"
+        tags ["PII", "CDP", "GDPR"]
+        classification "Restricted"
+        pii true
+        phi false
+        security { confidentiality "Critical" integrity "High" availability "High" }
+    }
+
+    data_object data_loyalty_ledger "Loyalty Points Ledger" {
+        description "Points balances, tiers, earn/burn history and reward redemptions"
+        owner "VP Loyalty"
+        tags ["Loyalty", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "High" }
+    }
+
+    data_object data_payment_tokens "Tokenised Payment Vault Data" {
+        description "P2PE tokens, masked PANs, expiry dates and vaulted network references"
+        owner "VP Payments"
+        tags ["PCI-DSS", "Payments", "Restricted"]
+        classification "Restricted"
+        pii true
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+    }
+
+    data_object data_pos_transactions "Store POS Transaction Stream" {
+        description "Receipt lines, tenders, returns, discounts, tax and void events from 340 stores"
+        owner "VP Store Systems"
+        tags ["POS", "Sales", "Streaming"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "Critical" }
+    }
+
+    data_object data_orders "Omnichannel Order Ledger" {
+        description "Web, mobile, marketplace, B2B and store orders, splits, holds and fulfilment status"
+        owner "VP Fulfilment"
+        tags ["Orders", "OMS", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "Critical" }
+    }
+
+    data_object data_inventory_positions "Global Inventory and ATP Positions" {
+        description "On-hand, reserved, allocated and in-transit SKU quantities across stores and DCs"
+        owner "VP Fulfilment"
+        tags ["Inventory", "ATP", "Supply Chain"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+    }
+
+    data_object data_product_catalog "Product Master and Catalog" {
+        description "SKUs, hierarchies, attributes, imagery links and regulatory labels"
+        owner "VP Product Data"
+        tags ["PIM", "Catalog"]
+        classification "Public"
+        pii false
+        phi false
+        security { confidentiality "Low" integrity "High" availability "High" }
+    }
+
+    data_object data_pricing_rules "Price Books and Promo Rules" {
+        description "Everyday prices, zone overrides, coupon rules and clearance schedules"
+        owner "VP Pricing"
+        tags ["Pricing", "Margin"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "High" }
+    }
+
+    data_object data_demand_forecasts "SKU-Location Demand Forecasts" {
+        description "Weekly demand predictions, confidence intervals and safety stock targets"
+        owner "VP Planning"
+        tags ["Forecasting", "AI"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "Medium" }
+    }
+
+    data_object data_warehouse_shipments "DC Wave, Pick and Carton Data" {
+        description "Warehouse task logs, tote picks, carton weights and dock manifests"
+        owner "VP Distribution"
+        tags ["WMS", "Logistics"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "High" }
+    }
+
+    data_object data_shipments "Carrier Tracking and Freight Spend" {
+        description "Tendered loads, parcel labels, tracking milestones and freight invoices"
+        owner "VP Logistics"
+        tags ["TMS", "Carriers"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "High" }
+    }
+
+    data_object data_returns "Returns and Reverse Disposition Data" {
+        description "Return reasons, grading outcomes, refund amounts and restock logs"
+        owner "VP Logistics"
+        tags ["Returns", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "High" availability "Medium" }
+    }
+
+    data_object data_clickstream "Web and Mobile Clickstream" {
+        description "Session events, searches, views, cart adds and checkout funnel telemetry"
+        owner "VP Data Engineering"
+        tags ["Analytics", "Streaming", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Medium" availability "High" }
+    }
+
+    data_object data_sales_analytics "Curated Retail Analytics Marts" {
+        description "Aggregated sales, margin, basket, store P&L and supply chain metrics"
+        owner "VP Data Engineering"
+        tags ["Snowflake", "BI", "AI"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "High" availability "High" }
+    }
+
+    data_object data_financial_ledger "General Ledger and Financial Data" {
+        description "Statutory accounting entries, inventory valuation, tax and treasury balances"
+        owner "Group Controller"
+        tags ["SOX", "Finance"]
+        classification "Restricted"
+        pii false
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+    }
+
+    data_object data_supplier_master "Supplier Master and Bank Details" {
+        description "Vendor identities, tax IDs, bank accounts and compliance certificates"
+        owner "VP Procurement"
+        tags ["Procurement", "PII", "Fraud Target"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "Medium" }
+    }
+
+    data_object data_employee_records "Workforce and Payroll Records" {
+        description "Employee identities, store rosters, hourly rates, bank accounts and tax details"
+        owner "Chief People Officer"
+        tags ["HR", "PII", "GDPR"]
+        classification "Restricted"
+        pii true
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+    }
+
+    data_object data_ai_logs "AI Prompt, Response and Guardrail Logs" {
+        description "Prompt audit trails, retrieved SKU context, filter triggers and model versions"
+        owner "VP AI and ML"
+        tags ["AI", "Audit", "PII"]
+        classification "Confidential"
+        pii true
+        phi false
+        security { confidentiality "High" integrity "High" availability "Medium" }
+    }
+}

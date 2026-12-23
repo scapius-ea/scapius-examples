@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ai_prompt_data_flow",
+  "revision": "sha256:c08650bb9d4c278d437e012c13675a4c5d516275e04b4f3a8d6d78f3560c500c",
+  "updatedAtUtc": "2026-12-23T06:36:36.372404Z",
+  "nodes": {
+    "data_ai_prompt_logs": {
+      "x": 1475,
+      "y": 81,
+      "width": 280,
+      "height": 190
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_ai_gateway": {
+      "x": 652,
+      "y": 99,
+      "width": 280,
+      "height": 198
+    },
+    "system_data_ai": {
+      "x": 40,
+      "y": 40,
+      "width": 952,
+      "height": 317,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_databricks_lakehouse-writes-data_ai_prompt_logs": {
+      "startPoint": {
+        "x": 354,
+        "y": 174,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1395,
+        "y": 151,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 354,
+          "y": 128,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1395,
+          "y": 128,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 308,
+        "y": -15,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

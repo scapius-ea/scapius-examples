@@ -1,0 +1,110 @@
+workspace harborline_retail "Harborline Retail Group Enterprise Architecture" {
+    description "Enterprise architecture for Harborline Retail Group, a $4.8B omnichannel retailer with 340 stores, 6 regional distribution centres, 4 e-commerce storefronts and 120+ applications spanning legacy AS/400 merchandising, multiple regional POS/WMS estates, modern cloud commerce and an emerging AI agent fleet."
+    owner "Chief Enterprise Architect"
+    icon "shopping-cart"
+    tags ["retail", "supply-chain", "omnichannel", "pci-dss", "consolidation", "ai-journey"]
+
+    types {
+        attr_type target_date "date"
+        attr_type peak_season_tier "enum" {
+            values ["Peak Critical", "Peak High", "Standard", "Back Office"]
+        }
+        attr_type pci_scope "enum" {
+            values ["Cardholder Data Environment", "Connected-to", "Out of Scope"]
+        }
+        attr_type region_footprint "enum" {
+            values ["Global", "North America", "Europe", "APAC", "Regional Legacy"]
+        }
+    }
+
+    styles {
+        theme "default.theme"
+
+        // ── 1. Modernization / TIME Posture (at-a-glance lifecycle signal) ──
+        style app where time == "Invest" {
+            stroke "#16a34a"
+            border_width "2px"
+        }
+
+        style app where time == "Tolerate" {
+            stroke "#64748b"
+            border_width "1.5px"
+        }
+
+        style app where time == "Migrate" {
+            stroke "#d97706"
+            border_width "2.5px"
+            stroke_style "dashed"
+        }
+
+        style * where time == "Eliminate" {
+            fill "#fef2f2"
+            stroke "#dc2626"
+            color "#991b1b"
+            border_width "2.5px"
+            stroke_style "dashed"
+            custom_css "outline: 2px dashed #dc2626; outline-offset: 2px;"
+        }
+
+        // ── 2. Peak Season Criticality (Black Friday / Holiday Tier-1) ──────
+        style app where attr.peak_season_tier == "Peak Critical" {
+            custom_css "box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.35);"
+        }
+
+        // ── 3. PCI-DSS Cardholder Data Environment Scope ────────────────────
+        style app where attr.pci_scope == "Cardholder Data Environment" {
+            stroke "#7c3aed"
+            border_width "3px"
+            custom_css "outline: 2px solid #7c3aed; outline-offset: 3px;"
+        }
+
+        // ── 4. External Exposure & Sensitive Data ───────────────────────────
+        style app where internet_facing == true {
+            custom_css "border-top: 4px solid #ea580c;"
+        }
+
+        style data_object where pii == true {
+            stroke "#9333ea"
+            border_width "2px"
+        }
+
+        style data_object where classification == "Restricted" {
+            fill "#fdf2f8"
+            stroke "#be185d"
+            color "#831843"
+            border_width "2.5px"
+        }
+
+        // ── 5. Active Threats, Critical CVEs & Autonomous AI ────────────────
+        style threat where mitigation_status == "Open" {
+            fill "#fee2e2"
+            stroke "#b91c1c"
+            color "#7f1d1d"
+            border_width "3px"
+        }
+
+        style vulnerability where cvss_score >= 9.0 {
+            fill "#ffe4e6"
+            stroke "#be123c"
+            color "#881337"
+            border_width "3px"
+        }
+
+        style * where risk == "Critical" {
+            css_class "border-danger bg-danger-subtle text-danger"
+            border_width "3px"
+        }
+
+        style agent where ai_governance.human_in_loop == false {
+            stroke "#d97706"
+            border_width "2.5px"
+            stroke_style "dashed"
+            custom_css "outline: 2px dashed #d97706; outline-offset: 2px;"
+        }
+
+        // ── 6. Flagship Platform Callout ────────────────────────────────────
+        style system_omnichannel_commerce {
+            custom_css "outline: 3px dashed #0284c7; outline-offset: 4px;"
+        }
+    }
+}

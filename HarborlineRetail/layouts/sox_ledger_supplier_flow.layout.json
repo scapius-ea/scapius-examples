@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "viewId": "sox_ledger_supplier_flow",
+  "revision": "sha256:39380172cc845250daadd4bc9d0843c6490f6fcbf83df5d9595fdd0f65dc4f79",
+  "updatedAtUtc": "2026-12-23T06:14:55.709616Z",
+  "nodes": {
+    "app_sap_s4hana": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_fpa_anaplan": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_payments_finance": {
+      "x": 40,
+      "y": 40,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "app_procurement_coupa": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_vendor_onboarding": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_procurement_hr": {
+      "x": 40,
+      "y": 658,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "data_financial_ledger": {
+      "x": 721,
+      "y": 234,
+      "width": 280,
+      "height": 211
+    },
+    "data_supplier_master": {
+      "x": 721,
+      "y": 981,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

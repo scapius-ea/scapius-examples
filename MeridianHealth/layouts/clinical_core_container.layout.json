@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "viewId": "clinical_core_container",
+  "revision": "sha256:9a9e4b025cf0e397a12d9f407f1b5b579f9d611e6fe4c3e3dfd91d8c73537abb",
+  "updatedAtUtc": "2026-12-23T06:30:17.338258Z",
+  "nodes": {
+    "data_ehr_records": {
+      "x": 2122,
+      "y": 502,
+      "width": 280,
+      "height": 211
+    },
+    "data_vitals_stream": {
+      "x": 2122,
+      "y": 178,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 617,
+      "y": 337,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 1327,
+      "y": 958,
+      "width": 280,
+      "height": 211
+    },
+    "app_pharmacy_system": {
+      "x": 1327,
+      "y": 440,
+      "width": 280,
+      "height": 211
+    },
+    "comp_iomt_broker": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_iomt_telemetry": {
+      "x": 1279,
+      "y": 107,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_patient_portal": {
+      "x": 1303,
+      "y": 699,
+      "width": 280,
+      "height": 211
+    },
+    "app_patient_mobile": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_telehealth": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_bed_management": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_contact_centre": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_biomed_cmms": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 40,
+      "y": 40,
+      "width": 1627,
+      "height": 1331,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_cloud_ehr-writes-data_ehr_records": {
+      "startPoint": {
+        "x": 1001,
+        "y": 512,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2102,
+        "y": 607.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1001,
+          "y": 456,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2102,
+          "y": 456,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

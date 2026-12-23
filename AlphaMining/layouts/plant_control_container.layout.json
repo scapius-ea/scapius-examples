@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "viewId": "plant_control_container",
+  "revision": "sha256:4059f3c74b9cd23a7ae44cf7fe215a5fbb0d89cfd19aa79ef7b5763fc9249439",
+  "updatedAtUtc": "2026-12-23T06:37:32.465551Z",
+  "nodes": {
+    "data_scada_tags": {
+      "x": 1453,
+      "y": 294,
+      "width": 280,
+      "height": 191
+    },
+    "app_legacy_scada": {
+      "x": 24,
+      "y": 474,
+      "width": 280,
+      "height": 198
+    },
+    "app_modern_scada": {
+      "x": 665,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "comp_historian_collector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "app_aveva_historian": {
+      "x": 617,
+      "y": 296,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_dcs_honeywell": {
+      "x": 24,
+      "y": 215,
+      "width": 280,
+      "height": 198
+    },
+    "system_plant_control": {
+      "x": 40,
+      "y": 40,
+      "width": 965,
+      "height": 705,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_legacy_scada-writes-data_scada_tags": {
+      "startPoint": {
+        "x": 344,
+        "y": 614,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1608,
+        "y": 482,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1590,
+          "y": 619,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_dcs_honeywell-writes-data_scada_tags": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -402,
+        "y": -28,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_dcs_honeywell-flows_to-app_aveva_historian": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 78,
+        "y": 13,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

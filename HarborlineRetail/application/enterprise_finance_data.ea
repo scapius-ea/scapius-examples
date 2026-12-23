@@ -1,0 +1,590 @@
+layer "Application Architecture" {
+
+    system system_payments_finance "Payments, Fraud and ERP Platform" {
+        description "Payment orchestration, fraud, gift cards, SAP S/4HANA and treasury"
+        owner "Chief Financial Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_payment_gateway "Global Payment Orchestration" {
+            description "Routes cards, Apple Pay, PayPal and BNPL with P2PE tokens"
+            owner "VP Payments"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 1680000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            component comp_pci_vault "Card Tokenisation Vault" {
+                technology "HSM / REST"
+                api_type "REST"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+                this serves act_payment_network "Routes authorisations"
+                this writes data_payment_tokens "Stores vault tokens"
+                this flows_to app_fraud_scoring "Scores inline auth risk"
+                this flows_to app_sap_s4hana "Posts payment settlements"
+            }
+        }
+
+        app app_fraud_scoring "Real-Time Checkout Fraud Engine" {
+            description "ML risk scoring, velocity rules and 3DS2 step-up triggers"
+            owner "VP Payments"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 940000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Connected-to"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+                this serves proc_fraud_review "Scores inline orders"
+                this reads data_orders "Evaluates order risk"
+            }
+        }
+
+        app app_chargeback_mgmt "Chargeback and Dispute Platform" {
+            description "Automates representment packets and network deadlines"
+            owner "VP Payments"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 290000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+            }
+        }
+
+        app app_gift_card_ledger "Gift Card and Store Credit Service" {
+            description "Issues and redeems digital and physical gift cards"
+            owner "VP Payments"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 420000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+                this flows_to app_pos_core "Authorises redemptions"
+            }
+        }
+
+        app app_bnpl_connector "BNPL Financing Connector" {
+            description "Integrates Klarna, Afterpay and PayPal Pay-in-4"
+            owner "VP Payments"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 180000 unit year }
+            score { business_value 3.4 tech_fit 6.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+            }
+        }
+
+        app app_payment_legacy_switch "Legacy Store Payment Switch" {
+            description "End-of-support card switch in two regions"
+            owner "VP Payments"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 710000 unit year }
+            score { business_value 2.2 tech_fit 1.7 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-04-30"
+            }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Cardholder Data Environment"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_payments_fraud "Supports payments fraud"
+                this migrates_to app_payment_gateway "Shrinks PCI scope"
+            }
+        }
+
+        app app_sap_s4hana "SAP S/4HANA Retail ERP" {
+            description "Core general ledger, AP, AR, inventory valuation and fixed assets"
+            owner "Group Controller"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 4200000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+                this serves proc_financial_close "Period-end close"
+                this writes data_financial_ledger "Posts ledger entries"
+            }
+        }
+
+        app app_sap_ecc_legacy "SAP ECC 6.0 (Acquired Region)" {
+            description "Legacy ERP instance awaiting final company-code migration"
+            owner "Group Controller"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 2100000 unit year }
+            score { business_value 6.8 tech_fit 3.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+                this migrates_to app_sap_s4hana "Final wave FY28"
+            }
+        }
+
+        app app_tax_engine "Global Sales Tax and VAT Engine" {
+            description "Real-time checkout tax calculation and statutory returns"
+            owner "Group Controller"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 520000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+                this flows_to app_web_na "Calculates checkout tax"
+            }
+        }
+
+        app app_treasury_cash "Treasury and Cash Management" {
+            description "Bank connectivity, FX hedging and daily liquidity forecasts"
+            owner "Group Controller"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 380000 unit year }
+            score { business_value 3.4 tech_fit 6.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+            }
+        }
+
+        app app_fpa_anaplan "FP&A Planning (Anaplan)" {
+            description "Rolling sales, margin, capex and store P&L forecasting"
+            owner "Group Controller"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 690000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+                this reads data_financial_ledger "Actuals feed"
+            }
+        }
+
+        app app_recon_blackline "Account Reconciliation (BlackLine)" {
+            description "Automates POS-to-bank settlement and GL reconciliations"
+            owner "Group Controller"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+            }
+        }
+
+        app app_expense_concur "Travel and Expense (Concur)" {
+            description "Corporate card feeds, receipt capture and approval workflows"
+            owner "Group Controller"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 260000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+            }
+        }
+
+        app app_lease_accounting "Store Lease Accounting (ASC 842)" {
+            description "Manages 340 retail store leases, CAM charges and renewals"
+            owner "Group Controller"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 290000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_erp_finance "Supports erp finance"
+            }
+        }
+
+    }
+
+    system system_procurement_hr "Procurement and Workforce Platform" {
+        description "Coupa, EDI gateway, Workday, store scheduling and payroll"
+        owner "Chief People Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_procurement_coupa "Source-to-Pay (Coupa)" {
+            description "Indirect purchasing, requisitions, POs and invoice automation"
+            owner "VP Procurement"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 960000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_procurement_vendor "Supports procurement vendor"
+                this serves act_supplier "Submits invoices"
+                this serves proc_supplier_po "Procure-to-pay"
+            }
+        }
+
+        app app_edi_b2b_gateway "Supplier EDI Gateway" {
+            description "Exchanges EDI 850, 855, 856 ASN and 810 invoices with 1,800 vendors"
+            owner "VP Procurement"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 740000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_procurement_vendor "Supports procurement vendor"
+                this serves act_supplier "EDI transactions"
+                this flows_to app_wms_na "Sends inbound ASNs"
+            }
+        }
+
+        app app_vendor_onboarding "Supplier Onboarding and Risk" {
+            description "W-9, bank verification, sanctions checks and ESG questionnaires"
+            owner "VP Procurement"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 320000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_procurement_vendor "Supports procurement vendor"
+                this writes data_supplier_master "Creates approved vendors"
+            }
+        }
+
+        app app_clm_contracts "Contract Lifecycle Management" {
+            description "Stores vendor master agreements, rebates and SLAs"
+            owner "VP Procurement"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 240000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_procurement_vendor "Supports procurement vendor"
+            }
+        }
+
+        app app_ethical_sourcing "Ethical Sourcing Audit Tracker" {
+            description "Factory compliance audits, certifications and remediation logs"
+            owner "VP Procurement"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 190000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_procurement_vendor "Supports procurement vendor"
+            }
+        }
+
+        app app_workday_hcm "Workday HCM" {
+            description "Core HR, org structure, compensation and talent records"
+            owner "Chief People Officer"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 1480000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_hr_workforce "Supports hr workforce"
+                this writes data_employee_records "Employee master"
+            }
+        }
+
+        app app_store_scheduling "Store Workforce Scheduling" {
+            description "Forecast-driven shift rosters and break compliance for 340 stores"
+            owner "Chief People Officer"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 780000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_hr_workforce "Supports hr workforce"
+                this serves act_store_manager "Publishes weekly rosters"
+            }
+        }
+
+        app app_payroll_global "Global Payroll Platform" {
+            description "Multi-country payroll calculation, tax filing and direct deposit"
+            owner "Chief People Officer"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 840000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_hr_workforce "Supports hr workforce"
+                this reads data_employee_records "Pay rates and hours"
+            }
+        }
+
+        app app_payroll_legacy "Legacy Payroll (Regional)" {
+            description "On-premises payroll engine retiring after parallel run"
+            owner "Chief People Officer"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 360000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-05-15"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_hr_workforce "Supports hr workforce"
+                this migrates_to app_payroll_global "Final parallel run"
+            }
+        }
+
+        app app_lms_training "Store Associate LMS" {
+            description "Onboarding, safety, POS and PCI awareness training"
+            owner "Chief People Officer"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 250000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_hr_workforce "Supports hr workforce"
+            }
+        }
+
+    }
+}

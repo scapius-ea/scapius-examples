@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "viewId": "strategic_lineage",
+  "revision": "sha256:d35512a7961d5f5b24074179e3af0aac16a7a8d6f51020fc1e03d402c96cc1db",
+  "updatedAtUtc": "2026-12-23T01:29:20.150992Z",
+  "nodes": {
+    "cap_grade_control": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_resource_development": {
+      "x": 1688,
+      "y": 174,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "cap_short_term_dispatch": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 183
+    },
+    "cap_load_haul": {
+      "x": 24,
+      "y": 86,
+      "width": 280,
+      "height": 140
+    },
+    "cap_mine_production": {
+      "x": 243,
+      "y": 1095,
+      "width": 652,
+      "height": 267,
+      "collapsed": false
+    },
+    "cap_process_optimisation": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_mineral_processing": {
+      "x": 3147,
+      "y": 635,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "cap_condition_monitoring": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_asset_management": {
+      "x": 1112,
+      "y": 1117,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "cap_safety_management": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_emissions_esg": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_hsec": {
+      "x": 3576,
+      "y": 643,
+      "width": 652,
+      "height": 224,
+      "collapsed": false
+    },
+    "cap_data_ai": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_cyber_it": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "cap_corporate_services": {
+      "x": 2430,
+      "y": 643,
+      "width": 652,
+      "height": 224,
+      "collapsed": false
+    },
+    "agent_predictive_maintenance": {
+      "x": 1136,
+      "y": 678,
+      "width": 280,
+      "height": 211
+    },
+    "agent_haul_optimiser": {
+      "x": 796,
+      "y": 678,
+      "width": 280,
+      "height": 211
+    },
+    "agent_safety_vision": {
+      "x": 3928,
+      "y": 191,
+      "width": 280,
+      "height": 211
+    },
+    "app_fleet_management": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_mine_operations": {
+      "x": 231,
+      "y": 603,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_unity_catalog": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 652,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_ai": {
+      "x": 2764,
+      "y": 40,
+      "width": 696,
+      "height": 354,
+      "collapsed": false
+    },
+    "goal_zero_harm": {
+      "x": 3973,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "goal_ai_operations": {
+      "x": 2263,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "goal_unit_cost": {
+      "x": 1858,
+      "y": 1974,
+      "width": 280,
+      "height": 211
+    },
+    "goal_decarbonise": {
+      "x": 3554,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy": {
+      "x": 2237,
+      "y": 1095,
+      "width": 280,
+      "height": 211
+    },
+    "goal_single_data_platform": {
+      "x": 1712,
+      "y": 1125,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ltifr": {
+      "x": 3973,
+      "y": 1125,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_c1_cost": {
+      "x": 1858,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_truck_availability": {
+      "x": 267,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_unplanned_downtime": {
+      "x": 1136,
+      "y": 1567,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_grade_variance": {
+      "x": 1712,
+      "y": 643,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_use_cases": {
+      "x": 2813,
+      "y": 1125,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_scope12": {
+      "x": 3554,
+      "y": 1125,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_apps": {
+      "x": 2052,
+      "y": 678,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "kpi_c1_cost-influences-goal_unit_cost": {
+      "startPoint": {
+        "x": 3381,
+        "y": 1808,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2378,
+        "y": 1808,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

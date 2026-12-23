@@ -1,0 +1,461 @@
+layer "Security Architecture" {
+
+    // ==========================================
+    // 1. Trust boundaries
+    // ==========================================
+    trust_boundary tb_iomt_zone "Hospital IoMT Network Zone" {
+        description "Isolated medical device VLANs separating bedside monitors and smart pumps from corporate IT"
+        owner "Chief Information Security Officer"
+        boundary_type "Zone"
+        trust_level "Medium"
+        attr zone_type "Medical Device VLAN"
+
+        relationships {
+            this encloses app_iomt_telemetry "Telemetry hub inside IoMT zone"
+            this encloses inf_iomt_gateways "Edge collectors inside IoMT zone"
+        }
+    }
+
+    trust_boundary tb_hospital_core "Hospital Campus Data Centre Zone" {
+        description "Internal clinical zone housing pharmacy, LIS, legacy outpatient EHR and retiring servers"
+        owner "Chief Information Security Officer"
+        boundary_type "Network"
+        trust_level "Medium"
+
+        relationships {
+            this encloses app_pharmacy_system "Pharmacy inside campus zone"
+            this encloses app_lis "LIS inside campus zone"
+            this encloses app_ehr_legacy_onprem "Legacy EHR inside campus zone"
+            this encloses app_legacy_hl7_broker "Legacy broker inside campus zone"
+            this encloses app_legacy_pacs "Legacy PACS inside campus zone"
+            this encloses app_legacy_billing "Legacy billing inside campus zone"
+        }
+    }
+
+    trust_boundary tb_phi_cloud_enclave "HIPAA PHI Cloud Enclave" {
+        description "Domestic Azure landing zone with private endpoints, customer-managed keys and audit logging"
+        owner "Head of Cloud Platform"
+        boundary_type "Cloud"
+        trust_level "High"
+
+        relationships {
+            this encloses app_fhir_gateway "FHIR API inside PHI enclave"
+            this encloses app_clinical_lakehouse "Lakehouse inside PHI enclave"
+            this encloses app_cloud_pacs "Cloud PACS inside PHI enclave"
+            this encloses app_ai_gateway "AI gateway inside PHI enclave"
+            this encloses inf_azure_databricks "Databricks workspace"
+            this encloses inf_azure_ai "Private OpenAI and GPU pool"
+        }
+    }
+
+    trust_boundary tb_public_dmz "Internet-Facing DMZ" {
+        description "WAF-protected edge for patient portal, mobile app, FHIR Patient Access API and SaaS portals"
+        owner "Chief Information Security Officer"
+        boundary_type "DMZ"
+        trust_level "Low"
+
+        relationships {
+            this encloses app_patient_portal "Public patient web portal"
+            this encloses app_patient_mobile "Mobile API ingress"
+            this encloses app_clearinghouse "External payer EDI endpoint"
+            this encloses app_entra_id "Identity sign-in edge"
+        }
+    }
+
+    // ==========================================
+    // 2. Threats (STRIDE)
+    // ==========================================
+    threat threat_ransomware_hospital "Ransomware Disrupting Inpatient Care" {
+        description "Ransomware exploiting unpatched legacy HL7/lab hosts to halt EHR access, imaging and pharmacy dispensing"
+        owner "Chief Information Security Officer"
+        tags ["Ransomware", "HIPAA", "Life Safety"]
+        category "DoS"
+        likelihood "High"
+        impact "Critical"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_legacy_hl7_broker "Enters through unsupported broker host"
+            this targets inf_legacy_lab_hosts "Exploits Windows 2012 services"
+            this targets app_legacy_pacs "Encrypts historical imaging archive"
+        }
+    }
+
+    threat threat_phi_exfiltration "Unauthorized PHI Record Exfiltration" {
+        description "Bulk export of patient demographics, diagnoses or imaging studies via stolen clinician credentials"
+        owner "Chief Information Security Officer"
+        tags ["PHI", "Breach", "HIPAA"]
+        category "Info Disclosure"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_cloud_ehr "Exports patient charts"
+            this targets data_ehr_records "Copies restricted medical records"
+            this targets data_imaging_studies "Exports DICOM studies"
+        }
+    }
+
+    threat threat_iomt_spoofing "Spoofed Bedside Vitals Telemetry" {
+        description "Tampered or spoofed device messages on the IoMT network causing false alarms or missed sepsis alerts"
+        owner "Clinical Engineering Manager"
+        tags ["IoMT", "Life Safety"]
+        category "Spoofing"
+        likelihood "Low"
+        impact "Critical"
+        mitigation_status "Open"
+
+        relationships {
+            this targets app_iomt_telemetry "Injects false vital readings"
+            this targets data_vitals_stream "Corrupts live stream"
+        }
+    }
+
+    threat threat_prompt_injection_clinical "Prompt Injection in Clinical Notes or Messages" {
+        description "Crafted patient messages or copied text attempting to manipulate triage, coding or scribe AI outputs"
+        owner "Head of Data and AI"
+        tags ["AI", "LLM", "Safety"]
+        category "Tampering"
+        likelihood "High"
+        impact "Medium"
+        mitigation_status "Open"
+
+        relationships {
+            this targets agent_triage_assistant "Attempts to alter suggested acuity"
+            this targets agent_clinical_scribe "Injects false orders into draft notes"
+            this targets app_ai_gateway "Attempts to bypass prompt shield"
+        }
+    }
+
+    threat threat_llm_phi_leak "PHI Leakage Through AI Prompts or Logs" {
+        description "Unredacted patient identifiers leaking into model logs, research extracts or cross-patient context"
+        owner "Chief Information Security Officer"
+        tags ["AI", "PHI", "Privacy"]
+        category "Info Disclosure"
+        likelihood "Medium"
+        impact "High"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets agent_medical_coding "Processes identifiable clinical text"
+            this targets data_ai_audit_logs "Audit logs may retain residual PHI"
+            this targets data_research_cohort "Re-identification risk in free text"
+        }
+    }
+
+    threat threat_fhir_priv_esc "FHIR API Broken Object Authorization" {
+        description "Manipulated patient IDs or scopes returning another patient's records through the FHIR gateway"
+        owner "Integration Architecture Lead"
+        tags ["FHIR", "API", "OWASP"]
+        category "Privilege Escalation"
+        likelihood "Medium"
+        impact "Critical"
+        mitigation_status "Mitigated"
+
+        relationships {
+            this targets app_fhir_gateway "Bypasses patient consent or scope check"
+            this targets data_patient_demographics "Exposes another patient record"
+        }
+    }
+
+    threat threat_claim_repudiation "Disputed Clinical Note or Billing Attestation" {
+        description "Unsigned AI-drafted notes or automated prior-auth submissions lacking verifiable clinician attestation"
+        owner "Chief Medical Information Officer"
+        tags ["Audit", "AI", "Billing"]
+        category "Repudiation"
+        likelihood "Low"
+        impact "Medium"
+        mitigation_status "Accepted"
+
+        relationships {
+            this targets agent_prior_auth "Automated payer submission without sign-off"
+            this targets data_claims_records "Audit trail gap on claim support"
+        }
+    }
+
+    threat threat_imaging_drift "Radiology Model Drift or Bias" {
+        description "Degraded screening sensitivity on specific scanner types or demographics leading to missed urgent scans"
+        owner "Chief Radiologist"
+        tags ["AI", "SaMD", "Radiology"]
+        category "Tampering"
+        likelihood "Low"
+        impact "High"
+        mitigation_status "Accepted"
+
+        relationships {
+            this targets agent_radiology_vision "Shifts urgent triage ranking"
+        }
+    }
+
+    // ==========================================
+    // 3. Vulnerabilities (CVEs)
+    // ==========================================
+    vulnerability vuln_hl7_win2012 "End-of-Support Windows Server 2012 RCE" {
+        description "Unpatched remote code execution exposure on legacy HL7v2 integration hosts"
+        cve_id "CVE-2023-21716"
+        cvss_score 9.8
+        attr remediation_sla "Retire hosts by 2027-03-31"
+
+        relationships {
+            this targets inf_legacy_lab_hosts "Legacy broker host OS"
+        }
+    }
+
+    vulnerability vuln_dicom_parser "DICOM Parser Memory Corruption" {
+        description "Malformed DICOM tags triggering crash or code execution in legacy PACS viewers"
+        cve_id "CVE-2022-2119"
+        cvss_score 8.1
+        attr remediation_sla "Retire archive by 2027-05-15"
+
+        relationships {
+            this targets app_legacy_pacs "Historical archive viewer"
+        }
+    }
+
+    vulnerability vuln_portal_jwt "JWT Validation Bypass in Mobile API" {
+        description "Improper signature check in an older token middleware library"
+        cve_id "CVE-2024-38816"
+        cvss_score 7.5
+        attr remediation_sla "Patched in release 4.1.2"
+
+        relationships {
+            this targets app_patient_mobile "Mobile API middleware"
+        }
+    }
+
+    vulnerability vuln_openssl_tls "OpenSSL Timing Side-Channel" {
+        description "Minor TLS handshake timing leak in legacy outpatient EHR connector"
+        cve_id "CVE-2024-2511"
+        cvss_score 4.3
+        attr remediation_sla "Resolved on cloud EHR cutover"
+
+        relationships {
+            this targets app_ehr_legacy_onprem "TLS stack on clinic connector"
+        }
+    }
+
+    // ==========================================
+    // 4. Security controls
+    // ==========================================
+    control control_waf_apim "WAF and FHIR API Rate Limiting" {
+        description "Edge WAF, bot protection and per-client OAuth scope validation in front of public FHIR and portal APIs"
+        owner "Chief Information Security Officer"
+        tags ["WAF", "API", "FHIR"]
+        control_type "Preventive"
+        control_category "Network Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 160000 unit year }
+
+        relationships {
+            this protects app_fhir_gateway "Enforces OAuth scopes and inspects traffic" { mechanism "Monitoring" }
+            this protects app_patient_portal "Filters malicious web traffic" { mechanism "Monitoring" }
+            this mitigates threat_fhir_priv_esc "Blocks unauthorised object access"
+            this governed_by standard_hipaa "Transmission and access security"
+        }
+    }
+
+    control control_iomt_nac "IoMT Micro-Segmentation and Device NAC" {
+        description "Certificate-based device admission and east-west firewalling for bedside monitors and pumps"
+        owner "Clinical Engineering Manager"
+        tags ["IoMT", "Segmentation"]
+        control_type "Preventive"
+        control_category "Infrastructure Security"
+        implementation_status "In Progress"
+        effectiveness "Medium"
+        cost { amount 190000 unit year }
+
+        relationships {
+            this protects inf_iomt_gateways "Restricts device communications" { mechanism "Access Control" }
+            this mitigates threat_iomt_spoofing "Limits unauthorised devices on VLAN"
+            this mitigates threat_ransomware_hospital "Prevents lateral movement into wards"
+            this governed_by policy_iomt_segmentation "Policy control"
+        }
+    }
+
+    control control_hsm_cmk "HSM Customer-Managed Encryption Keys" {
+        description "AES-256 encryption at rest and TLS 1.3 in transit for all PHI, imaging, lab and AI audit logs"
+        owner "Head of Cloud Platform"
+        tags ["Encryption", "KMS", "PHI"]
+        control_type "Preventive"
+        control_category "Cryptography"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 85000 unit year }
+
+        relationships {
+            this protects data_ehr_records "Encrypts medical records"
+            this protects data_patient_demographics "Encrypts MPI records"
+            this protects data_imaging_studies "Encrypts DICOM archive"
+            this protects data_lab_results "Encrypts pathology results"
+            this protects data_medication_orders "Encrypts medication records"
+            this protects data_ai_audit_logs "Encrypts AI audit logs"
+            this mitigates threat_phi_exfiltration "Protects data at rest"
+            this governed_by standard_hipaa "Encryption safeguard"
+        }
+    }
+
+    control control_entra_mfa "Phishing-Resistant MFA and Clinician SSO" {
+        description "FIDO2/badge-tap MFA, conditional access and automatic session lock for clinical workstations"
+        owner "Chief Information Security Officer"
+        tags ["IAM", "MFA", "SSO"]
+        control_type "Preventive"
+        control_category "Identity & Access Management"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 110000 unit year }
+
+        relationships {
+            this protects app_cloud_ehr "Enforces clinician MFA"
+            this protects app_clinical_lakehouse "Restricts analyst access"
+            this protects app_cloud_pacs "Controls radiologist access"
+            this mitigates threat_phi_exfiltration "Blocks credential theft"
+            this governed_by standard_hipaa "Unique user identification"
+        }
+    }
+
+    control control_ai_safety_shield "AI Guardrails and PHI Redaction Filter" {
+        description "Inline PHI scrubber, prompt injection detection, citation verification and mandatory clinician sign-off"
+        owner "Head of Data and AI"
+        tags ["AI", "Guardrails", "PHI"]
+        control_type "Preventive"
+        control_category "Application Security"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 140000 unit year }
+
+        relationships {
+            this protects app_ai_gateway "Screens every model call" { mechanism "Monitoring" }
+            this mitigates threat_prompt_injection_clinical "Filters injected prompts"
+            this mitigates threat_llm_phi_leak "Redacts direct identifiers"
+            this governed_by policy_clinical_ai "Clinical AI policy control"
+            this governed_by standard_fda_samd "Safety monitoring control"
+        }
+    }
+
+    control control_dlp_hipaa "Clinical DLP and Audit Monitoring" {
+        description "Data loss prevention and SIEM correlation detecting bulk chart exports and abnormal access"
+        owner "Chief Information Security Officer"
+        tags ["DLP", "SIEM", "Audit"]
+        control_type "Detective"
+        control_category "Security Monitoring"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 130000 unit year }
+
+        relationships {
+            this protects app_clinical_lakehouse "Alerts on bulk queries" { mechanism "Monitoring" }
+            this protects app_cloud_ehr "Flags break-the-glass access" { mechanism "Monitoring" }
+            this mitigates threat_phi_exfiltration "Detects abnormal chart access"
+            this governed_by standard_hipaa "Audit controls"
+        }
+    }
+
+    control control_immutable_backup "Air-Gapped Immutable Backups" {
+        description "Offline recovery copies of EHR configuration, PACS index, billing and lakehouse metadata"
+        owner "Head of IT Operations"
+        tags ["Backup", "Ransomware"]
+        control_type "Corrective"
+        control_category "Data Protection"
+        implementation_status "Implemented"
+        effectiveness "High"
+        cost { amount 150000 unit year }
+
+        relationships {
+            this protects inf_hospital_vmware "Protects on-premises clinical VMs" { mechanism "General" }
+            this protects inf_azure_pacs_storage "Protects cloud DICOM archive" { mechanism "General" }
+            this mitigates threat_ransomware_hospital "Enables recovery after ransomware"
+            this governed_by policy_hipaa_safeguards "Contingency plan"
+        }
+    }
+
+    control control_ai_drift_monitor "Clinical AI Accuracy and Bias Monitoring" {
+        description "Quarterly clinical safety review comparing screening flags, coding suggestions and sepsis alerts against outcomes"
+        owner "Chief Medical Officer"
+        tags ["AI", "SaMD", "Governance"]
+        control_type "Detective"
+        control_category "Administrative"
+        implementation_status "Implemented"
+        effectiveness "Medium"
+        cost { amount 75000 unit year }
+
+        relationships {
+            this mitigates threat_imaging_drift "Detects scanner or demographic drift"
+            this mitigates threat_claim_repudiation "Reviews automated submissions"
+            this governed_by standard_fda_samd "Post-market monitoring"
+        }
+    }
+
+    // ==========================================
+    // 5. Risk scenarios
+    // ==========================================
+    risk_scenario risk_phi_breach "Major Patient PHI Data Breach" {
+        description "Unauthorized disclosure of clinical records triggering HIPAA notification, fines and loss of patient trust"
+        owner "Chief Information Security Officer"
+        tags ["HIPAA", "PHI", "Privacy"]
+        inherent_likelihood "High"
+        inherent_impact "Critical"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets data_ehr_records "Primary sensitive dataset"
+            this targets app_cloud_ehr "Primary access vector"
+            this governed_by standard_hipaa "Regulatory exposure"
+        }
+    }
+
+    risk_scenario risk_hospital_downtime "Cyber Outage Halts Acute Hospital Operations" {
+        description "Legacy HL7 broker or server outage forces wards onto downtime paper procedures"
+        owner "Chief Operating Officer"
+        tags ["Ransomware", "Legacy", "Safety"]
+        inherent_likelihood "High"
+        inherent_impact "Critical"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets app_legacy_hl7_broker "Single point of legacy failure"
+            this targets inf_legacy_lab_hosts "Unsupported OS"
+            this governed_by policy_hipaa_safeguards "Contingency obligation"
+        }
+    }
+
+    risk_scenario risk_ai_clinical_harm "Unsafe Clinical AI Recommendation" {
+        description "Hallucinated order, missed sepsis alert or biased imaging ranking harms a patient"
+        owner "Chief Medical Officer"
+        tags ["AI", "SaMD", "Patient Safety"]
+        inherent_likelihood "Medium"
+        inherent_impact "Critical"
+        residual_likelihood "Low"
+        residual_impact "High"
+        treatment "Mitigate"
+
+        relationships {
+            this targets agent_clinical_scribe "Draft note errors"
+            this targets agent_sepsis_monitor "Missed deterioration"
+            this targets agent_radiology_vision "Missed acute finding"
+            this governed_by policy_clinical_ai "Human-in-loop safeguard"
+        }
+    }
+
+    risk_scenario risk_legacy_retire_slip "Legacy Billing and PACS Cutover Delay" {
+        description "Delayed migration extends support risk on aging storage arrays and AS/400 billing"
+        owner "Chief Information Officer"
+        tags ["Modernization", "Schedule"]
+        inherent_likelihood "Medium"
+        inherent_impact "High"
+        residual_likelihood "Medium"
+        residual_impact "High"
+        treatment "Accept"
+
+        relationships {
+            this targets app_legacy_pacs "Historical archive migration"
+            this targets app_legacy_billing "Billing cutover"
+            this governed_by policy_fhir_first "Modernisation policy"
+        }
+    }
+}

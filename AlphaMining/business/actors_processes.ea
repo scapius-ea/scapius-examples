@@ -1,0 +1,289 @@
+layer "Business Architecture" {
+
+    actor act_control_room_operator "Control Room Operator" {
+        description "Monitors and adjusts crushing, milling and conveying from the plant control room"
+        owner "General Manager Processing"
+        tags ["Operations", "Internal"]
+        role "Process Operator"
+        is_external false
+    }
+
+    actor act_dispatcher "Mine Dispatcher" {
+        description "Assigns trucks to shovels and reacts to breakdowns and weather in the operations centre"
+        owner "Mine Operations Superintendent"
+        tags ["Operations", "Internal"]
+        role "Dispatcher"
+        is_external false
+    }
+
+    actor act_geologist "Geologist" {
+        description "Builds geological models, logs drill core and signs off ore block boundaries"
+        owner "Chief Geologist"
+        tags ["Geology", "Internal"]
+        role "Geologist"
+        is_external false
+    }
+
+    actor act_mine_planner "Mine Planner" {
+        description "Designs pits and builds long and short term schedules"
+        owner "Principal Mine Planner"
+        tags ["Planning", "Internal"]
+        role "Mine Planner"
+        is_external false
+    }
+
+    actor act_maintenance_planner "Maintenance Planner" {
+        description "Plans and schedules maintenance work for fixed plant and mobile fleet"
+        owner "Maintenance Planning Manager"
+        tags ["Maintenance", "Internal"]
+        role "Maintenance Planner"
+        is_external false
+    }
+
+    actor act_reliability_engineer "Reliability Engineer" {
+        description "Analyses failure patterns and condition data to set maintenance strategies"
+        owner "Reliability Engineering Manager"
+        tags ["Maintenance", "Internal"]
+        role "Reliability Engineer"
+        is_external false
+    }
+
+    actor act_hse_advisor "HSE Advisor" {
+        description "Investigates incidents, verifies critical controls and manages permits"
+        owner "Head of Safety"
+        tags ["Safety", "Internal"]
+        role "HSE Advisor"
+        is_external false
+    }
+
+    actor act_data_scientist "Data Scientist" {
+        description "Builds and monitors machine learning models and agent workflows"
+        owner "Head of Data and Analytics"
+        tags ["Data", "AI", "Internal"]
+        role "Data Scientist"
+        is_external false
+    }
+
+    actor act_site_gm "Site General Manager" {
+        description "Accountable for safety, production and cost at a mine site"
+        owner "Chief Operating Officer"
+        tags ["Leadership", "Internal"]
+        role "Site General Manager"
+        is_external false
+    }
+
+    actor act_steel_mill_customer "Steel Mill Customer" {
+        description "Asian steel producer buying iron ore under term contracts and spot cargoes"
+        owner "Head of Commercial Operations"
+        tags ["Customer", "External"]
+        role "Customer"
+        is_external true
+    }
+
+    actor act_mining_regulator "State Mining Regulator" {
+        description "Receives incident notifications, tailings reports and annual environmental returns"
+        owner "Head of Environment"
+        tags ["Regulator", "External"]
+        role "Regulator"
+        is_external true
+    }
+
+    actor act_drill_blast_contractor "Drill and Blast Contractor" {
+        description "Contract crews who drill and charge blast patterns on site"
+        owner "Drill and Blast Superintendent"
+        tags ["Contractor", "External"]
+        role "Contractor"
+        is_external true
+    }
+
+    actor act_traditional_owners "Traditional Owner Group" {
+        description "Custodians of land on which the Pilbara operations sit, party to the heritage agreement"
+        owner "Head of Community Relations"
+        tags ["Community", "External"]
+        role "Community Partner"
+        is_external true
+    }
+
+    process proc_blast_design "Blast Design and Approval" {
+        description "Design of blast patterns from geology and drilling data, with sign-off before charging"
+        owner "Drill and Blast Superintendent"
+        criticality "Business-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Approved 24 hours before firing"
+        attr duration "2 days"
+    }
+
+    process proc_truck_dispatch "Haul Truck Dispatch" {
+        description "Continuous assignment of trucks to shovels and dump points to hit the shift plan"
+        owner "Mine Operations Superintendent"
+        criticality "Mission-Critical"
+        risk "Medium"
+        automation_level "Automated"
+        sla "Reassignment within 30 seconds"
+        attr duration "Continuous"
+    }
+
+    process proc_grade_control "Grade Control and Ore Block Marking" {
+        description "Sampling blast holes, assaying and marking ore and waste boundaries on the bench"
+        owner "Grade Control Superintendent"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Marked before the excavator arrives"
+        attr duration "1 shift"
+    }
+
+    process proc_plant_control "Plant Process Control" {
+        description "Operators run crushers, mills and conveyors against setpoints and alarm limits"
+        owner "Process Control Manager"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Automated"
+        sla "Alarm response in 60 seconds"
+        attr duration "Continuous"
+    }
+
+    process proc_work_order "Work Order Planning and Execution" {
+        description "Raising, planning, scheduling and closing maintenance work orders"
+        owner "Maintenance Planning Manager"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Planned 2 weeks ahead"
+        attr duration "Varies by job"
+    }
+
+    process proc_condition_review "Condition Monitoring Review" {
+        description "Weekly review of vibration, oil and sensor alerts to decide on inspections and component changes"
+        owner "Reliability Engineering Manager"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Alerts reviewed within 48 hours"
+        attr duration "Weekly"
+    }
+
+    process proc_incident_reporting "Incident Reporting and Investigation" {
+        description "Capture, classification, investigation and corrective actions for safety and environmental incidents"
+        owner "Head of Safety"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Serious incidents notified to the regulator within 24 hours"
+        attr duration "Days to weeks"
+    }
+
+    process proc_permit_to_work "Permit to Work" {
+        description "Authorisation and isolation for high risk work such as confined space and electrical work"
+        owner "Head of Safety"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Manual"
+        sla "Issued before work starts"
+        attr duration "30 minutes per permit"
+    }
+
+    process proc_shipment_scheduling "Shipment Scheduling" {
+        description "Matching customer nominations to train paths, stockyard inventory and vessel arrivals"
+        owner "General Manager Logistics"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Manual"
+        sla "Vessel plan fixed 10 days ahead"
+        attr duration "Daily"
+    }
+
+    process proc_procure_to_pay "Procure to Pay" {
+        description "Requisition, purchase order, goods receipt, invoice match and payment"
+        owner "Supply Chain Manager"
+        criticality "Operational"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Supplier paid within 30 days"
+        attr duration "30 days"
+    }
+
+    process proc_mine_to_mill_recon "Mine to Mill Reconciliation" {
+        description "Monthly comparison of model, grade control and plant results to explain grade and tonnage differences"
+        owner "Chief Geologist"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Manual"
+        sla "Completed by working day 5"
+        attr duration "5 days"
+    }
+
+    process proc_emissions_reporting "Emissions Reporting" {
+        description "Collecting fuel, electricity and process data to report under the NGER Scheme and in the sustainability report"
+        owner "Head of ESG"
+        criticality "Operational"
+        risk "Medium"
+        automation_level "Manual"
+        sla "NGER report due 31 October"
+        attr duration "6 weeks"
+    }
+
+    process proc_tailings_inspection "Tailings Dam Inspection" {
+        description "Daily visual checks and instrument reviews on tailings storage facilities, with engineer-of-record review"
+        owner "Head of Environment"
+        criticality "Mission-Critical"
+        risk "High"
+        automation_level "Partial"
+        sla "Instrument alarms triaged within 1 hour"
+        attr duration "Daily"
+    }
+
+    process proc_roster_payroll "Roster and Payroll" {
+        description "Fly-in fly-out roster build, fatigue rule checks, timesheets and fortnightly pay"
+        owner "Chief People Officer"
+        criticality "Business-Critical"
+        risk "Medium"
+        automation_level "Partial"
+        sla "Pay on fortnightly cycle"
+        attr duration "14 days"
+    }
+
+    // Actor triggers and service relationships
+    act_dispatcher triggers proc_truck_dispatch "Directs trucks during the shift"
+    act_geologist triggers proc_grade_control "Signs off ore block boundaries"
+    act_control_room_operator triggers proc_plant_control "Runs the plant from the control room"
+    act_maintenance_planner triggers proc_work_order "Plans and schedules work"
+    act_reliability_engineer triggers proc_condition_review "Reviews monitoring alerts"
+    act_hse_advisor triggers proc_incident_reporting "Investigates incidents"
+    act_hse_advisor triggers proc_permit_to_work "Issues permits"
+    act_drill_blast_contractor triggers proc_blast_design "Submits blast patterns for approval"
+    act_mine_planner triggers proc_blast_design "Supplies pit and bench designs"
+    act_steel_mill_customer triggers proc_shipment_scheduling "Nominates cargoes"
+    act_mining_regulator triggers proc_tailings_inspection "Sets inspection and reporting obligations"
+    proc_incident_reporting triggers proc_work_order "Corrective actions create work orders"
+    proc_condition_review triggers proc_work_order "Findings create planned work"
+    proc_grade_control triggers proc_mine_to_mill_recon "Grade control results feed the monthly reconciliation"
+
+    // Processes and capabilities
+    proc_blast_design realizes cap_drill_blast "Carries out blast design"
+    proc_truck_dispatch realizes cap_short_term_dispatch "Carries out dispatch"
+    proc_truck_dispatch realizes cap_load_haul "Moves ore and waste"
+    proc_grade_control realizes cap_grade_control "Carries out grade control"
+    proc_plant_control realizes cap_process_control "Carries out plant control"
+    proc_work_order realizes cap_maintenance_planning "Carries out maintenance"
+    proc_condition_review realizes cap_condition_monitoring "Carries out condition review"
+    proc_incident_reporting realizes cap_safety_management "Carries out incident management"
+    proc_permit_to_work realizes cap_safety_management "Carries out permit control"
+    proc_shipment_scheduling realizes cap_rail_port "Carries out shipment planning"
+    proc_procure_to_pay realizes cap_finance_procurement "Carries out purchasing"
+    proc_mine_to_mill_recon realizes cap_resource_estimation "Checks the model against production"
+    proc_emissions_reporting realizes cap_emissions_esg "Carries out emissions reporting"
+    proc_tailings_inspection realizes cap_environment_tailings "Carries out tailings surveillance"
+    proc_roster_payroll realizes cap_workforce "Carries out rostering and pay"
+
+    // Capabilities influence goals and KPIs
+    cap_load_haul influences kpi_truck_availability "Truck hours depend on the haulage capability"
+    cap_condition_monitoring influences kpi_unplanned_downtime "Early warning reduces unplanned stops"
+    cap_grade_control influences kpi_grade_variance "Grade control sets the grade the plant sees"
+    cap_safety_management influences kpi_ltifr "Critical control management lowers injury rates"
+    cap_emissions_esg influences kpi_scope12 "Measurement is the basis for the reduction target"
+    cap_data_ai influences kpi_ai_use_cases "The platform capability sets how fast use cases ship"
+    cap_process_optimisation influences goal_unit_cost "Throughput and recovery gains cut unit cost"
+    cap_cyber_it influences goal_retire_legacy "Unsupported platforms are the main cyber exposure"
+}

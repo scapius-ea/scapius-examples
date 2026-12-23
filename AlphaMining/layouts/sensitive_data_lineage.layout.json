@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "viewId": "sensitive_data_lineage",
+  "revision": "sha256:d4c5d9cdd56681f2a05c3594ff83c85e539fc4558db088e2fce570709c39b94a",
+  "updatedAtUtc": "2026-12-23T01:01:12.477918Z",
+  "nodes": {
+    "data_resource_model": {
+      "x": 908,
+      "y": 165,
+      "width": 280,
+      "height": 211
+    },
+    "data_employee_records": {
+      "x": 1610,
+      "y": 1715,
+      "width": 280,
+      "height": 211
+    },
+    "data_medical_fitness": {
+      "x": 908,
+      "y": 1087,
+      "width": 280,
+      "height": 211
+    },
+    "data_vendor_master": {
+      "x": 908,
+      "y": 2157,
+      "width": 280,
+      "height": 211
+    },
+    "data_heritage_sites": {
+      "x": 908,
+      "y": 1358,
+      "width": 280,
+      "height": 211
+    },
+    "data_ai_prompt_logs": {
+      "x": 908,
+      "y": 734,
+      "width": 280,
+      "height": 211
+    },
+    "agent_geologist_copilot": {
+      "x": 88,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_vulcan_geology": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 40,
+      "y": 311,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_payroll_as400": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_erp": {
+      "x": 908,
+      "y": 1798,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 40,
+      "y": 670,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_intelex_hse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_heritage_gis": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_hsec": {
+      "x": 40,
+      "y": 1029,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "app_workday_hcm": {
+      "x": 88,
+      "y": 1647,
+      "width": 280,
+      "height": 211
+    },
+    "app_supplier_portal": {
+      "x": 88,
+      "y": 2157,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "app_workday_hcm-reads-data_employee_records": {
+      "startPoint": {
+        "x": 383,
+        "y": 1700,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1540,
+        "y": 1758,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 1656,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1540,
+          "y": 1656,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_workday_hcm-writes-data_employee_records": {
+      "startPoint": {
+        "x": 393,
+        "y": 1753,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1530,
+        "y": 1800,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 1710,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 1710,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "viewId": "fhir_ai_lineage",
+  "revision": "sha256:b85d92ee8d046ba0f855682c2d29c36ac631b413f3488f503a86457b89f86418",
+  "updatedAtUtc": "2026-12-23T06:29:57.071203Z",
+  "nodes": {
+    "cap_api_exchange": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_interoperability": {
+      "x": 229,
+      "y": 545,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_ai_governance_ops": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_analytics_ai": {
+      "x": 617,
+      "y": 545,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_fhir_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_ai_gateway": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_interop": {
+      "x": 259,
+      "y": 40,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_fhir_interop": {
+      "x": 253,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy_clinical": {
+      "x": 423,
+      "y": 1859,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_fhir_coverage": {
+      "x": 253,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_count": {
+      "x": 593,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_governed": {
+      "x": 641,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

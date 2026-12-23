@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "viewId": "strategic_lineage",
+  "revision": "sha256:cd66a26c94682e90d059bd56002a0f531c3ef2e3e2ccee708c26dc67a8a5f04b",
+  "updatedAtUtc": "2026-12-23T01:54:39.727818Z",
+  "nodes": {
+    "cap_patient_portal": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_emergency_triage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_patient_access": {
+      "x": 1949,
+      "y": 1588,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_ehr_charting": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_bedside_monitoring": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_clinical_care": {
+      "x": 2810,
+      "y": 1588,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_api_exchange": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_interoperability": {
+      "x": 3854,
+      "y": 1052,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_medical_coding": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_prior_auth": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_revenue_cycle": {
+      "x": 582,
+      "y": 515,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_clinical_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_ai_governance_ops": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_analytics_ai": {
+      "x": 1110,
+      "y": 1062,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "cap_identity_cyber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_corporate_security": {
+      "x": 194,
+      "y": 484,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_clinical_scribe": {
+      "x": 2916,
+      "y": 1096,
+      "width": 280,
+      "height": 211
+    },
+    "agent_sepsis_monitor": {
+      "x": 3256,
+      "y": 1171,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_clinical_core": {
+      "x": 2224,
+      "y": 1020,
+      "width": 368,
+      "height": 354,
+      "collapsed": false
+    },
+    "comp_fhir_validator": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_fhir_gateway": {
+      "x": 400,
+      "y": 64,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 2796,
+      "y": 452,
+      "width": 744,
+      "height": 354,
+      "collapsed": false
+    },
+    "app_entra_id": {
+      "x": 2186,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "goal_patient_safety": {
+      "x": 2644,
+      "y": 3097,
+      "width": 280,
+      "height": 211
+    },
+    "goal_fhir_interop": {
+      "x": 3878,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "goal_clinician_time": {
+      "x": 2617,
+      "y": 2690,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy_clinical": {
+      "x": 3767,
+      "y": 2690,
+      "width": 280,
+      "height": 211
+    },
+    "goal_zero_breach": {
+      "x": 887,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "goal_financial_health": {
+      "x": 940,
+      "y": 1588,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_sepsis_lead_time": {
+      "x": 3168,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_charting_time": {
+      "x": 2752,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_claim_denial_rate": {
+      "x": 770,
+      "y": 1070,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_fhir_coverage": {
+      "x": 3878,
+      "y": 1632,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_count": {
+      "x": 3508,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_portal_adoption": {
+      "x": 2389,
+      "y": 2088,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ed_wait_time": {
+      "x": 1801,
+      "y": 2389,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_governed": {
+      "x": 1431,
+      "y": 1632,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "app_entra_id-realizes-cap_identity_cyber": {
+      "startPoint": {
+        "x": 2256,
+        "y": 261,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 358,
+        "y": 261,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

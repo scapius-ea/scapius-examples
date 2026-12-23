@@ -1,0 +1,252 @@
+layer "Business Architecture" {
+
+    capability cap_patient_access "Patient Access and Engagement" {
+        description "Registration, scheduling, portal access and messaging for inpatient and outpatient care"
+        owner "Head of Digital Experience"
+        tags ["Access", "Patient"]
+        number "1.0"
+        maturity "Defined"
+        score { business_value 9.0 tech_fit 7.5 }
+        lifecycle { phase Run start "2010-01-01" }
+
+        capability cap_scheduling_intake "Appointment Scheduling and Intake" {
+            description "Booking, referrals, reminders and pre-visit questionnaires across clinics and hospitals"
+            owner "Patient Access Manager"
+            tags ["Scheduling"]
+            number "1.1"
+            maturity "Optimizing"
+            score { business_value 8.8 tech_fit 8.4 }
+            lifecycle { phase Run start "2018-01-01" }
+        }
+
+        capability cap_patient_portal "Patient Portal and Self-Service" {
+            description "Online access to lab results, medications, bills and secure messaging with care teams"
+            owner "Head of Digital Experience"
+            tags ["Portal", "Mobile"]
+            number "1.2"
+            maturity "Optimizing"
+            score { business_value 9.1 tech_fit 8.6 }
+            lifecycle { phase Run start "2020-01-01" }
+        }
+
+        capability cap_emergency_triage "Emergency Triage and Arrival" {
+            description "Rapid acuity assessment, bed assignment and waiting-room monitoring in emergency departments"
+            owner "Emergency Medicine Director"
+            tags ["Emergency", "Triage"]
+            number "1.3"
+            maturity "Managed"
+            score { business_value 9.6 tech_fit 7.2 }
+            lifecycle { phase Run start "2014-01-01" }
+        }
+    }
+
+    capability cap_clinical_care "Clinical Care Delivery" {
+        description "Documentation, orders, medication administration and inpatient monitoring"
+        owner "Chief Medical Officer"
+        tags ["Clinical", "Care"]
+        number "2.0"
+        maturity "Defined"
+        score { business_value 9.8 tech_fit 7.0 }
+        lifecycle { phase Run start "2008-01-01" }
+
+        capability cap_ehr_charting "Clinical Documentation and EHR" {
+            description "Longitudinal medical record, problem lists, orders and clinician notes"
+            owner "Chief Medical Information Officer"
+            tags ["EHR", "Charting"]
+            number "2.1"
+            maturity "Defined"
+            score { business_value 9.9 tech_fit 7.4 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+
+        capability cap_medication_mgmt "Pharmacy and Medication Management" {
+            description "Prescribing, dispensing, interaction checks and bedside barcode administration"
+            owner "Director of Pharmacy"
+            tags ["Pharmacy", "Medication"]
+            number "2.2"
+            maturity "Managed"
+            score { business_value 9.5 tech_fit 7.2 }
+            lifecycle { phase Run start "2013-01-01" }
+        }
+
+        capability cap_bedside_monitoring "Continuous Vitals and Deterioration Monitoring" {
+            description "Streaming patient telemetry, alarm routing and early warning scoring on inpatient wards"
+            owner "Chief Nursing Officer"
+            tags ["IoMT", "Monitoring"]
+            number "2.3"
+            maturity "Initial"
+            score { business_value 9.7 tech_fit 7.8 }
+            lifecycle { phase Build start "2025-09-01" }
+        }
+    }
+
+    capability cap_diagnostics "Diagnostics and Pathology" {
+        description "Medical imaging, laboratory testing and result distribution"
+        owner "Director of Diagnostics"
+        tags ["Imaging", "Labs"]
+        number "3.0"
+        maturity "Managed"
+        score { business_value 9.3 tech_fit 6.5 }
+        lifecycle { phase Run start "2008-01-01" }
+
+        capability cap_radiology_imaging "Radiology and Medical Imaging" {
+            description "Acquiring, storing, reviewing and reporting CT, MRI, X-ray and ultrasound studies"
+            owner "Chief Radiologist"
+            tags ["Radiology", "PACS", "DICOM"]
+            number "3.1"
+            maturity "Managed"
+            score { business_value 9.4 tech_fit 6.8 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+
+        capability cap_lab_pathology "Clinical Laboratory and Pathology" {
+            description "Specimen tracking, analyser integration, validation and critical value alerts"
+            owner "Laboratory Director"
+            tags ["Pathology", "LIS"]
+            number "3.2"
+            maturity "Managed"
+            score { business_value 9.0 tech_fit 6.0 }
+            lifecycle { phase Run start "2011-01-01" }
+        }
+    }
+
+    capability cap_interoperability "Health Data Interoperability" {
+        description "Exchanging clinical, scheduling and lab data across internal systems and external partners"
+        owner "Chief Information Officer"
+        tags ["FHIR", "HL7", "Integration"]
+        number "4.0"
+        maturity "Managed"
+        score { business_value 9.2 tech_fit 6.2 }
+        lifecycle { phase Run start "2009-01-01" }
+
+        capability cap_api_exchange "FHIR R4 API and Partner Exchange" {
+            description "Standards-based APIs for payers, referring clinics, national records and mobile apps"
+            owner "Integration Architecture Lead"
+            tags ["FHIR", "APIs"]
+            number "4.1"
+            maturity "Defined"
+            score { business_value 9.3 tech_fit 8.5 }
+            lifecycle { phase Run start "2023-06-01" }
+        }
+
+        capability cap_event_brokering "Legacy Clinical Message Brokering" {
+            description "Routing HL7v2 ADT, ORM and ORU messages between hospital systems and analysers"
+            owner "Integration Architecture Lead"
+            tags ["HL7v2", "Legacy"]
+            number "4.2"
+            maturity "Initial"
+            score { business_value 6.2 tech_fit 3.0 }
+            lifecycle { phase Run start "2009-01-01" }
+        }
+    }
+
+    capability cap_revenue_cycle "Revenue Cycle and Billing" {
+        description "Coding, prior authorisation, payer claims, patient billing and reconciliation"
+        owner "Chief Financial Officer"
+        tags ["Billing", "Claims", "Finance"]
+        number "5.0"
+        maturity "Managed"
+        score { business_value 8.8 tech_fit 6.0 }
+        lifecycle { phase Run start "2008-01-01" }
+
+        capability cap_medical_coding "Medical Coding and Charge Capture" {
+            description "Assigning ICD-10 and DRG codes from clinical documentation for payer billing"
+            owner "Health Information Management Lead"
+            tags ["Coding", "ICD-10"]
+            number "5.1"
+            maturity "Managed"
+            score { business_value 8.7 tech_fit 6.8 }
+            lifecycle { phase Run start "2015-01-01" }
+        }
+
+        capability cap_prior_auth "Prior Authorisation and Eligibility" {
+            description "Checking coverage and securing insurer approval before procedures and admissions"
+            owner "Revenue Cycle Director"
+            tags ["PriorAuth", "Payer"]
+            number "5.2"
+            maturity "Initial"
+            score { business_value 8.6 tech_fit 7.5 }
+            lifecycle { phase Build start "2025-11-01" }
+        }
+
+        capability cap_claims_billing "Claims Submission and Patient Billing" {
+            description "Electronic claim submission, denial rework and patient statements"
+            owner "Revenue Cycle Director"
+            tags ["Claims", "Billing"]
+            number "5.3"
+            maturity "Managed"
+            score { business_value 8.9 tech_fit 5.5 }
+            lifecycle { phase Run start "2008-01-01" }
+        }
+    }
+
+    capability cap_analytics_ai "Clinical Data, Research and AI" {
+        description "Lakehouse analytics, de-identified research cohorts and governed clinical AI"
+        owner "Head of Data and AI"
+        tags ["Data", "AI", "Research"]
+        number "6.0"
+        maturity "Defined"
+        score { business_value 9.4 tech_fit 8.6 }
+        lifecycle { phase Build start "2024-06-01" }
+
+        capability cap_clinical_lakehouse "Clinical Data Lakehouse and Quality Reporting" {
+            description "Unified FHIR, claims, lab and device telemetry tables for quality metrics and cohort discovery"
+            owner "Head of Data and AI"
+            tags ["Lakehouse", "Quality"]
+            number "6.1"
+            maturity "Defined"
+            score { business_value 9.2 tech_fit 8.8 }
+            lifecycle { phase Run start "2024-06-01" }
+        }
+
+        capability cap_deid_research "De-Identification and Research Enclave" {
+            description "Automated PHI stripping and verification for approved clinical research studies"
+            owner "Clinical Research Director"
+            tags ["Research", "Privacy"]
+            number "6.2"
+            maturity "Managed"
+            score { business_value 8.5 tech_fit 8.4 }
+            lifecycle { phase Run start "2025-02-01" }
+        }
+
+        capability cap_ai_governance_ops "AI Gateway and Model Governance" {
+            description "Central model access, prompt safety, bias evaluation and clinical safety monitoring"
+            owner "Head of Data and AI"
+            tags ["AI", "MLOps", "Governance"]
+            number "6.3"
+            maturity "Defined"
+            score { business_value 9.4 tech_fit 8.9 }
+            lifecycle { phase Run start "2025-04-01" }
+        }
+    }
+
+    capability cap_corporate_security "Corporate Operations and Cyber Security" {
+        description "Finance, workforce, IT service management, identity and medical device security"
+        owner "Chief Information Officer"
+        tags ["Corporate", "Cyber"]
+        number "7.0"
+        maturity "Managed"
+        score { business_value 8.2 tech_fit 7.2 }
+        lifecycle { phase Run start "2010-01-01" }
+
+        capability cap_finance_hr "Finance and Clinical Workforce" {
+            description "General ledger, supply chain, credentialing, shift rostering and payroll"
+            owner "Chief Financial Officer"
+            tags ["Finance", "Workforce"]
+            number "7.1"
+            maturity "Managed"
+            score { business_value 8.0 tech_fit 7.4 }
+            lifecycle { phase Run start "2014-01-01" }
+        }
+
+        capability cap_identity_cyber "Identity, ITSM and Cyber Defence" {
+            description "Single sign-on, MFA, endpoint protection, IoMT segmentation and incident response"
+            owner "Chief Information Security Officer"
+            tags ["IAM", "Cyber", "IoMT"]
+            number "7.2"
+            maturity "Optimizing"
+            score { business_value 9.3 tech_fit 8.7 }
+            lifecycle { phase Run start "2019-01-01" }
+        }
+    }
+}

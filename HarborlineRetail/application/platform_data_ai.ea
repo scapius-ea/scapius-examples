@@ -1,0 +1,506 @@
+layer "Application Architecture" {
+
+    system system_data_ai_platform "Data, Streaming and AI Platform" {
+        description "API gateway, Kafka, Snowflake, Databricks, AI gateway and MLOps"
+        owner "Chief Data Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_api_gateway "Enterprise API Gateway (Kong)" {
+            description "Unified gateway for storefront, mobile, partner and B2B APIs"
+            owner "VP Infrastructure"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 680000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            component comp_rate_limiter "Peak Rate Limiter" {
+                technology "Kong / Lua"
+                api_type "REST"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this flows_to app_dom_oms "Routes order APIs"
+                this flows_to app_inventory_hub "Routes stock APIs"
+            }
+        }
+
+        app app_kafka_mesh "Event Streaming Mesh (Confluent)" {
+            description "Real-time spine for orders, inventory, clicks and POS receipts"
+            owner "VP Data Engineering"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1240000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this writes data_clickstream "Streams web events"
+                this flows_to app_snowflake_dw "Streams to lakehouse"
+            }
+        }
+
+        app app_snowflake_dw "Retail Data Cloud (Snowflake)" {
+            description "Enterprise lakehouse for sales, margin, supply chain and loyalty"
+            owner "VP Data Engineering"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 2150000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            component comp_dbt_transforms "dbt Semantic Layer" {
+                technology "dbt Cloud"
+                api_type "SQL"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this serves act_data_engineer "SQL and analytics"
+                this writes data_sales_analytics "Curated marts"
+                this flows_to app_ai_gateway "Supplies feature context"
+            }
+        }
+
+        app app_databricks_ml "Databricks ML Platform" {
+            description "Feature engineering, forecasting models and large-scale training"
+            owner "VP AI and ML"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1380000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this serves act_data_engineer "Training notebooks"
+                this reads data_sales_analytics "Model training data"
+            }
+        }
+
+        app app_bi_looker "Executive BI (Looker)" {
+            description "Merchandising, peak trading, store P&L and supply chain dashboards"
+            owner "VP Data Engineering"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 560000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this reads data_sales_analytics "Powers dashboards"
+            }
+        }
+
+        app app_bi_legacy_cognos "Legacy BI (Cognos 11)" {
+            description "Older report server scheduled for shutdown once dashboards move"
+            owner "VP Data Engineering"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 420000 unit year }
+            score { business_value 2.2 tech_fit 1.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-04-30"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this migrates_to app_bi_looker "Reports rebuilt"
+            }
+        }
+
+        app app_mdm_hub "Enterprise Master Data Hub" {
+            description "Stewardship workflows for customer, product, store and vendor IDs"
+            owner "VP Data Engineering"
+            tags ["Tolerate", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 490000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+            }
+        }
+
+        app app_data_catalog "Data Catalog and Lineage (Atlan)" {
+            description "Automated lineage, PII/PCI tagging and schema contracts"
+            owner "VP Data Engineering"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 310000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+            }
+        }
+
+        app app_etl_legacy_informatica "Legacy ETL Server (Informatica)" {
+            description "Nightly batch scripts replaced by Kafka and dbt"
+            owner "VP Data Engineering"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 680000 unit year }
+            score { business_value 7.0 tech_fit 3.4 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_data_platform "Supports data platform"
+                this migrates_to app_kafka_mesh "Moves to streaming"
+            }
+        }
+
+        app app_ai_gateway "Enterprise AI Gateway" {
+            description "Model routing, prompt safety, token budgets and audit logging"
+            owner "VP AI and ML"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 620000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            component comp_ai_guard "Prompt Injection Filter" {
+                technology "Guardrails API"
+                api_type "REST"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_ai_mlops "Supports ai mlops"
+                this serves act_data_engineer "Model access"
+                this writes data_ai_logs "Audit trail"
+            }
+        }
+
+        app app_feature_store "Real-Time Feature Store" {
+            description "Sub-10ms features for fraud, recs and dynamic pricing"
+            owner "VP AI and ML"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 480000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_ai_mlops "Supports ai mlops"
+                this flows_to app_fraud_scoring "Serves live features"
+            }
+        }
+
+        app app_model_registry "ML Model Registry (MLflow)" {
+            description "Tracks versions, drift metrics, approvals and rollback"
+            owner "VP AI and ML"
+            tags ["Invest", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 290000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_ai_mlops "Supports ai mlops"
+            }
+        }
+
+        app app_vector_db "Product Vector Search DB" {
+            description "Semantic embeddings for conversational shopping and support RAG"
+            owner "VP AI and ML"
+            tags ["Invest", "Cloud"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 360000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_ai_mlops "Supports ai mlops"
+            }
+        }
+
+    }
+
+    system system_cyber_corporate "Identity, Observability and IT Platform" {
+        description "Okta, ServiceNow, Datadog, Sentinel, Vault and collaboration"
+        owner "Chief Information Security Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_okta_iam "Identity and SSO (Okta)" {
+            description "Workforce, store associate, supplier and partner identity"
+            owner "Chief Information Security Officer"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 920000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+                this serves app_web_na "Internal admin SSO"
+                this serves app_sap_s4hana "ERP SSO"
+            }
+        }
+
+        app app_servicenow_itsm "IT Service Management (ServiceNow)" {
+            description "Major incident bridge, CMDB, changes and store IT desk"
+            owner "Chief Information Officer"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 840000 unit year }
+            score { business_value 3.4 tech_fit 6.2 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+        app app_datadog_obs "Observability and APM (Datadog)" {
+            description "Traces, logs, synthetics and peak-season SLO alerting"
+            owner "VP Infrastructure"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 1120000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+        app app_siem_sentinel "Enterprise SIEM (Sentinel)" {
+            description "Correlates POS, store firewall, WAF and cloud security telemetry"
+            owner "Chief Information Security Officer"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 780000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+        app app_secrets_vault "Secrets Management (HashiCorp Vault)" {
+            description "Dynamic credentials, API keys and certificate rotation"
+            owner "Chief Information Security Officer"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 8.0 tech_fit 8.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+        app app_chaos_testing "Peak Load and Chaos Platform" {
+            description "Rehearses Black Friday traffic spikes and region failovers"
+            owner "VP Infrastructure"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 260000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+        app app_collaboration_m365 "Collaboration Suite (Microsoft 365)" {
+            description "Corporate email, Teams, SharePoint and internal docs"
+            owner "Chief Information Officer"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 1650000 unit year }
+            score { business_value 3.4 tech_fit 6.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_iam_observability "Supports iam observability"
+            }
+        }
+
+    }
+}

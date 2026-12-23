@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "viewId": "azure_ai_data_hosting",
+  "revision": "sha256:e2631a20bbce42853af11cf6cdfe2978a57c41dff00cbddab0c812ad785f3fea",
+  "updatedAtUtc": "2026-12-23T06:14:07.951175Z",
+  "nodes": {
+    "inf_azure_ai_cluster": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "env_azure_ai": {
+      "x": 40,
+      "y": 1597,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "agent_shopping_concierge": {
+      "x": 705,
+      "y": 1776,
+      "width": 280,
+      "height": 184
+    },
+    "agent_support_resolver": {
+      "x": 705,
+      "y": 2020,
+      "width": 280,
+      "height": 184
+    },
+    "agent_dynamic_pricer": {
+      "x": 705,
+      "y": 2264,
+      "width": 280,
+      "height": 184
+    },
+    "agent_demand_forecaster": {
+      "x": 705,
+      "y": 2508,
+      "width": 280,
+      "height": 184
+    },
+    "agent_order_sourcer": {
+      "x": 705,
+      "y": 2752,
+      "width": 280,
+      "height": 184
+    },
+    "agent_fraud_investigator": {
+      "x": 705,
+      "y": 2996,
+      "width": 280,
+      "height": 184
+    },
+    "comp_dbt_transforms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_snowflake_dw": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_databricks_ml": {
+      "x": 24,
+      "y": 340,
+      "width": 280,
+      "height": 198
+    },
+    "comp_ai_guard": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 586,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_feature_store": {
+      "x": 24,
+      "y": 862,
+      "width": 280,
+      "height": 198
+    },
+    "app_model_registry": {
+      "x": 24,
+      "y": 1108,
+      "width": 280,
+      "height": 198
+    },
+    "system_data_ai_platform": {
+      "x": 705,
+      "y": 40,
+      "width": 368,
+      "height": 1326,
+      "collapsed": false
+    },
+    "app_siem_sentinel": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_cyber_corporate": {
+      "x": 705,
+      "y": 1430,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_azure_ai_cluster-hosts-app_snowflake_dw": {
+      "startPoint": {
+        "x": 383,
+        "y": 1743,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 620,
+        "y": 223,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 452,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 620,
+          "y": 452,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_databricks_ml": {
+      "startPoint": {
+        "x": 393,
+        "y": 1754,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 620,
+        "y": 496,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 610,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 620,
+          "y": 610,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_ai_gateway": {
+      "startPoint": {
+        "x": 403,
+        "y": 1766,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 403,
+        "y": 768,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_feature_store": {
+      "startPoint": {
+        "x": 413,
+        "y": 1777,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 413,
+        "y": 1041,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_dynamic_pricer": {
+      "startPoint": {
+        "x": 413,
+        "y": 1835,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 413,
+        "y": 2496,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_demand_forecaster": {
+      "startPoint": {
+        "x": 403,
+        "y": 1846,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 403,
+        "y": 2767,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_order_sourcer": {
+      "startPoint": {
+        "x": 393,
+        "y": 1858,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 393,
+        "y": 3038,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_fraud_investigator": {
+      "startPoint": {
+        "x": 383,
+        "y": 1869,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 383,
+        "y": 3309,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

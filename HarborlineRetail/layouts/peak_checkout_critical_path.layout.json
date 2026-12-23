@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "viewId": "peak_checkout_critical_path",
+  "revision": "sha256:d556d840594489b5fe6ef1bdf5c9f3298ce882b7977366108413eaf560b635a1",
+  "updatedAtUtc": "2026-12-23T06:26:53.38707Z",
+  "nodes": {
+    "peak_edge": {
+      "x": 1302,
+      "y": 311,
+      "width": 893,
+      "height": 1010,
+      "collapsed": false
+    },
+    "peak_tx": {
+      "x": 65,
+      "y": 268,
+      "width": 823,
+      "height": 1064,
+      "collapsed": false
+    },
+    "comp_pci_vault": {
+      "x": 337,
+      "y": 1450,
+      "width": 280,
+      "height": 150
+    },
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_tax_engine": {
+      "x": 519,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_promo_engine": {
+      "x": 519,
+      "y": 570,
+      "width": 280,
+      "height": 211
+    },
+    "comp_na_checkout": {
+      "x": 337,
+      "y": 1660,
+      "width": 280,
+      "height": 150
+    },
+    "app_web_na": {
+      "x": 589,
+      "y": 543,
+      "width": 280,
+      "height": 211
+    },
+    "app_headless_cms": {
+      "x": 24,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_search_algolia": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 211
+    },
+    "app_ab_testing": {
+      "x": 24,
+      "y": 543,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdn_edge": {
+      "x": 24,
+      "y": 775,
+      "width": 280,
+      "height": 211
+    },
+    "comp_atp_cache": {
+      "x": 337,
+      "y": 1870,
+      "width": 280,
+      "height": 150
+    },
+    "app_dom_oms": {
+      "x": 519,
+      "y": 52,
+      "width": 280,
+      "height": 211
+    },
+    "app_order_promise": {
+      "x": 519,
+      "y": 829,
+      "width": 280,
+      "height": 211
+    },
+    "comp_rate_limiter": {
+      "x": 337,
+      "y": 2080,
+      "width": 280,
+      "height": 150
+    },
+    "app_api_gateway": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 211
+    },
+    "app_kafka_mesh": {
+      "x": 1302,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "note_peak": {
+      "x": 2201,
+      "y": 854,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "app_tax_engine-flows_to-app_web_na": {
+      "startPoint": {
+        "x": 884,
+        "y": 684.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1871,
+        "y": 959.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 884,
+          "y": 598,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1871,
+          "y": 598,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_promo_engine-flows_to-app_web_na": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -497,
+        "y": -6,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_web_na-flows_to-app_api_gateway": {
+      "startPoint": {
+        "x": 2220,
+        "y": 924,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 40,
+        "y": 426,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2220,
+          "y": 1426,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 40,
+          "y": 1426,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_web_na-flows_to-app_payment_gateway": {
+      "startPoint": {
+        "x": 2210,
+        "y": 995,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 50,
+        "y": 685,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2210,
+          "y": 1382,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 50,
+          "y": 1382,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_search_algolia-flows_to-app_web_na": {
+      "startPoint": {
+        "x": 1873,
+        "y": 469,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1873,
+        "y": 880,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_order_promise-flows_to-app_web_na": {
+      "startPoint": {
+        "x": 884,
+        "y": 1202.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1871,
+        "y": 959.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 884,
+          "y": 1321,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1871,
+          "y": 1321,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

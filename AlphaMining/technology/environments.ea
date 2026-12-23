@@ -1,0 +1,377 @@
+layer "Technology Architecture" {
+
+    // ==========================================
+    // 1. Pilbara site data centre (on-premises)
+    // ==========================================
+    environment env_pilbara_dc "Pilbara Site Data Centre (On-Premises)" {
+        description "Two server rooms at the Pilbara operations centre running plant systems, dispatch and site file services"
+        owner "Head of IT Operations"
+        tags ["On-Premises", "Pilbara", "Legacy"]
+        provider "On-Premises"
+        region "au-pilbara"
+        env_type "Production"
+        is_production true
+        attr power_backup "Diesel generator, 30 minute UPS"
+        attr site_scope "Pilbara Iron Ore"
+
+        infrastructure inf_scada_hosts "Windows Server 2008 SCADA Hosts" {
+            description "Four physical servers running the legacy SCADA and its OPC servers, out of mainstream and extended support"
+            owner "Process Control Manager"
+            tags ["Windows 2008", "Physical", "End of Support"]
+            provider "Dell"
+            time "Eliminate"
+            risk "High"
+            criticality "Mission-Critical"
+            internet_facing false
+            cost { amount 95000 unit year }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            attr os_version "Windows Server 2008 R2 SP1"
+
+            relationships {
+                this hosts app_legacy_scada "Runs the SCADA servers"
+                this hosts comp_historian_collector "Runs the historian interface nodes"
+                this migrates_to env_azure_stack_edge_sites "Workloads move to the edge nodes"
+            }
+        }
+
+        infrastructure inf_pilbara_vmware "VMware vSphere Cluster (Pilbara)" {
+            description "Six-host vSphere 6.7 cluster for dispatch, historian, LIMS and file services"
+            owner "Head of IT Operations"
+            tags ["VMware", "Virtualisation"]
+            provider "VMware"
+            time "Migrate"
+            risk "High"
+            criticality "Business-Critical"
+            internet_facing false
+            cost { amount 310000 unit year }
+            security { confidentiality "Medium" integrity "High" availability "High" }
+            attr hypervisor_version "vSphere 6.7"
+
+            relationships {
+                this hosts app_legacy_dispatch "Runs the dispatch server VM"
+                this hosts app_aveva_historian "Runs the historian VM"
+                this hosts app_lims "Runs the LIMS VM"
+                this hosts app_blast_design "Runs the blast design licence server"
+                this hosts app_permit_access "Runs the file server with the Access database"
+                this hosts app_vulcan_geology "Runs the geology database server"
+                this migrates_to env_azure_aue "Workloads move to Azure and the edge by FY28"
+            }
+        }
+
+        infrastructure inf_site_ot_network "Site OT Network" {
+            description "Industrial switches, firewalls and radio backhaul connecting PLCs, remote I/O and the operations centre"
+            owner "Lead OT Integration Engineer"
+            tags ["OT Network", "Radio", "Cisco"]
+            provider "Cisco"
+            time "Tolerate"
+            risk "High"
+            criticality "Mission-Critical"
+            internet_facing false
+            cost { amount 240000 unit year }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this hosts app_dcs_honeywell "Carries DCS controller traffic and hosts the DCS servers"
+                this governed_by policy_ot_security "Segmented to IEC 62443 zones and conduits"
+            }
+        }
+    }
+
+    // ==========================================
+    // 2. Perth corporate data centre
+    // ==========================================
+    environment env_perth_dc "Perth Corporate Data Centre" {
+        description "Colocated racks in Perth running SAP ECC, the AS/400 and corporate services"
+        owner "Head of IT Operations"
+        tags ["On-Premises", "Perth", "Legacy", "Colocation"]
+        provider "On-Premises"
+        region "au-perth"
+        env_type "Production"
+        is_production true
+        attr contract_end "2028-06-30"
+        attr site_scope "Corporate"
+
+        infrastructure inf_as400 "IBM Power Systems (AS/400)" {
+            description "Single IBM Power8 partition running payroll, with tape backup and no standby"
+            owner "Head of IT Operations"
+            tags ["AS/400", "IBM i", "Single Host"]
+            provider "IBM"
+            time "Eliminate"
+            risk "High"
+            criticality "Business-Critical"
+            internet_facing false
+            cost { amount 140000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_payroll_as400 "Runs the payroll application"
+                this migrates_to env_azure_aue "Payroll leaves the host when Workday goes live"
+            }
+        }
+
+        infrastructure inf_oracle_cluster "Oracle Database Cluster (ECC)" {
+            description "Two-node Oracle 12c cluster on Linux holding the SAP ECC database"
+            owner "Head of IT Operations"
+            tags ["Oracle", "Linux", "Database"]
+            provider "Oracle"
+            time "Migrate"
+            risk "High"
+            criticality "Business-Critical"
+            internet_facing false
+            cost { amount 520000 unit year }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+
+            relationships {
+                this hosts comp_oracle_ecc_db "Runs the ECC database"
+                this hosts app_sap_ecc "Runs ECC application servers"
+                this hosts app_sales_workbook "Runs the SQL Server back end for sales workbooks"
+                this hosts app_rail_port_scheduler "Runs the scheduler application"
+                this hosts app_sharepoint_docs "Runs SharePoint farm servers"
+                this migrates_to env_sap_rise "ECC data moves to S/4HANA"
+                this governed_by policy_bcp_dr "Restore tests twice a year"
+            }
+        }
+    }
+
+    // ==========================================
+    // 3. Azure primary and DR
+    // ==========================================
+    environment env_azure_aue "Microsoft Azure Australia East" {
+        description "Primary Azure landing zone hosting the lakehouse, AI services, mobile back end and supplier portal"
+        owner "Head of Cloud Platform"
+        tags ["Cloud", "Azure", "Primary"]
+        provider "Azure"
+        region "australiaeast"
+        env_type "Production"
+        is_production true
+        attr network_topology "Hub and spoke with ExpressRoute to Perth and Pilbara"
+        attr data_residency "Australia Only"
+
+        infrastructure inf_databricks_workspace "Azure Databricks Workspace" {
+            description "Production workspace with job clusters, SQL warehouses and model serving"
+            owner "Head of Data and Analytics"
+            tags ["Databricks", "Analytics"]
+            provider "Databricks"
+            time "Invest"
+            internet_facing false
+            cost { amount 980000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_databricks_lakehouse "Runs the lakehouse workloads"
+                this hosts agent_predictive_maintenance "Serves the maintenance model"
+                this hosts agent_grade_prediction "Serves the grade model"
+                this hosts agent_data_quality "Runs the quality jobs"
+            }
+        }
+
+        infrastructure inf_adls_storage "ADLS Gen2 Storage" {
+            description "Zone redundant storage accounts for the lakehouse and archive tiers"
+            owner "Head of Cloud Platform"
+            tags ["Storage", "ADLS"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 210000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+
+            relationships {
+                this hosts comp_delta_lake "Stores Delta tables"
+                this governed_by policy_data_classification "Encryption and retention follow the classification"
+            }
+        }
+
+        infrastructure inf_event_hubs "Azure IoT Hub and Event Hubs" {
+            description "Ingest tier for edge gateway telemetry"
+            owner "Lead OT Integration Engineer"
+            tags ["IoT Hub", "Event Hubs", "Streaming"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 175000 unit year }
+            security { confidentiality "Medium" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_edge_gateway "Hosts the cloud side of the gateway"
+            }
+        }
+
+        infrastructure inf_azure_openai "Azure OpenAI and AI Services" {
+            description "Regional OpenAI, Document Intelligence and Content Safety deployments with private endpoints"
+            owner "Head of Data and Analytics"
+            tags ["Azure OpenAI", "AI Services"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 420000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_ai_gateway "Hosts the gateway and registry services"
+                this hosts agent_geologist_copilot "Serves the language model"
+                this hosts agent_hse_triage "Serves the language model"
+                this hosts agent_knowledge_assistant "Serves the language model"
+                this hosts agent_esg_reporter "Serves the language model"
+                this hosts agent_procurement_assistant "Serves the language model"
+                this hosts agent_invoice_matching "Serves the document model"
+            }
+        }
+
+        infrastructure inf_aks_apps "AKS Application Cluster" {
+            description "Kubernetes cluster for the mobile back end, supplier portal and tailings integrations"
+            owner "Head of Cloud Platform"
+            tags ["AKS", "Kubernetes"]
+            provider "Azure"
+            time "Invest"
+            internet_facing true
+            cost { amount 340000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_field_mobile "Runs the mobile back end"
+                this hosts app_supplier_portal "Runs the portal"
+                this serves act_drill_blast_contractor "Contractor access to approved patterns"
+            }
+        }
+    }
+
+    environment env_azure_ase "Microsoft Azure Australia Southeast (DR)" {
+        description "Warm standby region for the lakehouse metadata, AI gateway and identity-dependent services"
+        owner "Head of Cloud Platform"
+        tags ["Cloud", "Azure", "Disaster Recovery"]
+        provider "Azure"
+        region "australiasoutheast"
+        env_type "DR"
+        is_production false
+        attr failover_mode "Warm standby"
+
+        infrastructure inf_dr_storage "Geo-Replicated Storage and Metadata" {
+            description "Read-access geo-redundant storage copies and replicated catalog metadata"
+            owner "Head of Cloud Platform"
+            tags ["DR", "Storage"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 85000 unit year }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+
+            relationships {
+                this hosts app_ai_gateway "Standby gateway deployment"
+                this governed_by policy_bcp_dr "Meets the 4 hour recovery target for data services"
+            }
+        }
+    }
+
+    // ==========================================
+    // 4. Edge at mine sites
+    // ==========================================
+    environment env_azure_stack_edge_sites "Remote Mine Site Edge" {
+        description "Ruggedised edge nodes at the Pilbara and Queensland plants for local control, inference and store-and-forward"
+        owner "Lead OT Integration Engineer"
+        tags ["Edge", "Azure Stack Edge", "Mine Site"]
+        provider "Azure"
+        region "au-pilbara"
+        env_type "Production"
+        is_production true
+        attr connectivity "Private LTE and microwave backhaul"
+        attr site_scope "All Sites"
+
+        infrastructure inf_stack_edge_nodes "Azure Stack Edge Nodes" {
+            description "Two-node clusters per site with GPU cards for vision models"
+            owner "Lead OT Integration Engineer"
+            tags ["Azure Stack Edge", "GPU", "Edge"]
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 450000 unit year }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this hosts app_modern_scada "Runs supervisory control at the edge"
+                this hosts app_edge_gateway "Runs the gateway components"
+                this hosts app_autonomous_haulage "Runs local haulage services"
+                this hosts agent_safety_vision "Runs camera inference locally"
+                this hosts agent_haul_optimiser "Runs allocation inference locally"
+            }
+        }
+
+        infrastructure inf_private_lte "Private LTE Network" {
+            description "Site-wide private cellular network carrying autonomous truck control, camera and sensor traffic"
+            owner "Lead OT Integration Engineer"
+            tags ["LTE", "Wireless"]
+            provider "Nokia"
+            time "Invest"
+            internet_facing false
+            cost { amount 380000 unit year }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+
+            relationships {
+                this serves app_autonomous_haulage "Carries truck control traffic"
+                this serves act_dispatcher "Connectivity for the operations centre"
+            }
+        }
+    }
+
+    // ==========================================
+    // 5. SaaS and managed services
+    // ==========================================
+    environment env_sap_rise "SAP RISE Managed Cloud" {
+        description "Vendor managed S/4HANA landscape for development, test and production"
+        owner "Group Financial Controller"
+        tags ["SAP", "Managed Cloud", "Migration Target"]
+        provider "SAP"
+        region "australiaeast"
+        env_type "Production"
+        is_production true
+        attr contract_start "2026-03-01"
+
+        infrastructure inf_sap_hana_cloud "SAP HANA Cloud Landscape" {
+            description "Production and non-production HANA tenants run by SAP"
+            owner "Group Financial Controller"
+            tags ["HANA", "SAP"]
+            provider "SAP"
+            time "Invest"
+            internet_facing false
+            cost { amount 650000 unit year }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+
+            relationships {
+                this hosts app_s4hana "Runs S/4HANA"
+                this governed_by standard_iso27001 "SAP managed service in the ISO 27001 scope"
+            }
+        }
+    }
+
+    environment env_saas_services "SaaS Services" {
+        description "Vendor-run software as a service tenants used by the business"
+        owner "Head of IT Operations"
+        tags ["SaaS", "Third Party"]
+        provider "SaaS"
+        region "global"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_saas_tenants "SaaS Tenants" {
+            description "Workday, Intelex, ServiceNow, Entra ID, Power BI, condition monitoring, tailings and carbon accounting tenants"
+            owner "Head of IT Operations"
+            tags ["SaaS", "Third Party"]
+            provider "Multiple SaaS Vendors"
+            time "Invest"
+            internet_facing true
+            cost { amount 60000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+
+            relationships {
+                this hosts app_workday_hcm "Vendor hosted"
+                this hosts app_intelex_hse "Vendor hosted"
+                this hosts app_servicenow "Vendor hosted"
+                this hosts app_entra_id "Vendor hosted"
+                this hosts app_power_bi "Vendor hosted"
+                this hosts app_condition_monitoring "Vendor hosted"
+                this hosts app_tailings_monitoring "Vendor hosted"
+                this hosts app_carbon_platform "Vendor hosted"
+                this governed_by policy_third_party_access "Vendor access and assurance requirements"
+            }
+        }
+    }
+}

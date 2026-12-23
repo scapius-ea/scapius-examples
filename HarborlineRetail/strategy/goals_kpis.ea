@@ -1,0 +1,255 @@
+layer "Strategy Layer" {
+
+    goal goal_omnichannel_growth "Grow Omnichannel Revenue to $5.6B" {
+        description "Lift digital and buy-online-pickup-in-store share across 340 stores and four regional storefronts"
+        owner "Chief Executive Officer"
+        tags ["Growth", "Omnichannel", "Revenue"]
+        priority "Critical"
+        attr target_date "2028-12-31"
+    }
+
+    goal goal_peak_resilience "Hold 99.99% Availability During Peak Season" {
+        description "Eliminate checkout, order routing and warehouse bottlenecks across Black Friday, Cyber Monday and holiday trade"
+        owner "Chief Information Officer"
+        tags ["Resilience", "Peak Season", "Availability"]
+        priority "Critical"
+        attr target_date "2027-10-15"
+    }
+
+    goal goal_app_consolidation "Consolidate Duplicate Store and Warehouse Apps" {
+        description "Retire acquired regional POS, WMS, ERP and BI duplicates down to one core platform per capability"
+        owner "Chief Enterprise Architect"
+        tags ["Consolidation", "Modernization", "Cost"]
+        priority "High"
+        attr target_date "2028-06-30"
+    }
+
+    goal goal_inventory_accuracy "Reach 98% Network Inventory Accuracy" {
+        description "Unify store, DC and in-transit stock in real time to cut stockouts and reduce markdowns"
+        owner "Chief Supply Chain Officer"
+        tags ["Supply Chain", "Inventory"]
+        priority "High"
+        attr target_date "2027-12-31"
+    }
+
+    goal goal_fulfilment_cost "Cut Cost per Order Fulfilled by 14%" {
+        description "Optimise carrier selection, warehouse slotting and returns disposition with AI and automation"
+        owner "Chief Supply Chain Officer"
+        tags ["Logistics", "Cost", "AI"]
+        priority "High"
+        attr target_date "2028-03-31"
+    }
+
+    goal goal_pci_zero_trust "Maintain PCI-DSS v4.0 Compliance Across All Stores" {
+        description "Shrink cardholder data scope with point-to-point encryption, tokenisation and segmented store networks"
+        owner "Chief Information Security Officer"
+        tags ["PCI-DSS", "Security", "Compliance"]
+        priority "Critical"
+        attr target_date "2027-06-30"
+    }
+
+    goal goal_margin_uplift "Improve Gross Margin by 180 Basis Points" {
+        description "Use dynamic pricing, smarter markdowns and demand forecasting to protect full-price sell-through"
+        owner "Chief Merchandising Officer"
+        tags ["Merchandising", "Margin", "AI"]
+        priority "High"
+        attr target_date "2028-06-30"
+    }
+
+    goal goal_personalisation "Double Active Loyalty Member Repeat Purchase Rate" {
+        description "Connect CDP profiles, email, mobile and store offers into one real-time customer record"
+        owner "Chief Marketing Officer"
+        tags ["Loyalty", "CDP", "Customer"]
+        priority "High"
+        attr target_date "2028-12-31"
+    }
+
+    kpi kpi_online_share "Digital Share of Total Sales" {
+        description "Percentage of gross merchandise value completed on web, mobile app or marketplace channels"
+        owner "Chief Digital Officer"
+        tags ["Ecommerce", "Growth"]
+        target_value 42.0
+        current_value 33.5
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_checkout_uptime "Peak Checkout Availability" {
+        description "Uptime of online checkout and in-store POS authorisation during peak trading days"
+        owner "Chief Information Officer"
+        tags ["Resilience", "Peak Season"]
+        target_value 99.99
+        current_value 99.91
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_inv_accuracy "Inventory Accuracy" {
+        description "Match rate between system-reported available-to-promise stock and physical cycle counts"
+        owner "Chief Supply Chain Officer"
+        tags ["Inventory", "Supply Chain"]
+        target_value 98.0
+        current_value 92.4
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_otif "On-Time In-Full (OTIF) Delivery" {
+        description "Share of customer and store replenishment orders delivered complete within the promised window"
+        owner "VP Logistics"
+        tags ["Logistics", "Fulfilment"]
+        target_value 96.0
+        current_value 90.8
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_cost_per_order "Fulfilment Cost per Order" {
+        description "Pick, pack, ship and returns handling cost per online order"
+        owner "VP Logistics"
+        tags ["Logistics", "Cost"]
+        target_value 6.2
+        current_value 7.45
+        unit "USD"
+        lower_is_better true
+        trend "Down"
+    }
+
+    kpi kpi_gross_margin "Gross Margin Percentage" {
+        description "Revenue minus cost of goods sold divided by revenue"
+        owner "Chief Merchandising Officer"
+        tags ["Margin", "Finance"]
+        target_value 41.5
+        current_value 39.7
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_conversion_rate "Digital Conversion Rate" {
+        description "Percentage of online sessions ending in a completed order"
+        owner "Chief Digital Officer"
+        tags ["Ecommerce", "CX"]
+        target_value 3.8
+        current_value 3.1
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_return_rate "Online Return Rate" {
+        description "Share of shipped e-commerce units returned within 30 days"
+        owner "VP Customer Experience"
+        tags ["Returns", "Cost"]
+        target_value 14.0
+        current_value 18.6
+        unit "%"
+        lower_is_better true
+        trend "Down"
+    }
+
+    kpi kpi_legacy_apps "Duplicate and Legacy Apps Remaining" {
+        description "Acquired or unsupported applications scheduled for retirement or consolidation"
+        owner "Chief Enterprise Architect"
+        tags ["Consolidation", "Tech Debt"]
+        target_value 12
+        current_value 34
+        unit "count"
+        lower_is_better true
+        trend "Down"
+    }
+
+    kpi kpi_pci_controls "PCI-DSS v4.0 Controls Passed" {
+        description "Percentage of applicable PCI-DSS v4.0 requirements verified compliant"
+        owner "Chief Information Security Officer"
+        tags ["PCI-DSS", "Security"]
+        target_value 100.0
+        current_value 91.2
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_loyalty_repeat "Loyalty Member 90-Day Repeat Rate" {
+        description "Share of active loyalty members placing a second order within 90 days"
+        owner "Chief Marketing Officer"
+        tags ["Loyalty", "CRM"]
+        target_value 48.0
+        current_value 36.4
+        unit "%"
+        trend "Up"
+    }
+
+    kpi kpi_forecast_error "Demand Forecast MAPE" {
+        description "Mean absolute percentage error of weekly SKU-location demand forecasts"
+        owner "VP Planning"
+        tags ["Planning", "AI"]
+        target_value 16.0
+        current_value 24.5
+        unit "%"
+        lower_is_better true
+        trend "Down"
+    }
+
+    kpi_online_share influences goal_omnichannel_growth "Tracks digital revenue share"
+    kpi_conversion_rate influences goal_omnichannel_growth "Conversion drives top-line sales"
+    kpi_checkout_uptime influences goal_peak_resilience "Direct measure of peak availability"
+    kpi_inv_accuracy influences goal_inventory_accuracy "Direct measure of stock accuracy"
+    kpi_otif influences goal_fulfilment_cost "Fewer split shipments reduce cost"
+    kpi_cost_per_order influences goal_fulfilment_cost "Direct measure of fulfilment cost"
+    kpi_return_rate influences goal_fulfilment_cost "Lower returns cut reverse logistics cost"
+    kpi_gross_margin influences goal_margin_uplift "Direct measure of margin"
+    kpi_forecast_error influences goal_margin_uplift "Better forecasts cut markdowns"
+    kpi_legacy_apps influences goal_app_consolidation "Direct measure of retirement progress"
+    kpi_pci_controls influences goal_pci_zero_trust "Direct measure of PCI readiness"
+    kpi_loyalty_repeat influences goal_personalisation "Direct measure of loyalty retention"
+    goal_app_consolidation influences goal_peak_resilience "Fewer legacy hops reduce peak outages"
+}
+
+metric hr_app_count "Total Applications" {
+    include app
+    measure count
+}
+
+metric hr_annual_spend "Total App Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric hr_retiring_spend "Decommissioning Spend" {
+    include app where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 1000000
+        critical >= 4000000
+    }
+}
+
+metric hr_invest_spend "Invest / Scale Spend" {
+    include app where time == "Invest"
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric hr_agent_count "AI Agents" {
+    include agent
+    measure count
+}
+
+metric hr_internet_facing_count "Internet-Facing Apps" {
+    include app where internet_facing == true
+    measure count
+}
+
+metric hr_open_threats "Open Threats" {
+    include threat where mitigation_status == "Open"
+    measure count
+    thresholds {
+        warn >= 4
+        critical >= 8
+    }
+}
+
+metric hr_critical_vulns "High/Critical CVEs" {
+    include vulnerability where cvss_score >= 7.0
+    measure count
+}

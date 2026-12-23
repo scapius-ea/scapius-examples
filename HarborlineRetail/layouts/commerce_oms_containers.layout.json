@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "viewId": "commerce_oms_containers",
+  "revision": "sha256:db22cb8cb49654a44633014703b6b296d3e2b7741541dcab457773ff7ea5e042",
+  "updatedAtUtc": "2026-12-23T03:06:34.552793Z",
+  "nodes": {
+    "data_orders": {
+      "x": 4475,
+      "y": 2765,
+      "width": 280,
+      "height": 190
+    },
+    "data_inventory_positions": {
+      "x": 4475,
+      "y": 2426,
+      "width": 280,
+      "height": 191
+    },
+    "data_clickstream": {
+      "x": 3188,
+      "y": 1277,
+      "width": 280,
+      "height": 190
+    },
+    "comp_na_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_web_na": {
+      "x": 589,
+      "y": 1033,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_web_eu": {
+      "x": 637,
+      "y": 295,
+      "width": 280,
+      "height": 198
+    },
+    "app_web_apac": {
+      "x": 24,
+      "y": 2005,
+      "width": 280,
+      "height": 198
+    },
+    "app_web_outlet": {
+      "x": 24,
+      "y": 1513,
+      "width": 280,
+      "height": 198
+    },
+    "app_web_legacy_monolith": {
+      "x": 24,
+      "y": 1267,
+      "width": 280,
+      "height": 198
+    },
+    "app_headless_cms": {
+      "x": 24,
+      "y": 1048,
+      "width": 280,
+      "height": 198
+    },
+    "app_search_algolia": {
+      "x": 24,
+      "y": 802,
+      "width": 280,
+      "height": 198
+    },
+    "app_ab_testing": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_cdn_edge": {
+      "x": 24,
+      "y": 1759,
+      "width": 280,
+      "height": 198
+    },
+    "app_mobile_ios": {
+      "x": 637,
+      "y": 787,
+      "width": 280,
+      "height": 198
+    },
+    "app_mobile_android": {
+      "x": 637,
+      "y": 541,
+      "width": 280,
+      "height": 198
+    },
+    "app_mobile_legacy_hybrid": {
+      "x": 24,
+      "y": 556,
+      "width": 280,
+      "height": 198
+    },
+    "app_marketplace_hub": {
+      "x": 637,
+      "y": 1309,
+      "width": 280,
+      "height": 198
+    },
+    "app_dropship_portal": {
+      "x": 24,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_b2b_portal": {
+      "x": 637,
+      "y": 1555,
+      "width": 280,
+      "height": 198
+    },
+    "system_omnichannel_commerce": {
+      "x": 55,
+      "y": 1184,
+      "width": 937,
+      "height": 2223,
+      "collapsed": false
+    },
+    "app_demand_planning": {
+      "x": 561,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_safety_stock": {
+      "x": 24,
+      "y": 556,
+      "width": 280,
+      "height": 198
+    },
+    "app_legacy_forecast": {
+      "x": 24,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_weather_feed": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "comp_atp_cache": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_dom_oms": {
+      "x": 561,
+      "y": 1135,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_inventory_hub": {
+      "x": 24,
+      "y": 1048,
+      "width": 280,
+      "height": 198
+    },
+    "app_order_promise": {
+      "x": 609,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_oms_legacy": {
+      "x": 24,
+      "y": 802,
+      "width": 280,
+      "height": 198
+    },
+    "system_planning_oms": {
+      "x": 3188,
+      "y": 1527,
+      "width": 909,
+      "height": 1379,
+      "collapsed": false
+    },
+    "comp_rate_limiter": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_api_gateway": {
+      "x": 24,
+      "y": 2278,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_kafka_mesh": {
+      "x": 72,
+      "y": 1294,
+      "width": 280,
+      "height": 198
+    },
+    "comp_dbt_transforms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_snowflake_dw": {
+      "x": 588,
+      "y": 1246,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_databricks_ml": {
+      "x": 48,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_bi_looker": {
+      "x": 48,
+      "y": 556,
+      "width": 280,
+      "height": 198
+    },
+    "app_bi_legacy_cognos": {
+      "x": 48,
+      "y": 1786,
+      "width": 280,
+      "height": 198
+    },
+    "app_mdm_hub": {
+      "x": 48,
+      "y": 1048,
+      "width": 280,
+      "height": 198
+    },
+    "app_data_catalog": {
+      "x": 48,
+      "y": 2032,
+      "width": 280,
+      "height": 198
+    },
+    "app_etl_legacy_informatica": {
+      "x": 48,
+      "y": 802,
+      "width": 280,
+      "height": 198
+    },
+    "comp_ai_guard": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_ai_gateway": {
+      "x": 1180,
+      "y": 1246,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_feature_store": {
+      "x": 48,
+      "y": 2554,
+      "width": 280,
+      "height": 198
+    },
+    "app_model_registry": {
+      "x": 48,
+      "y": 1540,
+      "width": 280,
+      "height": 198
+    },
+    "app_vector_db": {
+      "x": 48,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "system_data_ai_platform": {
+      "x": 1340,
+      "y": 128,
+      "width": 1524,
+      "height": 2772,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_web_eu-flows_to-app_api_gateway": {
+      "startPoint": {
+        "x": 1061,
+        "y": 1650,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1255,
+        "y": 2571,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1061,
+          "y": 1974,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1255,
+          "y": 1974,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ab_testing-flows_to-app_web_na": {
+      "startPoint": {
+        "x": 616,
+        "y": 1405,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 616,
+        "y": 2362,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_cdn_edge-flows_to-app_web_na": {
+      "startPoint": {
+        "x": 616,
+        "y": 3191,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 616,
+        "y": 2520,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_mobile_android-flows_to-app_api_gateway": {
+      "startPoint": {
+        "x": 1051,
+        "y": 1909,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1051,
+        "y": 2618,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_marketplace_hub-flows_to-app_dom_oms": {
+      "startPoint": {
+        "x": 1021,
+        "y": 2713,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3103,
+        "y": 2932,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1021,
+          "y": 3131,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3103,
+          "y": 3131,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_b2b_portal-flows_to-app_dom_oms": {
+      "startPoint": {
+        "x": 1011,
+        "y": 2972,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3113,
+        "y": 2979,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1011,
+          "y": 3196,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3113,
+          "y": 3196,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_order_promise-flows_to-app_web_na": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 1399,
+        "y": -187,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_api_gateway-flows_to-app_dom_oms": {
+      "startPoint": {
+        "x": 1708,
+        "y": 2640,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3729,
+        "y": 2906,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1708,
+          "y": 2931,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3729,
+          "y": 2931,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_kafka_mesh-writes-data_clickstream": {
+      "startPoint": {
+        "x": 1702,
+        "y": 1628,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2887,
+        "y": 1430,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1702,
+          "y": 1686,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2887,
+          "y": 1686,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 499,
+        "y": -256,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

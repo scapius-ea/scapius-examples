@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ot_site_hosting",
+  "revision": "sha256:1d3ed22730fed9f103a2d0a8105eb6255c38960cb810ee03c2add264081bc525",
+  "updatedAtUtc": "2026-12-23T05:40:27.481567Z",
+  "nodes": {
+    "inf_scada_hosts": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_pilbara_vmware": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_site_ot_network": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_pilbara_dc": {
+      "x": 40,
+      "y": 390,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "inf_stack_edge_nodes": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_private_lte": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_stack_edge_sites": {
+      "x": 848,
+      "y": 1701,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "agent_haul_optimiser": {
+      "x": 1626,
+      "y": 1647,
+      "width": 280,
+      "height": 211
+    },
+    "agent_safety_vision": {
+      "x": 1626,
+      "y": 1918,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_scada": {
+      "x": 51,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_modern_scada": {
+      "x": 768,
+      "y": 358,
+      "width": 280,
+      "height": 211
+    },
+    "comp_historian_collector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_aveva_historian": {
+      "x": 29,
+      "y": 582,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_dcs_honeywell": {
+      "x": 29,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_plant_control": {
+      "x": 1626,
+      "y": 40,
+      "width": 1068,
+      "height": 872,
+      "collapsed": false
+    },
+    "app_legacy_dispatch": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_autonomous_haulage": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 1626,
+      "y": 2228,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "comp_opc_ua_connector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_mqtt_broker": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_edge_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "system_data_ai": {
+      "x": 1626,
+      "y": 991,
+      "width": 368,
+      "height": 588,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_pilbara_vmware-hosts-app_legacy_dispatch": {
+      "startPoint": {
+        "x": 403,
+        "y": 1112,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1541,
+        "y": 2398,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 403,
+          "y": 2398,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1219,
+          "y": 2398,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1219,
+          "y": 2330,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1541,
+          "y": 2330,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_stack_edge_nodes-hosts-app_modern_scada": {
+      "startPoint": {
+        "x": 1199,
+        "y": 1800,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2356,
+        "y": 539,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1199,
+          "y": 971,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1551,
+          "y": 971,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1551,
+          "y": 906,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2356,
+          "y": 906,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_stack_edge_nodes-hosts-app_autonomous_haulage": {
+      "startPoint": {
+        "x": 1209,
+        "y": 1941,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1209,
+        "y": 2622,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

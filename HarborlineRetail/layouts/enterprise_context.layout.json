@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "viewId": "enterprise_context",
+  "revision": "sha256:5b9af000ef6469102d85362833553679933a76e7e58120a1ba313eae70e25397",
+  "updatedAtUtc": "2026-12-23T02:26:44.121661Z",
+  "nodes": {
+    "cap_data_platform": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_data_ai": {
+      "x": 760,
+      "y": 1965,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "act_shopper": {
+      "x": 760,
+      "y": 1038,
+      "width": 280,
+      "height": 186
+    },
+    "act_store_associate": {
+      "x": 760,
+      "y": 516,
+      "width": 280,
+      "height": 186
+    },
+    "act_warehouse_worker": {
+      "x": 760,
+      "y": 1534,
+      "width": 280,
+      "height": 186
+    },
+    "act_supplier": {
+      "x": 760,
+      "y": 2851,
+      "width": 280,
+      "height": 186
+    },
+    "act_payment_network": {
+      "x": 760,
+      "y": 3223,
+      "width": 280,
+      "height": 186
+    },
+    "act_data_engineer": {
+      "x": 760,
+      "y": 2355,
+      "width": 280,
+      "height": 186
+    },
+    "proc_order_routing": {
+      "x": 760,
+      "y": 130,
+      "width": 280,
+      "height": 186
+    },
+    "comp_pci_vault": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "system_payments_finance": {
+      "x": 40,
+      "y": 3133,
+      "width": 368,
+      "height": 318,
+      "collapsed": false
+    },
+    "app_edi_b2b_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_procurement_hr": {
+      "x": 88,
+      "y": 2774,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_na_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_web_na": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_mobile_ios": {
+      "x": 72,
+      "y": 350,
+      "width": 280,
+      "height": 211
+    },
+    "system_omnichannel_commerce": {
+      "x": 40,
+      "y": 812,
+      "width": 372,
+      "height": 581,
+      "collapsed": false
+    },
+    "comp_pos_offline": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_pos_core": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "system_store_operations": {
+      "x": 40,
+      "y": 426,
+      "width": 368,
+      "height": 318,
+      "collapsed": false
+    },
+    "comp_atp_cache": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_dom_oms": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "system_planning_oms": {
+      "x": 40,
+      "y": 40,
+      "width": 368,
+      "height": 318,
+      "collapsed": false
+    },
+    "app_wms_na": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_wms_logistics": {
+      "x": 88,
+      "y": 1457,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_rate_limiter": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_api_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "comp_dbt_transforms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_snowflake_dw": {
+      "x": 24,
+      "y": 350,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "comp_ai_guard": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 636,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "system_data_ai_platform": {
+      "x": 40,
+      "y": 1816,
+      "width": 368,
+      "height": 890,
+      "collapsed": false
+    },
+    "note_scale": {
+      "x": 422,
+      "y": 104,
+      "width": 340,
+      "height": 196
+    }
+  },
+  "edges": {}
+}

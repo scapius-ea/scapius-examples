@@ -1,0 +1,231 @@
+layer "Application Architecture" {
+
+    agent agent_triage_assistant "ED Triage Assistant" {
+        description "Summarises arrival complaints, recent visits and vitals to suggest emergency acuity level for nurse confirmation"
+        owner "Emergency Medicine Director"
+        tags ["AI-Agent", "LLM", "Emergency", "PHI"]
+        model "gpt-4o"
+        version "1.2"
+        time "Invest"
+        cost { amount 210000 unit year }
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        ai_governance {
+            autonomy_level "Assisted"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_emergency_triage "Supports acuity scoring"
+            this realizes proc_ed_triage "Drafts triage summary"
+            this realizes stage_arrival_triage "Speeds ED arrival check"
+            this serves act_nurse "Acuity suggestion card"
+            this reads data_patient_demographics "Identity and arrival reason"
+            this reads data_ehr_records "Recent visit history"
+            this flows_to app_cloud_ehr "Writes draft triage summary"
+        }
+    }
+
+    agent agent_clinical_scribe "Ambient Clinical Scribe" {
+        description "Transcribes consented consultations and drafts SOAP notes and orders inside the EHR for physician review"
+        owner "Chief Medical Information Officer"
+        tags ["AI-Agent", "LLM", "Documentation", "PHI"]
+        model "gpt-4o"
+        version "2.0"
+        time "Invest"
+        cost { amount 440000 unit year }
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_ehr_charting "Drafts structured notes"
+            this realizes proc_clinical_doc "Reduces charting effort"
+            this realizes stage_diagnose_order "Captures encounter findings"
+            this serves act_physician "SOAP note drafts"
+            this reads data_ehr_records "Patient problem list context"
+            this writes data_ehr_records "Saves unsigned draft notes"
+            this flows_to app_cloud_ehr "Populates draft note editor"
+        }
+    }
+
+    agent agent_radiology_vision "Radiology Anomaly Screener" {
+        description "Screens incoming chest X-rays and head CTs for urgent findings and moves flagged studies up the worklist"
+        owner "Chief Radiologist"
+        tags ["AI-Agent", "Computer Vision", "Radiology", "SaMD"]
+        model "custom-med-vision-v3"
+        version "3.1"
+        time "Invest"
+        cost { amount 320000 unit year }
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure ML GPU Pool"
+
+        relationships {
+            this realizes cap_radiology_imaging "Prioritises urgent scans"
+            this realizes proc_imaging_workflow "Pre-screens studies"
+            this realizes stage_analyse_screen "Flags acute findings"
+            this serves act_radiologist "Priority worklist flags"
+            this reads data_imaging_studies "DICOM study pixels"
+            this flows_to app_cloud_pacs "Writes worklist priority tag"
+        }
+    }
+
+    agent agent_sepsis_monitor "Sepsis Early Warning Agent" {
+        description "Scores continuous bedside vitals and lab trends every five minutes to raise early sepsis alerts for ward teams"
+        owner "Chief Nursing Officer"
+        tags ["AI-Agent", "ML", "Life Safety", "IoMT"]
+        model "custom-xgboost-sepsis"
+        version "2.4"
+        time "Invest"
+        cost { amount 260000 unit year }
+        security { confidentiality "High" integrity "Critical" availability "Critical" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure Databricks Model Serving"
+
+        relationships {
+            this realizes cap_bedside_monitoring "Continuous sepsis scoring"
+            this realizes proc_sepsis_response "Raises ward early warning alert"
+            this realizes stage_treat_monitor "Monitors deterioration"
+            this serves act_nurse "Alert with contributing vitals"
+            this reads data_vitals_stream "Live inpatient vitals"
+            this reads data_lab_results "Lactate and WBC trends"
+            this flows_to app_cloud_ehr "Sends alert to ward board"
+        }
+    }
+
+    agent agent_pharmacy_interaction "Medication Safety Assistant" {
+        description "Checks complex prescriptions against renal function, allergies and current medications before dispensing"
+        owner "Director of Pharmacy"
+        tags ["AI-Agent", "LLM", "Pharmacy", "Safety"]
+        model "gpt-4o"
+        version "1.0"
+        time "Invest"
+        cost { amount 150000 unit year }
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        ai_governance {
+            autonomy_level "Assisted"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_medication_mgmt "Flags interaction risks"
+            this realizes proc_medication_order "Assists pharmacist review"
+            this serves act_pharmacist "Interaction rationale card"
+            this reads data_medication_orders "Active prescriptions"
+            this reads data_lab_results "Renal and hepatic labs"
+            this flows_to app_pharmacy_system "Posts review note"
+        }
+    }
+
+    agent agent_medical_coding "ICD-10 Medical Coding Agent" {
+        description "Reads signed discharge notes and proposes ICD-10 and DRG codes with passage citations for coder approval"
+        owner "Health Information Management Lead"
+        tags ["AI-Agent", "LLM", "Coding", "Revenue Cycle"]
+        model "gpt-4o"
+        version "1.4"
+        time "Invest"
+        cost { amount 185000 unit year }
+        security { confidentiality "Critical" integrity "High" availability "Medium" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_medical_coding "Drafts encounter codes"
+            this realizes proc_medical_coding "Accelerates coding"
+            this realizes stage_code_charge "Proposes ICD-10 and DRG codes"
+            this serves act_medical_coder "Cited code suggestions"
+            this reads data_ehr_records "Signed clinical notes"
+            this flows_to app_cac_coding "Publishes drafted ICD-10 codes to coder workbench"
+            this flows_to app_clearinghouse "Sends approved code sets"
+        }
+    }
+
+    agent agent_prior_auth "Autonomous Prior Auth Agent" {
+        description "Assembles payer policy criteria, submits routine EDI 278 requests and polls status without manual touch"
+        owner "Revenue Cycle Director"
+        tags ["AI-Agent", "Autonomous", "Revenue Cycle"]
+        model "gpt-4o-mini"
+        version "1.3"
+        time "Invest"
+        cost { amount 160000 unit year }
+        security { confidentiality "Critical" integrity "High" availability "Medium" }
+        ai_governance {
+            autonomy_level "Autonomous"
+            human_in_loop false
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_prior_auth "Automates routine prior auth"
+            this realizes proc_prior_auth "Submits EDI 278 requests"
+            this realizes stage_eligibility_auth "Completes upfront clearance"
+            this serves act_billing_specialist "Escalates denials only"
+            this reads data_claims_records "Eligibility and auth rules"
+            this writes data_claims_records "Updates authorisation status"
+            this flows_to app_clearinghouse "Submits electronic requests"
+        }
+    }
+
+    agent agent_appointment_scheduler "Patient Scheduling Agent" {
+        description "Handles routine appointment bookings, rescheduling and SMS reminders across twenty-two outpatient clinics"
+        owner "Patient Access Manager"
+        tags ["AI-Agent", "Autonomous", "Patient Access"]
+        model "gpt-4o-mini"
+        version "1.5"
+        time "Invest"
+        cost { amount 125000 unit year }
+        security { confidentiality "High" integrity "High" availability "High" }
+        ai_governance {
+            autonomy_level "Autonomous"
+            human_in_loop false
+        }
+        attr inference_endpoint "Azure OpenAI Private Endpoint"
+
+        relationships {
+            this realizes cap_scheduling_intake "Self-service scheduling"
+            this realizes proc_appointment_booking "Automates booking changes"
+            this realizes stage_discharge_followup "Books follow-up slots"
+            this serves act_patient "Chat and SMS scheduling"
+            this reads data_patient_demographics "Contact preferences"
+            this flows_to app_patient_portal "Syncs confirmed slots"
+        }
+    }
+
+    agent agent_deid_pipeline "PHI De-Identification QA Agent" {
+        description "Scans research extracts for leftover names, dates, free-text identifiers and re-identification risk before release"
+        owner "Clinical Research Director"
+        tags ["AI-Agent", "Autonomous", "Privacy", "Research"]
+        model "custom-phi-ner"
+        version "1.8"
+        time "Invest"
+        cost { amount 95000 unit year }
+        security { confidentiality "Critical" integrity "Critical" availability "Medium" }
+        ai_governance {
+            autonomy_level "Autonomous"
+            human_in_loop false
+        }
+        attr inference_endpoint "Azure Databricks Jobs"
+
+        relationships {
+            this realizes cap_deid_research "Validates de-identification"
+            this realizes proc_research_deid "Automated QA gate"
+            this reads data_ehr_records "Scans candidate extracts"
+            this writes data_research_cohort "Approves clean research tables"
+            this flows_to app_clinical_lakehouse "Publishes release verdict"
+        }
+    }
+}

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "viewId": "clinical_fhir_integration",
+  "revision": "sha256:7d4c951ecd653fcf0f4abdbdc319e9c21e6858c7bd8a76d08768a0627f4089d2",
+  "updatedAtUtc": "2026-12-23T05:47:31.162497Z",
+  "nodes": {
+    "agent_clinical_scribe": {
+      "x": 724,
+      "y": 487,
+      "width": 280,
+      "height": 184
+    },
+    "agent_radiology_vision": {
+      "x": 1422,
+      "y": 128,
+      "width": 280,
+      "height": 184
+    },
+    "agent_sepsis_monitor": {
+      "x": 724,
+      "y": 731,
+      "width": 280,
+      "height": 184
+    },
+    "app_cloud_ehr": {
+      "x": 1422,
+      "y": 660,
+      "width": 280,
+      "height": 198
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 40,
+      "y": 1008,
+      "width": 280,
+      "height": 198
+    },
+    "app_pharmacy_system": {
+      "x": 2127,
+      "y": 379,
+      "width": 280,
+      "height": 198
+    },
+    "app_iomt_telemetry": {
+      "x": 4347,
+      "y": 332,
+      "width": 280,
+      "height": 198
+    },
+    "app_patient_portal": {
+      "x": 2124,
+      "y": 983,
+      "width": 280,
+      "height": 198
+    },
+    "app_patient_mobile": {
+      "x": 2127,
+      "y": 725,
+      "width": 280,
+      "height": 198
+    },
+    "app_cloud_pacs": {
+      "x": 2124,
+      "y": 121,
+      "width": 280,
+      "height": 198
+    },
+    "app_lis": {
+      "x": 40,
+      "y": 388,
+      "width": 280,
+      "height": 198
+    },
+    "app_fhir_gateway": {
+      "x": 2888,
+      "y": 358,
+      "width": 280,
+      "height": 198
+    },
+    "app_legacy_hl7_broker": {
+      "x": 724,
+      "y": 975,
+      "width": 280,
+      "height": 198
+    },
+    "app_clinical_lakehouse": {
+      "x": 5087,
+      "y": 294,
+      "width": 280,
+      "height": 198
+    },
+    "app_ai_gateway": {
+      "x": 5869,
+      "y": 294,
+      "width": 280,
+      "height": 198
+    },
+    "app_clearinghouse": {
+      "x": 3628,
+      "y": 590,
+      "width": 280,
+      "height": 198
+    },
+    "app_s4hana_finance": {
+      "x": 4347,
+      "y": 590,
+      "width": 280,
+      "height": 198
+    }
+  },
+  "edges": {
+    "app_cloud_ehr-flows_to-app_fhir_gateway": {
+      "startPoint": {
+        "x": 1712,
+        "y": 758,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2818,
+        "y": 493,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1712,
+          "y": 670,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2818,
+          "y": 670,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_patient_portal-flows_to-app_fhir_gateway": {
+      "startPoint": {
+        "x": 2838,
+        "y": 1135,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2838,
+        "y": 553,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_lis-flows_to-app_fhir_gateway": {
+      "startPoint": {
+        "x": 330,
+        "y": 474,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2818,
+        "y": 403,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 330,
+          "y": 67,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2818,
+          "y": 67,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_lis-flows_to-app_legacy_hl7_broker": {
+      "startPoint": {
+        "x": 330,
+        "y": 544,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 644,
+        "y": 1091,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 330,
+          "y": 946,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 644,
+          "y": 946,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_fhir_gateway-flows_to-app_clinical_lakehouse": {
+      "startPoint": {
+        "x": 3178,
+        "y": 443,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 5007,
+        "y": 361,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 3178,
+          "y": 322,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 5007,
+          "y": 322,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

@@ -1,0 +1,595 @@
+layer "Application Architecture" {
+
+    system system_customer_loyalty "Customer, Loyalty and CX Platform" {
+        description "CDP, loyalty points, messaging, personalisation and support"
+        owner "Chief Marketing Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_cdp_core "Customer Data Platform (CDP)" {
+            description "Unified real-time identity graph across web, app, email and stores"
+            owner "VP Loyalty"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 1450000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_cdp_loyalty "Supports cdp loyalty"
+                this writes data_customer_profiles "Maintains golden profile"
+                this reads data_clickstream "Ingests browse events"
+            }
+        }
+
+        app app_loyalty_ledger "Loyalty Points Ledger" {
+            description "Tracks earn, burn, tier status and partner point transfers"
+            owner "VP Loyalty"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 920000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_cdp_loyalty "Supports cdp loyalty"
+                this serves act_loyalty_member "Points balance and rewards"
+                this writes data_loyalty_ledger "Persists point events"
+            }
+        }
+
+        app app_loyalty_legacy "Legacy Stamp-Card Loyalty DB" {
+            description "Regional SQL database scheduled for shutdown after migration"
+            owner "VP Loyalty"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 320000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-03-31"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_cdp_loyalty "Supports cdp loyalty"
+                this migrates_to app_loyalty_ledger "Migrates balances"
+            }
+        }
+
+        app app_referral_engine "Refer-a-Friend Program" {
+            description "Tracks customer referral links and reward credits"
+            owner "VP Loyalty"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 150000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_cdp_loyalty "Supports cdp loyalty"
+            }
+        }
+
+        app app_email_esp "Omnichannel Messaging (Braze)" {
+            description "Email, SMS, push and in-app triggered journeys"
+            owner "VP Marketing Tech"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 880000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketing_automation "Supports marketing automation"
+                this serves proc_campaign_execution "Sends campaigns"
+                this reads data_customer_profiles "Segments audiences"
+            }
+        }
+
+        app app_recommendations "Personalisation and Recs Engine" {
+            description "Real-time product recommendations across web, app and email"
+            owner "VP Marketing Tech"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 760000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketing_automation "Supports marketing automation"
+                this flows_to app_web_na "Serves carousel recs"
+            }
+        }
+
+        app app_retail_media "Retail Media Ad Server" {
+            description "Sponsored product placements and supplier ad reporting"
+            owner "VP Marketing Tech"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 690000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketing_automation "Supports marketing automation"
+                this serves act_supplier "Manages ad campaigns"
+            }
+        }
+
+        app app_cdp_legacy_email "Legacy Batch Email Tool" {
+            description "Older SMTP campaign server still used by one regional brand"
+            owner "VP Marketing Tech"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 210000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-02-28"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_marketing_automation "Supports marketing automation"
+                this migrates_to app_email_esp "Moves lists to Braze"
+            }
+        }
+
+        app app_zendesk_cx "Customer Service Workbench" {
+            description "Omnichannel tickets, order lookup, refunds and SLA tracking"
+            owner "VP Customer Experience"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 940000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_customer_service "Supports customer service"
+                this serves act_support_agent "Handles shopper tickets"
+                this serves proc_customer_support "Ticket workflow"
+            }
+        }
+
+        app app_ccaas_voice "Cloud Contact Centre Telephony" {
+            description "IVR, call routing, recording and speech analytics"
+            owner "VP Customer Experience"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 720000 unit year }
+            score { business_value 3.4 tech_fit 6.2 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_customer_service "Supports customer service"
+                this flows_to app_zendesk_cx "Screen-pops shopper profile"
+            }
+        }
+
+        app app_reviews_ugc "Ratings, Reviews and UGC" {
+            description "Collects verified buyer reviews, Q&A and customer photos"
+            owner "VP Customer Experience"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 340000 unit year }
+            score { business_value 3.6 tech_fit 6.4 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_customer_service "Supports customer service"
+            }
+        }
+
+    }
+
+    system system_merchandising_core "Merchandising and Pricing Platform" {
+        description "PIM, DAM, PLM, assortment, pricing, promos and markdowns"
+        owner "Chief Merchandising Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_pim_core "Product Information Management (PIM)" {
+            description "Golden SKU master, taxonomy, copy and digital enrichment"
+            owner "VP Product Data"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 1120000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pim_plm "Supports pim plm"
+                this writes data_product_catalog "Publishes SKU master"
+                this flows_to app_search_algolia "Feeds catalog"
+            }
+        }
+
+        app app_dam_assets "Digital Asset Management (DAM)" {
+            description "High-resolution photography, video and brand assets"
+            owner "VP Product Data"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 460000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pim_plm "Supports pim plm"
+                this flows_to app_pim_core "Links product imagery"
+            }
+        }
+
+        app app_plm_private_label "Private-Label PLM" {
+            description "Tech packs, sizing, supplier samples and product compliance"
+            owner "VP Product Data"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 780000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pim_plm "Supports pim plm"
+                this serves act_merchandiser "Manages private-label lines"
+            }
+        }
+
+        app app_legacy_sku_as400 "Legacy Item Master (AS/400)" {
+            description "1999 RPG item master still feeding two regional DCs"
+            owner "VP Product Data"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 590000 unit year }
+            score { business_value 2.0 tech_fit 1.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-05-15"
+            }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pim_plm "Supports pim plm"
+                this migrates_to app_pim_core "Retires after DC cutover"
+            }
+        }
+
+        app app_assortment_plan "Assortment Planning Workbench" {
+            description "Seasonal range width, depth and financial open-to-buy"
+            owner "VP Planning"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 890000 unit year }
+            score { business_value 6.4 tech_fit 2.8 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_assortment_allocation "Supports assortment allocation"
+                this serves act_merchandiser "Builds seasonal ranges"
+            }
+        }
+
+        app app_planogram_space "Space and Planogram Tool" {
+            description "Store fixture layouts and shelf-facing optimisation"
+            owner "VP Planning"
+            tags ["Tolerate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 520000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_assortment_allocation "Supports assortment allocation"
+            }
+        }
+
+        app app_allocation_engine "Store Allocation Engine" {
+            description "Initial stock push and size-curve allocation to 340 stores"
+            owner "VP Planning"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 640000 unit year }
+            score { business_value 6.8 tech_fit 3.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_assortment_allocation "Supports assortment allocation"
+                this flows_to app_dom_oms "Updates store allocations"
+            }
+        }
+
+        app app_pricing_engine "Central Pricing Engine" {
+            description "Rules and elasticity-based pricing across channels and zones"
+            owner "VP Pricing"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1050000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+                this serves proc_pricing_markdown "Publishes prices"
+                this writes data_pricing_rules "Maintains price book"
+            }
+        }
+
+        app app_promo_engine "Promotion and Coupon Engine" {
+            description "Stackable promos, bundle rules, BOGO and single-use coupons"
+            owner "VP Pricing"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 780000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+                this flows_to app_pos_core "Distributes promo rules"
+                this flows_to app_web_na "Applies online promos"
+            }
+        }
+
+        app app_markdown_opt "Markdown Optimisation Suite" {
+            description "End-of-season clearance price curves by store cluster"
+            owner "VP Pricing"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 610000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+                this reads data_inventory_positions "Targets aging stock"
+            }
+        }
+
+        app app_competitor_scraper "Competitor Price Intelligence" {
+            description "Automated tracking of competitor online pricing and promos"
+            owner "VP Pricing"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 290000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+                this flows_to app_pricing_engine "Feeds price index"
+            }
+        }
+
+        app app_legacy_promo_excel "Legacy Promo Spreadsheet Macro" {
+            description "Shared Excel-based promo tracker scheduled for retirement"
+            owner "VP Pricing"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 110000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-02-28"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+                this migrates_to app_promo_engine "Retires after peak"
+            }
+        }
+
+        app app_rebate_tracker "Supplier Promo Rebate Tracker" {
+            description "Calculates vendor-funded promotion reimbursements"
+            owner "VP Pricing"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 240000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_pricing_promotions "Supports pricing promotions"
+            }
+        }
+
+    }
+}

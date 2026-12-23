@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "viewId": "phi_data_lineage",
+  "revision": "sha256:9046bfba2f991546fc12193fb1d9b381af3b905af4df67f5fa23e7e5826e7533",
+  "updatedAtUtc": "2026-12-23T01:55:20.73921Z",
+  "nodes": {
+    "data_ehr_records": {
+      "x": 2324,
+      "y": 401,
+      "width": 280,
+      "height": 211
+    },
+    "data_patient_demographics": {
+      "x": 838,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "data_imaging_studies": {
+      "x": 2324,
+      "y": 1944,
+      "width": 280,
+      "height": 211
+    },
+    "data_lab_results": {
+      "x": 2324,
+      "y": 1650,
+      "width": 280,
+      "height": 211
+    },
+    "data_medication_orders": {
+      "x": 838,
+      "y": 487,
+      "width": 280,
+      "height": 211
+    },
+    "data_vitals_stream": {
+      "x": 2324,
+      "y": 740,
+      "width": 280,
+      "height": 211
+    },
+    "data_research_cohort": {
+      "x": 2324,
+      "y": 1073,
+      "width": 280,
+      "height": 211
+    },
+    "data_ai_audit_logs": {
+      "x": 2324,
+      "y": 1379,
+      "width": 280,
+      "height": 211
+    },
+    "agent_deid_pipeline": {
+      "x": 88,
+      "y": 1094,
+      "width": 280,
+      "height": 211
+    },
+    "app_cloud_ehr": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_pharmacy_system": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_iomt_telemetry": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 40,
+      "y": 41,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_cloud_pacs": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_lis": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_diagnostics": {
+      "x": 1538,
+      "y": 1621,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "app_clinical_lakehouse": {
+      "x": 24,
+      "y": 142,
+      "width": 280,
+      "height": 211
+    },
+    "app_ai_gateway": {
+      "x": 724,
+      "y": 97,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_interop": {
+      "x": 838,
+      "y": 1049,
+      "width": 1024,
+      "height": 373,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "agent_deid_pipeline-writes-data_research_cohort": {
+      "startPoint": {
+        "x": 383,
+        "y": 1253,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2244,
+        "y": 1214,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 1496,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1891,
+          "y": 1496,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1891,
+          "y": 1354,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2244,
+          "y": 1354,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_cloud_ehr-writes-data_ehr_records": {
+      "startPoint": {
+        "x": 383,
+        "y": 175,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2254,
+        "y": 444,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 67,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2254,
+          "y": 67,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_pharmacy_system-reads-data_ehr_records": {
+      "startPoint": {
+        "x": 383,
+        "y": 434,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2244,
+        "y": 486,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 399,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2244,
+          "y": 399,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_clinical_lakehouse-writes-data_research_cohort": {
+      "startPoint": {
+        "x": 1172,
+        "y": 1297,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2244,
+        "y": 1143,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1172,
+          "y": 1135,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1901,
+          "y": 1135,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1901,
+          "y": 1060,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2244,
+          "y": 1060,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 341,
+        "y": -75,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

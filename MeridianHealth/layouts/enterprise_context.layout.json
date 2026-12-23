@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "viewId": "enterprise_context",
+  "revision": "sha256:60ebd678bdf059e2039bce1ec1805f6f3934987826a4d0cebc3962c34cfff3b8",
+  "updatedAtUtc": "2026-12-23T01:54:37.253069Z",
+  "nodes": {
+    "act_patient": {
+      "x": 1425,
+      "y": 1119,
+      "width": 280,
+      "height": 211
+    },
+    "act_physician": {
+      "x": 1425,
+      "y": 1390,
+      "width": 280,
+      "height": 211
+    },
+    "act_nurse": {
+      "x": 1425,
+      "y": 1753,
+      "width": 280,
+      "height": 211
+    },
+    "act_radiologist": {
+      "x": 1425,
+      "y": 848,
+      "width": 280,
+      "height": 211
+    },
+    "act_billing_specialist": {
+      "x": 1425,
+      "y": 2183,
+      "width": 280,
+      "height": 211
+    },
+    "act_data_scientist": {
+      "x": 1425,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 617,
+      "y": 296,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 24,
+      "y": 215,
+      "width": 280,
+      "height": 211
+    },
+    "comp_iomt_broker": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_iomt_telemetry": {
+      "x": 617,
+      "y": 618,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_patient_portal": {
+      "x": 665,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 40,
+      "y": 1143,
+      "width": 965,
+      "height": 908,
+      "collapsed": false
+    },
+    "app_cloud_pacs": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_diagnostics": {
+      "x": 681,
+      "y": 784,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_clinical_lakehouse": {
+      "x": 24,
+      "y": 386,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 633,
+      "y": 40,
+      "width": 368,
+      "height": 676,
+      "collapsed": false
+    },
+    "app_clearinghouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_revenue_cycle": {
+      "x": 681,
+      "y": 2119,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "note_care": {
+      "x": 1015,
+      "y": 1439,
+      "width": 340,
+      "height": 156
+    }
+  },
+  "edges": {
+    "app_ehr_legacy_onprem-serves-act_physician": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -524,
+        "y": -13,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

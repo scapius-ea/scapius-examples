@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "viewId": "commercial_recon_chain",
+  "revision": "sha256:9450effdd63dd92e36c02660774cbcc2c78825e046a19f4655367ff3cbe7bb20",
+  "updatedAtUtc": "2026-12-23T06:28:05.087285Z",
+  "nodes": {
+    "data_sales_contracts": {
+      "x": 1513,
+      "y": 40,
+      "width": 280,
+      "height": 191
+    },
+    "data_financial_ledger": {
+      "x": 2113,
+      "y": 477,
+      "width": 280,
+      "height": 191
+    },
+    "app_sap_ecc": {
+      "x": 1513,
+      "y": 311,
+      "width": 280,
+      "height": 198
+    },
+    "app_s4hana": {
+      "x": 1513,
+      "y": 582,
+      "width": 280,
+      "height": 198
+    },
+    "app_sales_workbook": {
+      "x": 808,
+      "y": 163,
+      "width": 280,
+      "height": 198
+    },
+    "app_rail_port_scheduler": {
+      "x": 40,
+      "y": 40,
+      "width": 280,
+      "height": 198
+    },
+    "note_excel": {
+      "x": 434.00569981000626,
+      "y": 268.5,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "app_sales_workbook-writes-data_sales_contracts": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 27,
+        "y": 56,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_rail_port_scheduler-reads-data_sales_contracts": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -580,
+        "y": 0,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

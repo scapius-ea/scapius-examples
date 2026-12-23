@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "viewId": "pci_pii_data_flow",
+  "revision": "sha256:3656dc3aff6e1154bd412f591ac8731eb7bcf2bd6be9140d151337e846fd4049",
+  "updatedAtUtc": "2026-12-23T02:26:16.693962Z",
+  "nodes": {
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_fraud_scoring": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_payments_finance": {
+      "x": 40,
+      "y": 2253,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "data_customer_profiles": {
+      "x": 742,
+      "y": 578,
+      "width": 280,
+      "height": 211
+    },
+    "data_loyalty_ledger": {
+      "x": 742,
+      "y": 104,
+      "width": 280,
+      "height": 211
+    },
+    "data_payment_tokens": {
+      "x": 742,
+      "y": 2576,
+      "width": 280,
+      "height": 211
+    },
+    "data_orders": {
+      "x": 742,
+      "y": 2138,
+      "width": 280,
+      "height": 211
+    },
+    "data_clickstream": {
+      "x": 742,
+      "y": 1183,
+      "width": 280,
+      "height": 211
+    },
+    "data_ai_logs": {
+      "x": 742,
+      "y": 1599,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdp_core": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_loyalty_ledger": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_email_esp": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_customer_loyalty": {
+      "x": 40,
+      "y": 40,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_clienteling": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_store_operations": {
+      "x": 40,
+      "y": 917,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_dom_oms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_planning_oms": {
+      "x": 40,
+      "y": 1894,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_kafka_mesh": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai_platform": {
+      "x": 40,
+      "y": 1276,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    }
+  },
+  "edges": {}
+}

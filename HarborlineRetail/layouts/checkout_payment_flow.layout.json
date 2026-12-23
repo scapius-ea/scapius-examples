@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "viewId": "checkout_payment_flow",
+  "revision": "sha256:f43d518a3282804610ad8b186d95c8fe5b1c783af7f9423c2c57ef84500226b3",
+  "updatedAtUtc": "2026-12-23T06:14:31.887321Z",
+  "nodes": {
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 310,
+      "width": 280,
+      "height": 198
+    },
+    "app_fraud_scoring": {
+      "x": 24,
+      "y": 556,
+      "width": 280,
+      "height": 198
+    },
+    "app_sap_s4hana": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_payments_finance": {
+      "x": 698,
+      "y": 40,
+      "width": 324,
+      "height": 774,
+      "collapsed": false
+    },
+    "data_payment_tokens": {
+      "x": 1400,
+      "y": 354,
+      "width": 280,
+      "height": 190
+    },
+    "data_orders": {
+      "x": 1400,
+      "y": 773,
+      "width": 280,
+      "height": 190
+    },
+    "data_financial_ledger": {
+      "x": 1400,
+      "y": 103,
+      "width": 280,
+      "height": 191
+    },
+    "app_web_na": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_omnichannel_commerce": {
+      "x": 40,
+      "y": 113,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "app_pos_core": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_store_operations": {
+      "x": 40,
+      "y": 459,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    },
+    "app_dom_oms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "system_planning_oms": {
+      "x": 698,
+      "y": 878,
+      "width": 324,
+      "height": 282,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_payment_gateway-flows_to-app_fraud_scoring": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 37,
+        "y": 14,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_payment_gateway-flows_to-app_sap_s4hana": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 1,
+        "y": 28,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+layer "Technology Architecture" {
+
+    environment env_aws_prod "AWS Multi-Region Production" {
+        description "Primary cloud hosting storefronts, API gateway, OMS, payment orchestration and mobile BFFs"
+        owner "VP Infrastructure"
+        provider "AWS"
+        region "us-east-1"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_aws_eks_commerce "AWS EKS Commerce Cluster" {
+            provider "AWS"
+            time "Invest"
+            internet_facing true
+            cost { amount 2400000 unit year }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            relationships {
+                this hosts app_web_na "Hosted runtime"
+                this hosts app_web_eu "Hosted runtime"
+                this hosts app_web_apac "Hosted runtime"
+                this hosts app_web_outlet "Hosted runtime"
+                this hosts app_cdn_edge "Hosted runtime"
+                this hosts app_mobile_ios "Hosted runtime"
+                this hosts app_mobile_android "Hosted runtime"
+                this hosts app_b2b_portal "Hosted runtime"
+                this hosts app_mobile_pos "Hosted runtime"
+                this hosts app_bopis_app "Hosted runtime"
+                this hosts app_api_gateway "Hosted runtime"
+                this hosts app_kafka_mesh "Hosted runtime"
+            }
+        }
+
+        infrastructure inf_aws_eks_supply "AWS EKS OMS and Payments Cluster" {
+            provider "AWS"
+            time "Invest"
+            internet_facing false
+            cost { amount 1950000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            relationships {
+                this hosts app_dom_oms "Hosted runtime"
+                this hosts app_inventory_hub "Hosted runtime"
+                this hosts app_order_promise "Hosted runtime"
+                this hosts app_wms_na "Hosted runtime"
+                this hosts app_parcel_gateway "Hosted runtime"
+                this hosts app_payment_gateway "Hosted runtime"
+                this hosts app_fraud_scoring "Hosted runtime"
+                this hosts app_gift_card_ledger "Hosted runtime"
+                this hosts app_edi_b2b_gateway "Hosted runtime"
+                this hosts app_loyalty_ledger "Hosted runtime"
+                this hosts app_recommendations "Hosted runtime"
+                this hosts app_pricing_engine "Hosted runtime"
+                this hosts app_promo_engine "Hosted runtime"
+                this hosts app_mdm_hub "Hosted runtime"
+            }
+        }
+    }
+
+    environment env_azure_ai "Azure Data and AI Platform" {
+        description "Hosts enterprise AI gateway, feature store, Sentinel SIEM, Databricks and Secrets Vault"
+        owner "Chief Data Officer"
+        provider "Azure"
+        region "eastus2"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_azure_ai_cluster "Azure AI and MLOps Cluster" {
+            provider "Azure"
+            time "Invest"
+            internet_facing false
+            cost { amount 1480000 unit year }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            relationships {
+                this hosts app_snowflake_dw "Hosted runtime"
+                this hosts app_databricks_ml "Hosted runtime"
+                this hosts app_ai_gateway "Hosted runtime"
+                this hosts app_feature_store "Hosted runtime"
+                this hosts app_model_registry "Hosted runtime"
+                this hosts app_vector_db "Hosted runtime"
+                this hosts app_siem_sentinel "Hosted runtime"
+                this hosts app_secrets_vault "Hosted runtime"
+                this hosts agent_shopping_concierge "Serves LLM"
+                this hosts agent_support_resolver "Serves LLM"
+                this hosts agent_dynamic_pricer "Serves ML model"
+                this hosts agent_markdown_advisor "Serves ML model"
+                this hosts agent_demand_forecaster "Serves forecast model"
+                this hosts agent_order_sourcer "Serves routing solver"
+                this hosts agent_slotting_ai "Serves GNN model"
+                this hosts agent_returns_triage "Serves classifier"
+                this hosts agent_fraud_investigator "Serves LLM"
+                this hosts agent_catalog_enricher "Serves LLM"
+                this hosts agent_campaign_copy "Serves LLM"
+                this hosts agent_shrink_detector "Serves anomaly model"
+            }
+        }
+    }
+
+    environment env_store_edge "Store Edge (340 Locations)" {
+        description "Ruggedised micro-clusters running offline-capable POS, self-checkout, shelf labels and cold-chain sensors"
+        owner "VP Store Systems"
+        provider "Edge"
+        region "global-stores"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_store_micro_edge "Store Compute Nodes" {
+            provider "Dell"
+            time "Invest"
+            internet_facing false
+            cost { amount 1120000 unit year }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            relationships {
+                this hosts app_pos_core "Hosted runtime"
+                this hosts app_self_checkout "Hosted runtime"
+                this hosts app_electronic_shelf_labels "Hosted runtime"
+                this hosts app_loss_prevention "Hosted runtime"
+                this hosts app_pos_legacy_na "Hosted runtime"
+            }
+        }
+    }
+
+    environment env_dc_legacy "Legacy On-Premises Data Centres" {
+        description "Colocated racks hosting acquired AS/400, legacy WMS, ATG monolith, ECC and Cognos during retirement"
+        owner "VP Infrastructure"
+        provider "On-Premises"
+        region "onprem-us-eu"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_legacy_as400_racks "AS/400 and Legacy Compute Cluster" {
+            provider "IBM"
+            time "Eliminate"
+            risk "High"
+            internet_facing false
+            cost { amount 1640000 unit year }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            relationships {
+                this hosts app_web_legacy_monolith "Hosted runtime"
+                this hosts app_mobile_legacy_hybrid "Hosted runtime"
+                this hosts app_pos_legacy_acquired "Hosted runtime"
+                this hosts app_loyalty_legacy "Hosted runtime"
+                this hosts app_cdp_legacy_email "Hosted runtime"
+                this hosts app_legacy_sku_as400 "Hosted runtime"
+                this hosts app_assortment_plan "Hosted runtime"
+                this hosts app_planogram_space "Hosted runtime"
+                this hosts app_allocation_engine "Hosted runtime"
+                this hosts app_legacy_promo_excel "Hosted runtime"
+                this hosts app_legacy_forecast "Hosted runtime"
+                this hosts app_oms_legacy "Hosted runtime"
+                this hosts app_wms_legacy_eu "Hosted runtime"
+                this hosts app_wms_legacy_apac "Hosted runtime"
+                this hosts app_wes_robotics "Hosted runtime"
+                this hosts app_rf_scanner_fleet "Hosted runtime"
+                this hosts app_reverse_wms "Hosted runtime"
+                this hosts app_cold_chain_iot "Hosted runtime"
+                this hosts app_dock_scheduling_legacy "Hosted runtime"
+                this hosts app_payment_legacy_switch "Hosted runtime"
+                this hosts app_sap_ecc_legacy "Hosted runtime"
+                this hosts app_payroll_legacy "Hosted runtime"
+                this hosts app_bi_legacy_cognos "Hosted runtime"
+                this hosts app_etl_legacy_informatica "Hosted runtime"
+            }
+        }
+    }
+
+    environment env_saas_ecosystem "Enterprise SaaS Ecosystem" {
+        description "Vendor-managed SaaS applications spanning CX, CDP, PIM, ERP, HR, TMS, procurement and observability"
+        owner "Chief Information Officer"
+        provider "SaaS"
+        region "global"
+        env_type "Production"
+        is_production true
+
+        infrastructure inf_saas_hub "SaaS Tenants" {
+            provider "Multiple SaaS Vendors"
+            time "Invest"
+            internet_facing true
+            cost { amount 280000 unit year }
+            security { confidentiality "High" integrity "High" availability "High" }
+            relationships {
+                this hosts app_headless_cms "Hosted runtime"
+                this hosts app_search_algolia "Hosted runtime"
+                this hosts app_ab_testing "Hosted runtime"
+                this hosts app_marketplace_hub "Hosted runtime"
+                this hosts app_dropship_portal "Hosted runtime"
+                this hosts app_footfall_analytics "Hosted runtime"
+                this hosts app_store_task_mgmt "Hosted runtime"
+                this hosts app_clienteling "Hosted runtime"
+                this hosts app_cdp_core "Hosted runtime"
+                this hosts app_referral_engine "Hosted runtime"
+                this hosts app_email_esp "Hosted runtime"
+                this hosts app_retail_media "Hosted runtime"
+                this hosts app_zendesk_cx "Hosted runtime"
+                this hosts app_ccaas_voice "Hosted runtime"
+                this hosts app_reviews_ugc "Hosted runtime"
+                this hosts app_pim_core "Hosted runtime"
+                this hosts app_dam_assets "Hosted runtime"
+                this hosts app_plm_private_label "Hosted runtime"
+                this hosts app_markdown_opt "Hosted runtime"
+                this hosts app_competitor_scraper "Hosted runtime"
+                this hosts app_rebate_tracker "Hosted runtime"
+                this hosts app_demand_planning "Hosted runtime"
+                this hosts app_safety_stock "Hosted runtime"
+                this hosts app_weather_feed "Hosted runtime"
+                this hosts app_labor_mgmt_dc "Hosted runtime"
+                this hosts app_slotting_opt "Hosted runtime"
+                this hosts app_tms_core "Hosted runtime"
+                this hosts app_yard_mgmt "Hosted runtime"
+                this hosts app_visibility_platform "Hosted runtime"
+                this hosts app_returns_portal "Hosted runtime"
+                this hosts app_customs_trade "Hosted runtime"
+                this hosts app_fleet_telematics "Hosted runtime"
+                this hosts app_last_mile_dispatch "Hosted runtime"
+                this hosts app_chargeback_mgmt "Hosted runtime"
+                this hosts app_bnpl_connector "Hosted runtime"
+                this hosts app_sap_s4hana "Hosted runtime"
+                this hosts app_tax_engine "Hosted runtime"
+                this hosts app_treasury_cash "Hosted runtime"
+                this hosts app_fpa_anaplan "Hosted runtime"
+                this hosts app_recon_blackline "Hosted runtime"
+                this hosts app_expense_concur "Hosted runtime"
+                this hosts app_lease_accounting "Hosted runtime"
+                this hosts app_procurement_coupa "Hosted runtime"
+                this hosts app_vendor_onboarding "Hosted runtime"
+                this hosts app_clm_contracts "Hosted runtime"
+                this hosts app_ethical_sourcing "Hosted runtime"
+                this hosts app_workday_hcm "Hosted runtime"
+                this hosts app_store_scheduling "Hosted runtime"
+                this hosts app_payroll_global "Hosted runtime"
+                this hosts app_lms_training "Hosted runtime"
+                this hosts app_bi_looker "Hosted runtime"
+                this hosts app_data_catalog "Hosted runtime"
+                this hosts app_okta_iam "Hosted runtime"
+                this hosts app_servicenow_itsm "Hosted runtime"
+                this hosts app_datadog_obs "Hosted runtime"
+                this hosts app_chaos_testing "Hosted runtime"
+                this hosts app_collaboration_m365 "Hosted runtime"
+                this governed_by policy_vendor_security "Annual SOC 2 and vendor assurance"
+            }
+        }
+    }
+}

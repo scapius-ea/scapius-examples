@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "viewId": "data_ai_container",
+  "revision": "sha256:d479bbfd52084b38685bc656161fbbbd4c4901825cac739fcf5a663b8810612f",
+  "updatedAtUtc": "2026-12-23T06:28:49.979965Z",
+  "nodes": {
+    "data_ai_prompt_logs": {
+      "x": 2177,
+      "y": 261,
+      "width": 280,
+      "height": 211
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_unity_catalog": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_databricks_lakehouse": {
+      "x": 630,
+      "y": 207,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "comp_opc_ua_connector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_mqtt_broker": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_edge_gateway": {
+      "x": 24,
+      "y": 207,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "comp_prompt_shield": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_model_registry": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 1306,
+      "y": 334,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_power_bi": {
+      "x": 1306,
+      "y": 75,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 40,
+      "y": 40,
+      "width": 1650,
+      "height": 858,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_databricks_lakehouse-writes-data_ai_prompt_logs": {
+      "startPoint": {
+        "x": 1008,
+        "y": 374,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2097,
+        "y": 331,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1008,
+          "y": 104,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2097,
+          "y": 107,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": -553,
+        "y": 133,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

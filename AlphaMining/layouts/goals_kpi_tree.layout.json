@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "viewId": "goals_kpi_tree",
+  "revision": "sha256:6e99dc3c69c438cb04d375c39e74f2126ac0c39c6876c261e7fd42904590d4b3",
+  "updatedAtUtc": "2026-12-23T06:27:32.838014Z",
+  "nodes": {
+    "goal_zero_harm": {
+      "x": 302,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_ai_operations": {
+      "x": 926,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "goal_unit_cost": {
+      "x": 1458,
+      "y": 1261,
+      "width": 280,
+      "height": 211
+    },
+    "goal_decarbonise": {
+      "x": 1436,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy": {
+      "x": 1776,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_single_data_platform": {
+      "x": 756,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ltifr": {
+      "x": 302,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_c1_cost": {
+      "x": 1266,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_truck_availability": {
+      "x": 1650,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_unplanned_downtime": {
+      "x": 1999,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_grade_variance": {
+      "x": 756,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_use_cases": {
+      "x": 1096,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_scope12": {
+      "x": 1436,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_apps": {
+      "x": 1776,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

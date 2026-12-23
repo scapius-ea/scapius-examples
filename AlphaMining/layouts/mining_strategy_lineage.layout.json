@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "viewId": "mining_strategy_lineage",
+  "revision": "sha256:b2b232ea5321a50693c9854408cfe07f4fbd53a2e3810d1356eb731b32bf4331",
+  "updatedAtUtc": "2026-12-23T06:29:12.278039Z",
+  "nodes": {
+    "cap_short_term_dispatch": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_load_haul": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_mine_production": {
+      "x": 408,
+      "y": 868,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_haul_optimiser": {
+      "x": 113,
+      "y": 451,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_dispatch": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_fleet_management": {
+      "x": 71,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "app_autonomous_haulage": {
+      "x": 399,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 572,
+      "y": 40,
+      "width": 699,
+      "height": 618,
+      "collapsed": false
+    },
+    "goal_unit_cost": {
+      "x": 760,
+      "y": 1775,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_truck_availability": {
+      "x": 760,
+      "y": 1368,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "app_legacy_dispatch-realizes-cap_short_term_dispatch": {
+      "startPoint": {
+        "x": 689,
+        "y": 325,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 572,
+        "y": 783,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 632,
+          "y": 325,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 632,
+          "y": 677,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 525,
+          "y": 677,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 525,
+          "y": 783,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

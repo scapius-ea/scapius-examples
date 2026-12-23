@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "viewId": "erp_container",
+  "revision": "sha256:293beb981694ec1d888e7bb9061a8f053fc47f76d6c4d47007d48472fcaa146d",
+  "updatedAtUtc": "2026-12-23T06:28:45.75741Z",
+  "nodes": {
+    "data_financial_ledger": {
+      "x": 1327,
+      "y": 456,
+      "width": 280,
+      "height": 211
+    },
+    "comp_oracle_ecc_db": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_sap_po": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_sap_ecc": {
+      "x": 610,
+      "y": 64,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "app_s4hana": {
+      "x": 658,
+      "y": 620,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_as400": {
+      "x": 24,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_sales_workbook": {
+      "x": 24,
+      "y": 387,
+      "width": 280,
+      "height": 211
+    },
+    "system_erp": {
+      "x": 40,
+      "y": 40,
+      "width": 958,
+      "height": 851,
+      "collapsed": false
+    }
+  },
+  "edges": {}
+}

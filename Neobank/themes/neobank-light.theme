@@ -77,7 +77,7 @@ theme light "material-grayscale" {
         stroke_width "1.5px"
         color "#1e293b"
         font_weight "600"
-        icon "arrow-right-circle"
+        icon "circle-arrow-right"
     }
 
     style stage {
@@ -188,7 +188,7 @@ theme light "material-grayscale" {
         stroke_width "1.5px"
         color "#1e293b"
         font_weight "600"
-        icon "alert-triangle"
+        icon "triangle-alert"
     }
 
     style vulnerability {
@@ -208,7 +208,7 @@ theme light "material-grayscale" {
         stroke_width "1.5px"
         color "#1e293b"
         font_weight "600"
-        icon "alert-circle"
+        icon "circle-alert"
     }
 
     style control {

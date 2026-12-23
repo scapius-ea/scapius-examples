@@ -1,0 +1,407 @@
+layer "Governance & Policy" {
+
+    // ==========================================
+    // 1. Regulatory and industry standards
+    // ==========================================
+    standard standard_iec62443 "IEC 62443 Industrial Cybersecurity" {
+        description "International standard for industrial automation and control system security, covering zones, conduits and vendor access"
+        owner "Chief Information Security Officer"
+        tags ["OT", "Cyber", "IEC-62443"]
+        framework "IEC 62443"
+        standard_type "Industry"
+        version "2020"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "International Electrotechnical Commission"
+        attr audit_interval "Annual"
+
+        applies_to {
+            include app_legacy_scada
+            include app_modern_scada
+            include app_dcs_honeywell
+            include app_edge_gateway
+            include inf_site_ot_network
+        }
+
+        relationships {
+            app_legacy_scada governed_by this "Unsupported Windows 2008 exception until Feb 2027" { status "Non-Compliant" }
+            app_modern_scada governed_by this "New SCADA deployed to zone and conduit rules" { status "Compliant" }
+            app_dcs_honeywell governed_by this "Concentrator DCS inside the OT zone" { status "Compliant" }
+            app_edge_gateway governed_by this "Brokered conduit between OT and Azure" { status "Compliant" }
+            inf_site_ot_network governed_by this "Segmented network fabric" { status "Compliant" }
+        }
+    }
+
+    standard standard_iso27001 "ISO/IEC 27001 Information Security" {
+        description "Information security management system standard covering corporate IT, cloud platforms and third party services"
+        owner "Chief Information Security Officer"
+        tags ["ISO-27001", "ISMS", "Cyber"]
+        framework "ISO 27001"
+        standard_type "Industry"
+        version "2022"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "ISO and IEC"
+        attr certification_status "Certified for Perth corporate and Azure"
+
+        applies_to {
+            include system_erp
+            include system_data_ai
+            include app_entra_id
+            include app_servicenow
+            include inf_sap_hana_cloud
+        }
+
+        relationships {
+            system_erp governed_by this "ERP in the ISMS scope" { status "Compliant" }
+            system_data_ai governed_by this "Data and AI platform in the ISMS scope" { status "Compliant" }
+            app_entra_id governed_by this "Identity controls" { status "Compliant" }
+            app_servicenow governed_by this "Change and incident records" { status "Compliant" }
+        }
+    }
+
+    standard standard_iso42001 "ISO/IEC 42001 AI Management System" {
+        description "Management system standard for responsible development, deployment and monitoring of AI models and agents"
+        owner "Head of Data and Analytics"
+        tags ["AI", "ISO-42001", "Governance"]
+        framework "ISO 42001"
+        standard_type "Industry"
+        version "2023"
+        enforcement "enforced"
+        status "Active"
+        attr authority "ISO and IEC"
+        attr certification_status "Readiness assessment scheduled for 2027"
+
+        applies_to {
+            include app_ai_gateway
+            include agent
+            include data_ai_prompt_logs
+        }
+
+        relationships {
+            app_ai_gateway governed_by this "Central gateway enforces logging and screening" { status "Compliant" }
+            agent_predictive_maintenance governed_by this "Model risk review and backtesting" { status "Compliant" }
+            agent_haul_optimiser governed_by this "Human confirmation required before dispatch change" { status "Compliant" }
+            agent_safety_vision governed_by this "Fairness and privacy review completed" { status "Compliant" }
+            agent_hse_triage governed_by this "Advisory output reviewed by HSE advisor" { status "Compliant" }
+            agent_invoice_matching governed_by this "Autonomous posting capped at AUD 5,000" { status "Compliant" }
+            agent_data_quality governed_by this "Quarantine rules audited monthly" { status "Compliant" }
+            data_ai_prompt_logs governed_by this "Two year audit log retention" { status "Compliant" }
+        }
+    }
+
+    standard standard_essential_eight "ACSC Essential Eight" {
+        description "Australian Signals Directorate baseline mitigations for patching, multifactor authentication, application control and backups"
+        owner "Chief Information Security Officer"
+        tags ["ACSC", "Essential-Eight", "Cyber"]
+        framework "Essential Eight"
+        standard_type "Regulatory"
+        version "2023"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "Australian Cyber Security Centre"
+        attr target_maturity "Maturity Level 2"
+
+        applies_to {
+            include app_sap_ecc
+            include app_supplier_portal
+            include app_field_mobile
+            include app_workday_hcm
+        }
+
+        relationships {
+            app_sap_ecc governed_by this "Patching gap on aging Oracle host" { status "Non-Compliant" }
+            app_supplier_portal governed_by this "MFA and application patching" { status "Compliant" }
+            app_field_mobile governed_by this "Device security and patching" { status "Compliant" }
+            app_workday_hcm governed_by this "MFA enforcement" { status "Compliant" }
+        }
+    }
+
+    standard standard_privacy_act "Australian Privacy Act 1988" {
+        description "Federal privacy rules governing employee, contractor and medical information held by Alpha Mining"
+        owner "General Counsel"
+        tags ["Privacy", "PII", "PHI", "Australia"]
+        framework "Privacy Act"
+        standard_type "Regulatory"
+        version "2024"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "Office of the Australian Information Commissioner"
+        attr data_residency "Australia Only"
+
+        applies_to {
+            include where pii == true
+            include where phi == true
+            include app_payroll_as400
+        }
+
+        relationships {
+            data_employee_records governed_by this "Personal information handling and retention" { status "Compliant" }
+            data_medical_fitness governed_by this "Sensitive health information restrictions" { status "Compliant" }
+            data_incident_records governed_by this "Witness statement privacy" { status "Compliant" }
+            data_vendor_master governed_by this "Supplier contact and bank details" { status "Compliant" }
+            app_payroll_as400 governed_by this "Legacy payroll retiring May 2027" { status "Exempt" }
+        }
+    }
+
+    standard standard_gistm "Global Industry Standard on Tailings Management" {
+        description "Independent surveillance, monitoring and public disclosure requirements for tailings storage facilities"
+        owner "Head of Environment"
+        tags ["Tailings", "GISTM", "Safety", "ESG"]
+        framework "GISTM"
+        standard_type "Industry"
+        version "2020"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "ICMM, UNEP and PRI"
+        attr next_audit "2027-08-01"
+
+        applies_to {
+            include app_tailings_monitoring
+            include data_tailings_sensor
+        }
+
+        relationships {
+            app_tailings_monitoring governed_by this "Continuous instrumentation and alarm management" { status "Compliant" }
+            data_tailings_sensor governed_by this "Instrument archive retention" { status "Compliant" }
+        }
+    }
+
+    standard standard_nger "NGER Scheme Reporting Standard" {
+        description "National Greenhouse and Energy Reporting requirements for annual emissions and energy disclosures"
+        owner "Head of ESG"
+        tags ["ESG", "NGER", "Emissions", "Regulatory"]
+        framework "NGER"
+        standard_type "Regulatory"
+        version "2025"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "Clean Energy Regulator"
+        attr submission_deadline "31 October annually"
+
+        applies_to {
+            include app_carbon_platform
+            include data_emissions_inventory
+            include agent_esg_reporter
+        }
+
+        relationships {
+            app_carbon_platform governed_by this "Emission factor calculations" { status "Compliant" }
+            data_emissions_inventory governed_by this "Auditable source data" { status "Compliant" }
+            agent_esg_reporter governed_by this "Draft narratives checked before filing" { status "Compliant" }
+        }
+    }
+
+    standard standard_jorc "JORC Code 2012" {
+        description "Australasian code for reporting exploration results, mineral resources and ore reserves"
+        owner "Chief Geologist"
+        tags ["Geology", "JORC", "Regulatory"]
+        framework "JORC"
+        standard_type "Regulatory"
+        version "2012"
+        enforcement "mandatory"
+        status "Active"
+        attr authority "Joint Ore Reserves Committee"
+
+        applies_to {
+            include app_vulcan_geology
+            include app_lims
+            include data_resource_model
+            include data_drill_assay
+        }
+
+        relationships {
+            app_vulcan_geology governed_by this "Competent Person sign-off on block models" { status "Compliant" }
+            app_lims governed_by this "QA/QC requirements for assay results" { status "Compliant" }
+            data_resource_model governed_by this "Public disclosure basis" { status "Compliant" }
+            data_drill_assay governed_by this "Source assay integrity" { status "Compliant" }
+        }
+    }
+
+    // ==========================================
+    // 2. Corporate governance policies
+    // ==========================================
+    policy policy_ot_security "OT Security and Segmentation Policy" {
+        description "Requires air-gapped or DMZ-brokered connections between plant control networks and corporate or cloud systems"
+        owner "Chief Information Security Officer"
+        tags ["OT", "Network", "IEC-62443"]
+        framework "IEC 62443"
+        policy_type "Security"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "Critical"
+        status "Active"
+
+        applies_to {
+            include app_legacy_scada
+            include app_modern_scada
+            include app_edge_gateway
+        }
+
+        relationships {
+            app_legacy_scada governed_by this "Exception expires 2027-02-28" { status "Exempt" }
+            app_modern_scada governed_by this "Compliant with zone rules" { status "Compliant" }
+            app_edge_gateway governed_by this "Enforces one-way and brokered transfer" { status "Compliant" }
+        }
+    }
+
+    policy policy_ai_governance "Enterprise AI Use and Governance Policy" {
+        description "Sets approval gates, human oversight rules, prompt logging and data boundaries for all AI models and agents"
+        owner "Head of Data and Analytics"
+        tags ["AI", "Governance", "ISO-42001"]
+        framework "ISO 42001"
+        policy_type "AI Governance"
+        classification "Internal"
+        enforcement "enforced"
+        priority "High"
+        status "Active"
+        attr review_cadence "Six monthly"
+
+        applies_to {
+            include app_ai_gateway
+            include agent_geologist_copilot
+            include agent_procurement_assistant
+            include agent_knowledge_assistant
+            include agent_grade_prediction
+        }
+
+        relationships {
+            agent_geologist_copilot governed_by this "Restricted data filtered before retrieval" { status "Compliant" }
+            agent_procurement_assistant governed_by this "Buyer approves every requisition" { status "Compliant" }
+            agent_knowledge_assistant governed_by this "Citations required for procedural answers" { status "Compliant" }
+            agent_grade_prediction governed_by this "Geologist signs off ore block calls"
+            app_ai_gateway governed_by this "Mandatory route for LLM calls" { status "Compliant" }
+        }
+    }
+
+    policy policy_data_classification "Data Classification and Residency Policy" {
+        description "Defines Restricted, Confidential, Internal and Public handling rules and requires Australian hosting for sensitive records"
+        owner "Head of Data and Analytics"
+        tags ["Data", "Classification", "Privacy"]
+        framework "Privacy Act"
+        policy_type "Data Governance"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include data_resource_model
+            include data_heritage_sites
+            include data_sales_contracts
+            include app_databricks_lakehouse
+            include inf_adls_storage
+        }
+
+        relationships {
+            data_resource_model governed_by this "Classified Restricted, Australia only" { status "Compliant" }
+            data_heritage_sites governed_by this "Classified Restricted, on-site only" { status "Compliant" }
+            data_sales_contracts governed_by this "Classified Confidential" { status "Compliant" }
+            app_databricks_lakehouse governed_by this "Unity Catalog labels enforce access" { status "Compliant" }
+        }
+    }
+
+    policy policy_bcp_dr "Business Continuity and Disaster Recovery Policy" {
+        description "Sets recovery time and recovery point targets by tier and requires twice-yearly restore testing"
+        owner "Chief Information Officer"
+        tags ["BCP", "DR", "Resilience"]
+        framework "ISO 27001"
+        policy_type "Operational"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "High"
+        status "Active"
+        attr tier1_rto "4 hours"
+
+        applies_to {
+            include app_sap_ecc
+            include app_fleet_management
+            include app_autonomous_haulage
+            include inf_oracle_cluster
+            include inf_dr_storage
+        }
+
+        relationships {
+            app_sap_ecc governed_by this "Tier-1 restore tested in Perth" { status "Compliant" }
+            app_fleet_management governed_by this "Site failover runbook" { status "Compliant" }
+            app_autonomous_haulage governed_by this "Local stop-safe operation during link loss" { status "Compliant" }
+        }
+    }
+
+    policy policy_third_party_access "Third Party and Vendor Access Policy" {
+        description "Prohibits shared vendor accounts and requires time-bound, recorded remote access for contractors and OEMs"
+        owner "Chief Information Security Officer"
+        tags ["Third Party", "IAM", "Vendor"]
+        framework "ISO 27001"
+        policy_type "Security"
+        classification "Internal"
+        enforcement "enforced"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_supplier_portal
+            include app_condition_monitoring
+            include app_s4hana
+            include inf_saas_tenants
+        }
+
+        relationships {
+            app_supplier_portal governed_by this "External supplier onboarding rules" { status "Compliant" }
+            app_condition_monitoring governed_by this "Vendor SaaS assurance review" { status "Compliant" }
+            app_s4hana governed_by this "RISE managed service contract controls" { status "Compliant" }
+        }
+    }
+
+    policy policy_cloud_modernisation "Cloud First and Legacy Retirement Policy" {
+        description "Requires new business workloads to use SaaS or Azure PaaS and forbids extending unsupported on-premises platforms"
+        owner "Chief Enterprise Architect"
+        tags ["Modernization", "Cloud", "Technical Debt"]
+        framework "EA Standards"
+        policy_type "IT Governance"
+        classification "Internal"
+        enforcement "recommended"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_legacy_dispatch
+            include app_permit_access
+            include app_sales_workbook
+            include app_sharepoint_docs
+            include app_rail_port_scheduler
+        }
+
+        relationships {
+            app_legacy_dispatch governed_by this "No further upgrades approved" { status "Exempt" }
+            app_permit_access governed_by this "Marked for retirement" { status "Exempt" }
+            app_sales_workbook governed_by this "Replacement scoping in FY27"
+            app_sharepoint_docs governed_by this "Move to cloud document libraries"
+            app_rail_port_scheduler governed_by this "Replatform assessment planned"
+        }
+    }
+
+    policy policy_critical_control "Critical Control Management Policy" {
+        description "Requires verified controls for fatal risks including working at heights, mobile equipment, tailings and heritage disturbance"
+        owner "Head of Safety"
+        tags ["Safety", "Critical Controls", "Heritage"]
+        framework "ICMM"
+        policy_type "Risk Governance"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "Critical"
+        status "Active"
+
+        applies_to {
+            include app_intelex_hse
+            include app_heritage_gis
+            include data_incident_records
+        }
+
+        relationships {
+            app_intelex_hse governed_by this "Stores critical control verification checklists" { status "Compliant" }
+            app_heritage_gis governed_by this "Ground disturbance clearance gate" { status "Compliant" }
+            data_incident_records governed_by this "Tracks control failures" { status "Compliant" }
+        }
+    }
+}

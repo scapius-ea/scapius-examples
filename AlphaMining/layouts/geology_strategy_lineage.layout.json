@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "viewId": "geology_strategy_lineage",
+  "revision": "sha256:af38f983144374192b86d30efc1ef752b206e0985e54a1f0320e990137c398cb",
+  "updatedAtUtc": "2026-12-23T06:27:40.781808Z",
+  "nodes": {
+    "cap_resource_estimation": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_grade_control": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_resource_development": {
+      "x": 318,
+      "y": 545,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_grade_prediction": {
+      "x": 106,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_vulcan_geology": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 486,
+      "y": 40,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_single_data_platform": {
+      "x": 342,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_grade_variance": {
+      "x": 342,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

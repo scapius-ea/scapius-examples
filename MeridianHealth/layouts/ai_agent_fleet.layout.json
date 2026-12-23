@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ai_agent_fleet",
+  "revision": "sha256:fce64435930ca614e0b420d0cd8932ed149230bb6aa413a15ac8e3e46970eaa9",
+  "updatedAtUtc": "2026-12-23T06:29:31.901219Z",
+  "nodes": {
+    "clinical_ai": {
+      "x": 823,
+      "y": 40,
+      "width": 328,
+      "height": 1420,
+      "collapsed": false
+    },
+    "autonomous_ai": {
+      "x": 88,
+      "y": 2053,
+      "width": 328,
+      "height": 724,
+      "collapsed": false
+    },
+    "cap_deid_research": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 183
+    },
+    "cap_analytics_ai": {
+      "x": 823,
+      "y": 2008,
+      "width": 324,
+      "height": 267,
+      "collapsed": false
+    },
+    "act_patient": {
+      "x": 823,
+      "y": 2339,
+      "width": 280,
+      "height": 184
+    },
+    "act_physician": {
+      "x": 1546,
+      "y": 306,
+      "width": 280,
+      "height": 184
+    },
+    "act_nurse": {
+      "x": 1546,
+      "y": 1062,
+      "width": 280,
+      "height": 184
+    },
+    "act_radiologist": {
+      "x": 1546,
+      "y": 62,
+      "width": 280,
+      "height": 184
+    },
+    "act_pharmacist": {
+      "x": 1546,
+      "y": 550,
+      "width": 280,
+      "height": 184
+    },
+    "act_medical_coder": {
+      "x": 1546,
+      "y": 794,
+      "width": 280,
+      "height": 184
+    },
+    "act_billing_specialist": {
+      "x": 823,
+      "y": 2583,
+      "width": 280,
+      "height": 184
+    },
+    "act_researcher": {
+      "x": 823,
+      "y": 1764,
+      "width": 280,
+      "height": 184
+    },
+    "act_data_scientist": {
+      "x": 823,
+      "y": 1520,
+      "width": 280,
+      "height": 184
+    },
+    "agent_triage_assistant": {
+      "x": 24,
+      "y": 980,
+      "width": 280,
+      "height": 184
+    },
+    "agent_clinical_scribe": {
+      "x": 24,
+      "y": 284,
+      "width": 280,
+      "height": 184
+    },
+    "agent_radiology_vision": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 184
+    },
+    "agent_sepsis_monitor": {
+      "x": 24,
+      "y": 1212,
+      "width": 280,
+      "height": 184
+    },
+    "agent_pharmacy_interaction": {
+      "x": 24,
+      "y": 516,
+      "width": 280,
+      "height": 184
+    },
+    "agent_medical_coding": {
+      "x": 24,
+      "y": 748,
+      "width": 280,
+      "height": 184
+    },
+    "agent_prior_auth": {
+      "x": 24,
+      "y": 516,
+      "width": 280,
+      "height": 184
+    },
+    "agent_appointment_scheduler": {
+      "x": 24,
+      "y": 284,
+      "width": 280,
+      "height": 184
+    },
+    "agent_deid_pipeline": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 184
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "app_clinical_lakehouse": {
+      "x": 24,
+      "y": 378,
+      "width": 324,
+      "height": 262,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 262,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 40,
+      "y": 1083,
+      "width": 368,
+      "height": 660,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_ai_gateway-serves-agent_clinical_scribe": {
+      "startPoint": {
+        "x": 431,
+        "y": 1333,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 738,
+        "y": 456,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 431,
+          "y": 564,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 738,
+          "y": 564,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ai_gateway-serves-agent_pharmacy_interaction": {
+      "startPoint": {
+        "x": 441,
+        "y": 1379,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 738,
+        "y": 715,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 441,
+          "y": 716,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

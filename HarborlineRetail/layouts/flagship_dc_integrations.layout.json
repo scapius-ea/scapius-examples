@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "viewId": "flagship_dc_integrations",
+  "revision": "sha256:8d0369467374961f2f7946c80d1ecb65b47255b8f08502c9be089ab7bb970f31",
+  "updatedAtUtc": "2026-12-23T06:14:41.797142Z",
+  "nodes": {
+    "app_edi_b2b_gateway": {
+      "x": 1240,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_dom_oms": {
+      "x": 1240,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_inventory_hub": {
+      "x": 661,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_wms_na": {
+      "x": 1854,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "app_wes_robotics": {
+      "x": 1240,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_parcel_gateway": {
+      "x": 1240,
+      "y": 853,
+      "width": 280,
+      "height": 211
+    },
+    "app_visibility_platform": {
+      "x": 40,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

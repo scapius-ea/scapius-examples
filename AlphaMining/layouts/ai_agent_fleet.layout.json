@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ai_agent_fleet",
+  "revision": "sha256:02e236b20917bf7cae838e3692ca1c3bbe065a59abbb477bfca9a72b578ab4d9",
+  "updatedAtUtc": "2026-12-23T05:37:48.611098Z",
+  "nodes": {
+    "autonomous_agents": {
+      "x": 132,
+      "y": 1800,
+      "width": 1038,
+      "height": 1327,
+      "collapsed": false
+    },
+    "supervised_agents": {
+      "x": 132,
+      "y": 12,
+      "width": 1038,
+      "height": 2852,
+      "collapsed": false
+    },
+    "cap_data_ai": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 183
+    },
+    "cap_corporate_services": {
+      "x": 1583,
+      "y": 1608,
+      "width": 324,
+      "height": 267,
+      "collapsed": false
+    },
+    "act_dispatcher": {
+      "x": 817,
+      "y": 2656,
+      "width": 280,
+      "height": 184
+    },
+    "act_geologist": {
+      "x": 1583,
+      "y": 331,
+      "width": 280,
+      "height": 184
+    },
+    "act_maintenance_planner": {
+      "x": 1583,
+      "y": 1292,
+      "width": 280,
+      "height": 184
+    },
+    "act_reliability_engineer": {
+      "x": 817,
+      "y": 40,
+      "width": 280,
+      "height": 184
+    },
+    "act_hse_advisor": {
+      "x": 1583,
+      "y": 819,
+      "width": 280,
+      "height": 184
+    },
+    "act_data_scientist": {
+      "x": 817,
+      "y": 2080,
+      "width": 280,
+      "height": 184
+    },
+    "proc_procure_to_pay": {
+      "x": 1583,
+      "y": 1948,
+      "width": 280,
+      "height": 96
+    },
+    "agent_predictive_maintenance": {
+      "x": 24,
+      "y": 48,
+      "width": 280,
+      "height": 184
+    },
+    "agent_haul_optimiser": {
+      "x": 24,
+      "y": 2644,
+      "width": 280,
+      "height": 184
+    },
+    "agent_safety_vision": {
+      "x": 734,
+      "y": 1004,
+      "width": 280,
+      "height": 184
+    },
+    "agent_geologist_copilot": {
+      "x": 710,
+      "y": 516,
+      "width": 280,
+      "height": 184
+    },
+    "agent_grade_prediction": {
+      "x": 734,
+      "y": 272,
+      "width": 280,
+      "height": 184
+    },
+    "agent_hse_triage": {
+      "x": 710,
+      "y": 760,
+      "width": 280,
+      "height": 184
+    },
+    "agent_procurement_assistant": {
+      "x": 710,
+      "y": 1248,
+      "width": 280,
+      "height": 184
+    },
+    "agent_invoice_matching": {
+      "x": 20,
+      "y": 1118.4490009085735,
+      "width": 280,
+      "height": 184
+    },
+    "agent_data_quality": {
+      "x": 734,
+      "y": 48,
+      "width": 280,
+      "height": 184
+    },
+    "agent_knowledge_assistant": {
+      "x": 718,
+      "y": 1492,
+      "width": 280,
+      "height": 184
+    },
+    "agent_esg_reporter": {
+      "x": 685,
+      "y": 2312,
+      "width": 280,
+      "height": 184
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 163
+    },
+    "comp_unity_catalog": {
+      "x": 24,
+      "y": 275,
+      "width": 280,
+      "height": 163
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 604,
+      "width": 324,
+      "height": 458,
+      "collapsed": false
+    },
+    "comp_prompt_shield": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 178
+    },
+    "comp_model_registry": {
+      "x": 24,
+      "y": 290,
+      "width": 280,
+      "height": 178
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 488,
+      "collapsed": false
+    },
+    "system_data_ai": {
+      "x": 40,
+      "y": 1377,
+      "width": 368,
+      "height": 1082,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_ai_gateway-serves-agent_hse_triage": {
+      "startPoint": {
+        "x": 431,
+        "y": 1060,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 431,
+        "y": 417,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": {
+        "x": 176,
+        "y": -173,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

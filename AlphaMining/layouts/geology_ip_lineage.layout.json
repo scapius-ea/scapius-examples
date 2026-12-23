@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "viewId": "geology_ip_lineage",
+  "revision": "sha256:57a389820bac099148abee6cdb5bfde2cd69a75615b5cc6da9870eaa0abb6c04",
+  "updatedAtUtc": "2026-12-23T05:38:50.116097Z",
+  "nodes": {
+    "data_resource_model": {
+      "x": 1641,
+      "y": 487,
+      "width": 280,
+      "height": 211
+    },
+    "data_drill_assay": {
+      "x": 1641,
+      "y": 893,
+      "width": 280,
+      "height": 211
+    },
+    "agent_geologist_copilot": {
+      "x": 861,
+      "y": 1188,
+      "width": 280,
+      "height": 211
+    },
+    "agent_grade_prediction": {
+      "x": 861,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "app_vulcan_geology": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_deswik_planning": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_blast_design": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "system_mine_operations": {
+      "x": 813,
+      "y": 311,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_lims": {
+      "x": 40,
+      "y": 994,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "agent_geologist_copilot-reads-data_resource_model": {
+      "startPoint": {
+        "x": 1571,
+        "y": 1258,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1571,
+        "y": 655,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "agent_grade_prediction-reads-data_drill_assay": {
+      "startPoint": {
+        "x": 1581,
+        "y": 181,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1581,
+        "y": 928,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_lims-writes-data_drill_assay": {
+      "startPoint": {
+        "x": 330,
+        "y": 1134,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1591,
+        "y": 1069,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 330,
+          "y": 1459,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1591,
+          "y": 1459,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

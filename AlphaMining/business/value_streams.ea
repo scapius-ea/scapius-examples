@@ -1,0 +1,114 @@
+layer "Business Architecture" {
+
+    value_stream vs_pit_to_port "Pit to Port Ore Delivery" {
+        description "From blasting ore in the pit to loading a vessel and invoicing the customer"
+        owner "Chief Operating Officer"
+        tags ["ValueStream", "Iron Ore", "Operations"]
+
+        stage stage_drill_blast "Drill and Blast" {
+            description "Drill patterns are designed, approved, charged and fired"
+            order 1
+            attr lead_time "2 to 4 days"
+        }
+
+        stage stage_load_haul "Load and Haul" {
+            description "Excavators load ore and trucks haul it to the crusher or stockpile"
+            order 2
+            attr lead_time "1 shift"
+        }
+
+        stage stage_crush_process "Crush and Process" {
+            description "Ore is crushed, screened and beneficiated to product specification"
+            order 3
+            attr lead_time "6 to 12 hours"
+        }
+
+        stage stage_rail_stockyard "Rail and Stockyard" {
+            description "Product moves by train to the port and is stacked by grade and customer"
+            order 4
+            attr lead_time "2 to 5 days"
+        }
+
+        stage stage_ship_invoice "Ship Loading and Invoice" {
+            description "Vessel is loaded, the certificate of analysis is issued and the invoice is raised"
+            order 5
+            attr lead_time "3 to 7 days"
+        }
+    }
+
+    value_stream vs_maintenance_lifecycle "Asset Maintenance Lifecycle" {
+        description "From the first sign of an equipment fault to completed work and recorded learning"
+        owner "Head of Asset Management"
+        tags ["ValueStream", "Maintenance"]
+
+        stage stage_detect_condition "Detect Condition" {
+            description "Sensors, inspections and operators flag a degrading asset"
+            order 1
+            attr lead_time "Minutes to days"
+        }
+
+        stage stage_plan_work "Plan Work" {
+            description "A work order is raised, parts are reserved and a shutdown window is chosen"
+            order 2
+            attr lead_time "1 to 14 days"
+        }
+
+        stage stage_execute_work "Execute Work" {
+            description "Tradespeople carry out the work under permit"
+            order 3
+            attr lead_time "Hours to days"
+        }
+
+        stage stage_close_learn "Close and Learn" {
+            description "Work is closed out, failure codes are recorded and strategies are updated"
+            order 4
+            attr lead_time "1 to 3 days"
+        }
+    }
+
+    value_stream vs_incident_to_action "Incident to Corrective Action" {
+        description "From a reported safety or environmental event to a verified corrective action"
+        owner "Head of Safety"
+        tags ["ValueStream", "Safety"]
+
+        stage stage_report_incident "Report" {
+            description "A worker or sensor reports an event through the mobile app or a hotline"
+            order 1
+            attr lead_time "Under 1 hour"
+        }
+
+        stage stage_triage_incident "Triage" {
+            description "The event is classified by severity and regulatory reporting needs are checked"
+            order 2
+            attr lead_time "Under 4 hours"
+        }
+
+        stage stage_investigate_incident "Investigate" {
+            description "Cause analysis using ICAM, witness statements and equipment data"
+            order 3
+            attr lead_time "5 to 20 days"
+        }
+
+        stage stage_corrective_action "Corrective Action" {
+            description "Actions are assigned, tracked and verified as closed"
+            order 4
+            attr lead_time "30 to 90 days"
+        }
+    }
+
+    // Processes fulfil stages and streams
+    proc_blast_design realizes stage_drill_blast "Delivers the blast design step"
+    proc_truck_dispatch realizes stage_load_haul "Delivers the haulage step"
+    proc_plant_control realizes stage_crush_process "Delivers the processing step"
+    proc_shipment_scheduling realizes stage_rail_stockyard "Delivers the rail and stockyard step"
+    proc_shipment_scheduling realizes stage_ship_invoice "Delivers the ship loading step"
+    proc_work_order realizes stage_plan_work "Delivers work planning"
+    proc_work_order realizes stage_execute_work "Delivers work execution"
+    proc_condition_review realizes stage_detect_condition "Delivers condition detection"
+    proc_incident_reporting realizes stage_report_incident "Delivers incident capture"
+    proc_incident_reporting realizes stage_investigate_incident "Delivers investigation"
+    proc_permit_to_work realizes vs_incident_to_action "Permits reduce the events that start this stream"
+    proc_grade_control realizes vs_pit_to_port "Sets the ore and waste split for the whole stream"
+    proc_work_order realizes vs_maintenance_lifecycle "Primary process of the stream"
+    proc_incident_reporting realizes vs_incident_to_action "Primary process of the stream"
+}

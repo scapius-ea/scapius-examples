@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "viewId": "clinical_core_containers",
+  "revision": "sha256:dfefbf270d0aebac422d91d8fc549fc9eacf798dfb2b4763c0ee05cc71857a68",
+  "updatedAtUtc": "2026-12-23T01:54:59.056061Z",
+  "nodes": {
+    "data_ehr_records": {
+      "x": 4356,
+      "y": 274,
+      "width": 280,
+      "height": 211
+    },
+    "data_vitals_stream": {
+      "x": 4356,
+      "y": 1459,
+      "width": 280,
+      "height": 211
+    },
+    "data_research_cohort": {
+      "x": 4356,
+      "y": 786,
+      "width": 280,
+      "height": 211
+    },
+    "data_ai_audit_logs": {
+      "x": 4356,
+      "y": 1057,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 617,
+      "y": 867,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 1327,
+      "y": 75,
+      "width": 280,
+      "height": 211
+    },
+    "app_pharmacy_system": {
+      "x": 1327,
+      "y": 593,
+      "width": 280,
+      "height": 211
+    },
+    "comp_iomt_broker": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_iomt_telemetry": {
+      "x": 1279,
+      "y": 1381,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_patient_portal": {
+      "x": 1311,
+      "y": 334,
+      "width": 280,
+      "height": 211
+    },
+    "app_patient_mobile": {
+      "x": 1327,
+      "y": 1122,
+      "width": 280,
+      "height": 211
+    },
+    "app_telehealth": {
+      "x": 24,
+      "y": 899,
+      "width": 280,
+      "height": 211
+    },
+    "app_bed_management": {
+      "x": 24,
+      "y": 640,
+      "width": 280,
+      "height": 211
+    },
+    "app_contact_centre": {
+      "x": 1327,
+      "y": 852,
+      "width": 280,
+      "height": 211
+    },
+    "app_biomed_cmms": {
+      "x": 24,
+      "y": 381,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 55,
+      "y": 140,
+      "width": 1627,
+      "height": 1671,
+      "collapsed": false
+    },
+    "comp_fhir_validator": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_fhir_gateway": {
+      "x": 24,
+      "y": 582,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_legacy_hl7_broker": {
+      "x": 48,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_fax_gateway": {
+      "x": 48,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_clinical_lakehouse": {
+      "x": 623,
+      "y": 683,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 1369,
+      "y": 619,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 2177,
+      "y": 345,
+      "width": 1713,
+      "height": 973,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_cloud_ehr-writes-data_ehr_records": {
+      "startPoint": {
+        "x": 1010,
+        "y": 1076,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4306,
+        "y": 304,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1010,
+          "y": 204,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1701,
+          "y": 204,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1701,
+          "y": 92,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4306,
+          "y": 92,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_cloud_ehr-flows_to-app_fhir_gateway": {
+      "startPoint": {
+        "x": 1016,
+        "y": 1142,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2181,
+        "y": 1062,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1016,
+          "y": 1227,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2181,
+          "y": 1227,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ehr_legacy_onprem-writes-data_ehr_records": {
+      "startPoint": {
+        "x": 1711,
+        "y": 285,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4296,
+        "y": 334,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1711,
+          "y": 136,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4296,
+          "y": 136,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_pharmacy_system-reads-data_ehr_records": {
+      "startPoint": {
+        "x": 1751,
+        "y": 803,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4276,
+        "y": 394,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1751,
+          "y": 509,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2112,
+          "y": 509,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2112,
+          "y": 257,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4276,
+          "y": 257,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_patient_portal-reads-data_ehr_records": {
+      "startPoint": {
+        "x": 1731,
+        "y": 544,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4286,
+        "y": 364,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1731,
+          "y": 341,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2092,
+          "y": 341,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2092,
+          "y": 197,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4286,
+          "y": 197,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_legacy_hl7_broker-flows_to-app_cloud_ehr": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": 599,
+        "y": -148,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_clinical_lakehouse-writes-data_research_cohort": {
+      "startPoint": {
+        "x": 3148,
+        "y": 1138,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3943,
+        "y": 891,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 3148,
+          "y": 953,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3943,
+          "y": 953,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": 471,
+        "y": -62,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

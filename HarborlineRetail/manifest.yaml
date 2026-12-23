@@ -1,0 +1,81 @@
+# Harborline Retail Group workspace manifest
+# Customizes currency, quadrant thresholds, capability coverage bands,
+# composite scoring weights, and metric tuning for a 120+ application retail estate.
+
+workspace:
+  name: "Harborline Retail Group"
+  currency: "USD"
+
+capability_coverage:
+  optimal_min: 1
+  optimal_max: 3
+  optimal_label: "Right-Sized"
+  redundant_label: "Consolidation Candidate"
+
+score:
+  scale:
+    min: 0
+    max: 10
+  axes:
+    business_value:
+      labels:
+        low: "Supporting"
+        high: "Revenue Critical"
+    tech_fit:
+      labels:
+        low: "Legacy / Fragile"
+        high: "Peak-Ready Cloud"
+  quadrant:
+    thresholds:
+      tech_fit: 5.5
+      business_value: 5.5
+
+portfolio:
+  quadrant_thresholds:
+    tech_fit: 5.5
+    business_value: 5.5
+
+metrics:
+  top_n: 8
+  retiring_horizon_months: 6
+  deep_chain_min_hops: 4
+  maturity_basis_min_coverage_pct: 60
+  maturity_low_max: 40
+  attack_max_depth: 5
+
+scoring_rules:
+  modernization_urgency_index:
+    weights:
+      time_class: 0.45
+      risk: 0.25
+      criticality: 0.20
+      lifecycle_phase: 0.10
+  cost_to_value_density:
+    weights:
+      business_value: 0.65
+      annualized_cost: 0.35
+  security_posture_score:
+    weights:
+      open_critical_vulnerabilities: 0.40
+      unmitigated_high_threats: 0.25
+      control_coverage: 0.20
+      residual_risk_rating: 0.15
+
+enforcement:
+  values:
+    - value: "advisory"
+      ordinal: 1
+      severity: "low"
+      label: "Advisory Guidance"
+    - value: "recommended"
+      ordinal: 2
+      severity: "medium"
+      label: "Retail Standard"
+    - value: "enforced"
+      ordinal: 3
+      severity: "high"
+      label: "Enforced Control"
+    - value: "mandatory"
+      ordinal: 4
+      severity: "critical"
+      label: "Mandatory (Audit Gate)"

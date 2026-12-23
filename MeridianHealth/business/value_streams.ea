@@ -1,0 +1,106 @@
+layer "Business Architecture" {
+
+    value_stream vs_patient_care "Emergency to Discharge Patient Journey" {
+        description "End-to-end care delivery from emergency arrival through diagnostics, treatment, discharge and follow-up"
+        owner "Chief Medical Officer"
+        tags ["ValueStream", "Clinical", "Patient"]
+
+        stage stage_arrival_triage "Arrival and Triage" {
+            description "Patient checks in, vitals are taken and acuity is scored"
+            order 1
+            attr lead_time "10 minutes"
+        }
+
+        stage stage_diagnose_order "Diagnose and Order" {
+            description "Clinician examines patient and orders labs, imaging or medications"
+            order 2
+            attr lead_time "30 to 90 minutes"
+        }
+
+        stage stage_treat_monitor "Treat and Monitor" {
+            description "Medications and interventions are delivered with continuous telemetry"
+            order 3
+            attr lead_time "Hours to days"
+        }
+
+        stage stage_discharge_followup "Discharge and Follow-Up" {
+            description "Summary is issued, medications reconciled and outpatient visit booked"
+            order 4
+            attr lead_time "2 to 4 hours"
+        }
+    }
+
+    value_stream vs_revenue_cycle "Encounter to Cash Revenue Cycle" {
+        description "From signed clinical encounter to verified reimbursement from payers and patients"
+        owner "Chief Financial Officer"
+        tags ["ValueStream", "Revenue Cycle", "Finance"]
+
+        stage stage_eligibility_auth "Eligibility and Prior Auth" {
+            description "Insurance coverage verified and procedure pre-authorised"
+            order 1
+            attr lead_time "1 to 3 days"
+        }
+
+        stage stage_code_charge "Code and Charge Capture" {
+            description "ICD-10 and DRG codes derived from signed notes and charges reconciled"
+            order 2
+            attr lead_time "24 to 48 hours"
+        }
+
+        stage stage_submit_claim "Claim Submission" {
+            description "Electronic claim sent through clearinghouse to payer"
+            order 3
+            attr lead_time "1 to 3 days"
+        }
+
+        stage stage_reconcile_cash "Remittance and Appeal" {
+            description "Payment posted and any denials reworked and appealed"
+            order 4
+            attr lead_time "14 to 45 days"
+        }
+    }
+
+    value_stream vs_diagnostic_turnaround "Diagnostic Order to Result" {
+        description "From imaging or pathology order to validated result in the patient chart"
+        owner "Director of Diagnostics"
+        tags ["ValueStream", "Diagnostics"]
+
+        stage stage_order_collect "Order and Collect" {
+            description "Electronic order routed and specimen or scan acquired"
+            order 1
+            attr lead_time "20 to 60 minutes"
+        }
+
+        stage stage_analyse_screen "Analyse and AI Screen" {
+            description "Lab analyser runs assay or imaging study receives AI triage screen"
+            order 2
+            attr lead_time "15 to 45 minutes"
+        }
+
+        stage stage_validate_report "Validate and Report" {
+            description "Radiologist or lab scientist signs off and publishes to EHR and portal"
+            order 3
+            attr lead_time "15 to 60 minutes"
+        }
+    }
+
+    proc_ed_triage realizes stage_arrival_triage "Delivers emergency triage"
+    proc_clinical_doc realizes stage_diagnose_order "Captures diagnoses and orders"
+    proc_medication_order realizes stage_treat_monitor "Delivers medication safety"
+    proc_sepsis_response realizes stage_treat_monitor "Monitors deterioration"
+    proc_appointment_booking realizes stage_discharge_followup "Books follow-up care"
+
+    proc_prior_auth realizes stage_eligibility_auth "Secures insurer approval"
+    proc_medical_coding realizes stage_code_charge "Completes coding"
+    proc_claim_submission realizes stage_submit_claim "Transmits claims"
+    proc_claim_submission realizes stage_reconcile_cash "Handles denials and posting"
+
+    proc_lab_result_flow realizes stage_order_collect "Collects specimens"
+    proc_imaging_workflow realizes stage_analyse_screen "Acquires and screens studies"
+    proc_lab_result_flow realizes stage_validate_report "Publishes validated results"
+    proc_imaging_workflow realizes stage_validate_report "Publishes signed radiology reports"
+
+    proc_clinical_doc realizes vs_patient_care "Core process of inpatient and ED care"
+    proc_claim_submission realizes vs_revenue_cycle "Core process of encounter billing"
+    proc_imaging_workflow realizes vs_diagnostic_turnaround "Core process of imaging turnaround"
+}

@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": 1,
+  "viewId": "technology_footprint",
+  "revision": "sha256:2bd3db2e08083b1e25e1029cc19c9824d3a8cc61afb514351e2a649c597edb2c",
+  "updatedAtUtc": "2026-12-23T01:54:48.868357Z",
+  "nodes": {
+    "inf_hospital_vmware": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_legacy_lab_hosts": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_legacy_storage": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_hospital_dc": {
+      "x": 644,
+      "y": 4064,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "inf_iomt_gateways": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_iomt_edge": {
+      "x": 3712,
+      "y": 5295,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "inf_azure_fhir": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_aks": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_databricks": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_ai": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_pacs_storage": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_prod": {
+      "x": 2005,
+      "y": 1854,
+      "width": 324,
+      "height": 1331,
+      "collapsed": false
+    },
+    "inf_saas_clinical_tenants": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_saas_clinical": {
+      "x": 40,
+      "y": 5640,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_triage_assistant": {
+      "x": 4524,
+      "y": 1614,
+      "width": 280,
+      "height": 211
+    },
+    "agent_clinical_scribe": {
+      "x": 4524,
+      "y": 1943,
+      "width": 280,
+      "height": 211
+    },
+    "agent_radiology_vision": {
+      "x": 2896,
+      "y": 2348,
+      "width": 280,
+      "height": 211
+    },
+    "agent_sepsis_monitor": {
+      "x": 2896,
+      "y": 1938,
+      "width": 280,
+      "height": 211
+    },
+    "agent_pharmacy_interaction": {
+      "x": 4524,
+      "y": 2214,
+      "width": 280,
+      "height": 211
+    },
+    "agent_medical_coding": {
+      "x": 4524,
+      "y": 2664,
+      "width": 280,
+      "height": 211
+    },
+    "agent_prior_auth": {
+      "x": 2896,
+      "y": 3201,
+      "width": 280,
+      "height": 211
+    },
+    "agent_appointment_scheduler": {
+      "x": 2896,
+      "y": 2930,
+      "width": 280,
+      "height": 211
+    },
+    "agent_deid_pipeline": {
+      "x": 2896,
+      "y": 1667,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 670,
+      "y": 705,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 51,
+      "y": 1665,
+      "width": 280,
+      "height": 211
+    },
+    "app_pharmacy_system": {
+      "x": 29,
+      "y": 825,
+      "width": 280,
+      "height": 211
+    },
+    "comp_iomt_broker": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_iomt_telemetry": {
+      "x": 29,
+      "y": 1084,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_patient_portal": {
+      "x": 29,
+      "y": 334,
+      "width": 280,
+      "height": 211
+    },
+    "app_patient_mobile": {
+      "x": 29,
+      "y": 593,
+      "width": 280,
+      "height": 211
+    },
+    "app_telehealth": {
+      "x": 29,
+      "y": 2156,
+      "width": 280,
+      "height": 211
+    },
+    "app_bed_management": {
+      "x": 29,
+      "y": 75,
+      "width": 280,
+      "height": 211
+    },
+    "app_contact_centre": {
+      "x": 29,
+      "y": 1897,
+      "width": 280,
+      "height": 211
+    },
+    "app_biomed_cmms": {
+      "x": 29,
+      "y": 1406,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 4524,
+      "y": 4059,
+      "width": 1014,
+      "height": 2387,
+      "collapsed": false
+    },
+    "app_cloud_pacs": {
+      "x": 624,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_pacs": {
+      "x": 24,
+      "y": 99,
+      "width": 280,
+      "height": 211
+    },
+    "app_lis": {
+      "x": 24,
+      "y": 358,
+      "width": 280,
+      "height": 211
+    },
+    "app_ris_radiology": {
+      "x": 24,
+      "y": 617,
+      "width": 280,
+      "height": 211
+    },
+    "system_diagnostics": {
+      "x": 2939,
+      "y": 4136,
+      "width": 924,
+      "height": 848,
+      "collapsed": false
+    },
+    "comp_fhir_validator": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_fhir_gateway": {
+      "x": 792,
+      "y": 291,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_legacy_hl7_broker": {
+      "x": 91,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_fax_gateway": {
+      "x": 91,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_clinical_lakehouse": {
+      "x": 69,
+      "y": 555,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 69,
+      "y": 850,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 2896,
+      "y": 459,
+      "width": 1136,
+      "height": 1140,
+      "collapsed": false
+    },
+    "app_clearinghouse": {
+      "x": 610,
+      "y": 358,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_billing": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_s4hana_finance": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_cac_coding": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "system_revenue_cycle": {
+      "x": 1477,
+      "y": 4330,
+      "width": 910,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_workday_hcm": {
+      "x": 644,
+      "y": 3793,
+      "width": 280,
+      "height": 211
+    },
+    "app_entra_id": {
+      "x": 1854,
+      "y": 45,
+      "width": 280,
+      "height": 211
+    },
+    "app_servicenow": {
+      "x": 671,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_siem_iomt_security": {
+      "x": 2896,
+      "y": 3560,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "inf_hospital_vmware-hosts-app_pharmacy_system": {
+      "startPoint": {
+        "x": 1007,
+        "y": 4751,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4439,
+        "y": 4990,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1007,
+          "y": 5270,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4439,
+          "y": 5270,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_hospital_vmware-hosts-app_lis": {
+      "startPoint": {
+        "x": 1027,
+        "y": 4681,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 4600,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1027,
+          "y": 4721,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1412,
+          "y": 4721,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1412,
+          "y": 4242,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 4242,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_hospital_vmware-hosts-app_ehr_legacy_onprem": {
+      "startPoint": {
+        "x": 987,
+        "y": 4821,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4439,
+        "y": 5830,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 987,
+          "y": 5815,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4439,
+          "y": 5815,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_hospital_vmware-hosts-app_ris_radiology": {
+      "startPoint": {
+        "x": 1017,
+        "y": 4716,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 4859,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1017,
+          "y": 5218,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 5218,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_hospital_vmware-hosts-app_biomed_cmms": {
+      "startPoint": {
+        "x": 997,
+        "y": 4786,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4439,
+        "y": 5571,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 997,
+          "y": 5664,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4439,
+          "y": 5664,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_lab_hosts-hosts-app_legacy_hl7_broker": {
+      "startPoint": {
+        "x": 987,
+        "y": 4180,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 628,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 987,
+          "y": 720,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 720,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_lab_hosts-hosts-app_legacy_fax_gateway": {
+      "startPoint": {
+        "x": 997,
+        "y": 4233,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 887,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 997,
+          "y": 754,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 754,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_storage-hosts-app_legacy_pacs": {
+      "startPoint": {
+        "x": 1037,
+        "y": 4545,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2821,
+        "y": 4341,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1037,
+          "y": 4704,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1402,
+          "y": 4704,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1402,
+          "y": 4225,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2821,
+          "y": 4225,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_storage-migrates_to-env_azure_prod": {
+      "startPoint": {
+        "x": 1017,
+        "y": 4439,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1392,
+        "y": 1928,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1017,
+          "y": 1950,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1392,
+          "y": 1950,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_fhir-hosts-app_fhir_gateway": {
+      "startPoint": {
+        "x": 2329,
+        "y": 2023.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3668,
+        "y": 885,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2329,
+          "y": 758,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3668,
+          "y": 758,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_fhir-hosts-comp_fhir_validator": {
+      "startPoint": {
+        "x": 2411,
+        "y": 2059,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3655,
+        "y": 907,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2411,
+          "y": 1043,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 1043,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 1013,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2940,
+          "y": 1013,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2940,
+          "y": 1298,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3655,
+          "y": 1298,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_aks-hosts-app_patient_portal": {
+      "startPoint": {
+        "x": 2421,
+        "y": 2822,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4449,
+        "y": 4499,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2421,
+          "y": 3875,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4449,
+          "y": 3875,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_aks-hosts-app_patient_mobile": {
+      "startPoint": {
+        "x": 2411,
+        "y": 2864,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4439,
+        "y": 4758,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2411,
+          "y": 3919,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4439,
+          "y": 3919,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_aks-hosts-app_bed_management": {
+      "startPoint": {
+        "x": 2431,
+        "y": 2780,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4459,
+        "y": 4240,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2431,
+          "y": 3831,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4459,
+          "y": 3831,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_aks-hosts-app_siem_iomt_security": {
+      "startPoint": {
+        "x": 2441,
+        "y": 2737,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2441,
+        "y": 3665,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_databricks-hosts-app_clinical_lakehouse": {
+      "startPoint": {
+        "x": 2421,
+        "y": 2219,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 1161,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2421,
+          "y": 1351,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 1351,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_databricks-hosts-comp_research_enclave": {
+      "startPoint": {
+        "x": 2431,
+        "y": 2262,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2821,
+        "y": 1171,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2431,
+          "y": 1395,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2821,
+          "y": 1395,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-app_ai_gateway": {
+      "startPoint": {
+        "x": 2501,
+        "y": 2521,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2811,
+        "y": 1456,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2501,
+          "y": 2665,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2811,
+          "y": 2665,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-comp_phi_scrubber": {
+      "startPoint": {
+        "x": 2491,
+        "y": 2542,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2821,
+        "y": 1466,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2491,
+          "y": 2682,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2821,
+          "y": 2682,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-agent_clinical_scribe": {
+      "startPoint": {
+        "x": 2511,
+        "y": 2500,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4459,
+        "y": 2083,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2511,
+          "y": 2538,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2831,
+          "y": 2538,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2831,
+          "y": 2646,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4459,
+          "y": 2646,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-agent_pharmacy_interaction": {
+      "startPoint": {
+        "x": 2481,
+        "y": 2563,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 4469,
+        "y": 2354,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2481,
+          "y": 2842,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4469,
+          "y": 2842,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-agent_prior_auth": {
+      "startPoint": {
+        "x": 2461,
+        "y": 2605,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2461,
+        "y": 3306,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_pacs_storage-hosts-app_cloud_pacs": {
+      "startPoint": {
+        "x": 2401,
+        "y": 3060,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3525,
+        "y": 4271,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2401,
+          "y": 3983,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2831,
+          "y": 3983,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2831,
+          "y": 4224,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3525,
+          "y": 4224,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_clinical_tenants-hosts-app_clearinghouse": {
+      "startPoint": {
+        "x": 364,
+        "y": 5809.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2067,
+        "y": 4793.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 5147,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2067,
+          "y": 5147,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_clinical_tenants-hosts-app_s4hana_finance": {
+      "startPoint": {
+        "x": 403,
+        "y": 5767,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1422,
+        "y": 4499,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 403,
+          "y": 477,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1422,
+          "y": 477,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_clinical_tenants-hosts-app_workday_hcm": {
+      "startPoint": {
+        "x": 413,
+        "y": 5788,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 413,
+        "y": 3898,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_saas_clinical_tenants-hosts-app_entra_id": {
+      "startPoint": {
+        "x": 383,
+        "y": 5725,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1392,
+        "y": 115,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 67,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1392,
+          "y": 67,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_ehr_legacy_onprem-migrates_to-app_cloud_ehr": {
+      "startPoint": {
+        "x": 5156,
+        "y": 5830,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 5156,
+        "y": 4928,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_ris_radiology-migrates_to-app_cloud_ehr": {
+      "startPoint": {
+        "x": 3263,
+        "y": 4858.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 5174,
+        "y": 4899,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 3263,
+          "y": 5119,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 5174,
+          "y": 5119,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_entra_id-serves-app_cloud_ehr": {
+      "startPoint": {
+        "x": 2401,
+        "y": 203,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 5156,
+        "y": 4818,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 4499,
+          "y": 203,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 4499,
+          "y": 4123,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 5156,
+          "y": 4123,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": -1049,
+        "y": -1473,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_entra_id-serves-app_ai_gateway": {
+      "startPoint": {
+        "x": 2811,
+        "y": 150,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2930,
+        "y": 1446,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2811,
+          "y": 618,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2930,
+          "y": 618,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

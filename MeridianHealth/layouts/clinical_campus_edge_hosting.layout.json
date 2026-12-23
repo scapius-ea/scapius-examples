@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "viewId": "clinical_campus_edge_hosting",
+  "revision": "sha256:83fe7cc7531e8e881d83b50d9f059acb295d75de9356b941b999edc7956ca793",
+  "updatedAtUtc": "2026-12-23T05:48:38.247778Z",
+  "nodes": {
+    "inf_hospital_vmware": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_legacy_lab_hosts": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_legacy_storage": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "env_hospital_dc": {
+      "x": 40,
+      "y": 828,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "inf_iomt_gateways": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_iomt_edge": {
+      "x": 40,
+      "y": 2724,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_ehr_legacy_onprem": {
+      "x": 29,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_pharmacy_system": {
+      "x": 29,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "comp_iomt_broker": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_iomt_telemetry": {
+      "x": 29,
+      "y": 841,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_biomed_cmms": {
+      "x": 29,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 775,
+      "y": 1894,
+      "width": 373,
+      "height": 1131,
+      "collapsed": false
+    },
+    "app_legacy_pacs": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_lis": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_ris_radiology": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_diagnostics": {
+      "x": 775,
+      "y": 1017,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_legacy_hl7_broker": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_fax_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_interop": {
+      "x": 775,
+      "y": 40,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    },
+    "app_legacy_billing": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_revenue_cycle": {
+      "x": 775,
+      "y": 658,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_hospital_vmware-hosts-app_ehr_legacy_onprem": {
+      "startPoint": {
+        "x": 393,
+        "y": 1551,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 393,
+        "y": 2323,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_hospital_vmware-hosts-app_biomed_cmms": {
+      "startPoint": {
+        "x": 277,
+        "y": 1621,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 871,
+        "y": 2476,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 192,
+          "y": 2574,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_lab_hosts-hosts-app_legacy_fax_gateway": {
+      "startPoint": {
+        "x": 383,
+        "y": 963,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 383,
+        "y": 210,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

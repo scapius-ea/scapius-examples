@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "viewId": "cloud_phi_hosting",
+  "revision": "sha256:f5e8daaa62572be1e1453e54cdb40aafd8b3aa5fd6cdd14cc00286d6bcceba28",
+  "updatedAtUtc": "2026-12-23T05:47:41.929896Z",
+  "nodes": {
+    "inf_azure_fhir": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_aks": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_databricks": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_ai": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_pacs_storage": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_prod": {
+      "x": 40,
+      "y": 526,
+      "width": 324,
+      "height": 1331,
+      "collapsed": false
+    },
+    "inf_saas_clinical_tenants": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_saas_clinical": {
+      "x": 40,
+      "y": 2845,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_clinical_scribe": {
+      "x": 1439,
+      "y": 1172,
+      "width": 280,
+      "height": 211
+    },
+    "agent_radiology_vision": {
+      "x": 789,
+      "y": 1465,
+      "width": 280,
+      "height": 211
+    },
+    "agent_sepsis_monitor": {
+      "x": 789,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ehr_orders": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_cloud_ehr": {
+      "x": 24,
+      "y": 582,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_patient_portal": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_patient_mobile": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_clinical_core": {
+      "x": 789,
+      "y": 2095,
+      "width": 368,
+      "height": 872,
+      "collapsed": false
+    },
+    "app_cloud_pacs": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_diagnostics": {
+      "x": 789,
+      "y": 1736,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_fhir_validator": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_fhir_gateway": {
+      "x": 29,
+      "y": 386,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_clinical_lakehouse": {
+      "x": 29,
+      "y": 64,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 29,
+      "y": 708,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 789,
+      "y": 311,
+      "width": 373,
+      "height": 998,
+      "collapsed": false
+    },
+    "app_clearinghouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_revenue_cycle": {
+      "x": 789,
+      "y": 3035,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_azure_aks-hosts-app_patient_mobile": {
+      "startPoint": {
+        "x": 383,
+        "y": 1766,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 383,
+        "y": 2524,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_azure_ai-hosts-agent_clinical_scribe": {
+      "startPoint": {
+        "x": 423,
+        "y": 1234,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1359,
+        "y": 1312,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 423,
+          "y": 1377,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1359,
+          "y": 1377,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

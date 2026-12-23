@@ -1,0 +1,159 @@
+layer "Business Architecture" {
+
+    value_stream vs_order_to_delivery "Order to Delivery (Omnichannel)" {
+        description "From shopper browse and checkout through distributed routing, picking, shipping and doorstep delivery"
+        owner "Chief Supply Chain Officer"
+        tags ["ValueStream", "Omnichannel", "Fulfilment"]
+
+        stage stage_browse_buy "Browse and Checkout" {
+            order 1
+            attr lead_time "Minutes"
+        }
+        stage stage_fraud_auth "Fraud Check and Auth" {
+            order 2
+            attr lead_time "Under 2 seconds"
+        }
+        stage stage_source_route "Source and Route Order" {
+            order 3
+            attr lead_time "Under 30 seconds"
+        }
+        stage stage_pick_pack "Pick, Pack and Stage" {
+            order 4
+            attr lead_time "2 to 8 hours"
+        }
+        stage stage_ship_deliver "Carrier Ship and Deliver" {
+            order 5
+            attr lead_time "1 to 3 days"
+        }
+    }
+
+    value_stream vs_concept_to_shelf "Concept to Shelf (Merchandising)" {
+        description "From seasonal range design and supplier sourcing through DC receipt, allocation and pricing"
+        owner "Chief Merchandising Officer"
+        tags ["ValueStream", "Merchandising", "Sourcing"]
+
+        stage stage_range_plan "Range and Assortment Plan" {
+            order 1
+            attr lead_time "4 to 8 weeks"
+        }
+        stage stage_source_po "Source and Issue PO" {
+            order 2
+            attr lead_time "2 to 6 weeks"
+        }
+        stage stage_receive_allocate "Receive and Allocate" {
+            order 3
+            attr lead_time "3 to 7 days"
+        }
+        stage stage_price_markdown "Launch, Price and Markdown" {
+            order 4
+            attr lead_time "Season-long"
+        }
+    }
+
+    value_stream vs_returns_recovery "Return to Resale Recovery" {
+        description "From customer return request through inspection, refund, restock or liquidation"
+        owner "VP Logistics"
+        tags ["ValueStream", "Returns", "Reverse Logistics"]
+
+        stage stage_return_request "Return Request" {
+            order 1
+            attr lead_time "Minutes"
+        }
+        stage stage_return_receive "Receive and Inspect" {
+            order 2
+            attr lead_time "2 to 5 days"
+        }
+        stage stage_refund_issue "Issue Refund or Credit" {
+            order 3
+            attr lead_time "Under 48 hours"
+        }
+        stage stage_restock_liquidate "Restock or Liquidate" {
+            order 4
+            attr lead_time "1 to 3 days"
+        }
+    }
+
+    value_stream vs_loyalty_retention "Acquire to Retain (Loyalty)" {
+        description "Turning first-time shoppers into repeat loyalty members using CDP and personalised offers"
+        owner "Chief Marketing Officer"
+        tags ["ValueStream", "Loyalty", "Marketing"]
+
+        stage stage_acquire_enrol "Acquire and Enrol" {
+            order 1
+            attr lead_time "Minutes"
+        }
+        stage stage_profile_segment "Unify Profile and Segment" {
+            order 2
+            attr lead_time "Real time"
+        }
+        stage stage_personalise_offer "Personalise Offer" {
+            order 3
+            attr lead_time "Under 5 minutes"
+        }
+        stage stage_redeem_retain "Redeem and Retain" {
+            order 4
+            attr lead_time "30 to 90 days"
+        }
+    }
+
+    proc_online_checkout realizes stage_browse_buy "Captures online orders"
+    proc_fraud_review realizes stage_fraud_auth "Scores and authorises payment"
+    proc_order_routing realizes stage_source_route "Selects DC or store"
+    proc_dc_fulfilment realizes stage_pick_pack "Picks and packs order"
+    proc_bopis_pickup realizes stage_pick_pack "Picks BOPIS orders"
+    proc_dc_fulfilment realizes stage_ship_deliver "Dispatches carrier shipments"
+
+    proc_demand_forecast realizes stage_range_plan "Guides seasonal range"
+    proc_supplier_po realizes stage_source_po "Issues supplier POs"
+    proc_store_replenishment realizes stage_receive_allocate "Allocates to stores"
+    proc_pricing_markdown realizes stage_price_markdown "Runs promotions and markdowns"
+
+    proc_returns_reverse realizes stage_return_request "Starts return workflow"
+    proc_returns_reverse realizes stage_return_receive "Inspects returned item"
+    proc_customer_support realizes stage_refund_issue "Approves exception refunds"
+    proc_returns_reverse realizes stage_restock_liquidate "Dispositions returned goods"
+
+    proc_campaign_execution realizes stage_acquire_enrol "Runs acquisition campaigns"
+    proc_campaign_execution realizes stage_profile_segment "Builds audience segments"
+    proc_campaign_execution realizes stage_personalise_offer "Delivers targeted offers"
+    proc_pos_checkout realizes stage_redeem_retain "Redeems loyalty points in store"
+
+    proc_order_routing realizes vs_order_to_delivery "Core routing engine"
+    proc_pricing_markdown realizes vs_concept_to_shelf "Margin control"
+    proc_returns_reverse realizes vs_returns_recovery "Core reverse process"
+    proc_campaign_execution realizes vs_loyalty_retention "Core retention process"
+
+    // Capabilities and AI agents attached to stages (enables full 2-hop value stream cards)
+    cap_web_storefront realizes stage_browse_buy "Digital storefronts"
+    cap_mobile_commerce realizes stage_browse_buy "Mobile shopping app"
+    cap_payments_fraud realizes stage_fraud_auth "Payment auth and fraud scoring"
+    cap_oms_atp realizes stage_source_route "Order sourcing and global ATP"
+    cap_warehouse_wms realizes stage_pick_pack "DC picking and packing"
+    cap_bopis_clienteling realizes stage_pick_pack "Store click-and-collect picking"
+    cap_tms_returns realizes stage_ship_deliver "Carrier dispatch and tracking"
+    agent_shopping_concierge realizes stage_browse_buy "Assists product discovery"
+    agent_order_sourcer realizes stage_source_route "Optimises node allocation"
+
+    cap_demand_planning realizes stage_range_plan "Forecasting and safety stock"
+    cap_assortment_allocation realizes stage_range_plan "Range and assortment planning"
+    cap_procurement_vendor realizes stage_source_po "Supplier POs and EDI"
+    cap_pim_plm realizes stage_source_po "Product data and private-label specs"
+    cap_warehouse_wms realizes stage_receive_allocate "Inbound receipt and allocation"
+    cap_pricing_promotions realizes stage_price_markdown "Pricing, promos and markdowns"
+    agent_demand_forecaster realizes stage_range_plan "Automated weekly forecast"
+    agent_dynamic_pricer realizes stage_price_markdown "Dynamic price proposals"
+    agent_markdown_advisor realizes stage_price_markdown "Clearance markdown curves"
+
+    cap_tms_returns realizes stage_return_request "Return portal and label"
+    cap_warehouse_wms realizes stage_return_receive "Receiving and grading"
+    cap_customer_service realizes stage_refund_issue "Refund approval and care"
+    cap_payments_fraud realizes stage_refund_issue "Refund disbursement"
+    agent_returns_triage realizes stage_return_receive "Automated grading disposition"
+    agent_support_resolver realizes stage_refund_issue "Self-service resolution"
+
+    cap_web_storefront realizes stage_acquire_enrol "Account sign-up and enrolment"
+    cap_cdp_loyalty realizes stage_profile_segment "Identity graph and segmentation"
+    cap_marketing_automation realizes stage_personalise_offer "Triggered omnichannel offers"
+    cap_pos_checkout realizes stage_redeem_retain "In-store loyalty redemption"
+    agent_campaign_copy realizes stage_personalise_offer "Dynamic offer copy"
+}

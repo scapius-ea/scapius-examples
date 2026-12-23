@@ -1,0 +1,1104 @@
+layer "Application Architecture" {
+
+    // ==========================================================
+    // 1. Plant control and automation (legacy OT core)
+    // ==========================================================
+    system system_plant_control "Plant Control and Automation" {
+        description "Supervisory control, historian and distributed control for crushing, milling and conveying at the Pilbara and Queensland plants"
+        owner "Process Control Manager"
+        tags ["OT", "SCADA", "Legacy"]
+        criticality "Mission-Critical"
+        attr risk_level "Critical"
+        attr sla_target "99.5% plant availability"
+        status "Active"
+        tier "Tier-1"
+        time "Migrate"
+        deployment_model "On-Premises"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2004-06-01" }
+        attr site_scope "All Sites"
+        attr vendor_name "Multiple OT Vendors"
+
+        app app_legacy_scada "Legacy SCADA (Citect 7.2)" {
+            description "Plant supervisory screens and alarm handling on Windows Server 2008, out of vendor support since 2020"
+            owner "Process Control Manager"
+            tags ["SCADA", "Windows 2008", "End of Support"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            version "7.2"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 380000 unit year }
+            score { business_value 4.2 tech_fit 1.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle {
+                phase Run start "2004-06-01" end "2027-02-27"
+                phase Retire start "2027-02-28"
+            }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "Schneider Electric"
+            attr site_scope "Pilbara Iron Ore"
+            attr rto "4 hours"
+
+            relationships {
+                this realizes cap_process_control "Operator screens and alarms for Pilbara plants"
+                this serves act_control_room_operator "Operator interface for crushers and mills"
+                this serves proc_plant_control "Primary tool for plant control"
+                this writes data_scada_tags "Writes tag values to the historian"
+                this migrates_to app_modern_scada "Replacement planned site by site through 2027"
+                this flows_to app_aveva_historian "Streams tag values every second"
+            }
+        }
+
+        app app_modern_scada "AVEVA System Platform on Edge" {
+            description "Replacement supervisory platform running on Azure Stack Edge nodes at each site"
+            owner "Process Control Manager"
+            tags ["SCADA", "Edge", "Modernization"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2023 R2"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 520000 unit year }
+            score { business_value 9.0 tech_fit 8.6 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle {
+                phase Build start "2025-09-01" end "2026-06-30"
+                phase Run start "2026-07-01"
+            }
+            attr delivery_model "Vendor Package, Edge Hosted"
+            attr vendor_name "AVEVA"
+            attr site_scope "Queensland Copper-Gold"
+
+            relationships {
+                this realizes cap_process_control "Supervisory control for the Queensland plant and first Pilbara circuits"
+                this serves act_control_room_operator "Operator interface on the new platform"
+                this serves proc_plant_control "Replaces the legacy SCADA screens"
+                this writes data_scada_tags "Publishes tag values to the lakehouse"
+                this flows_to app_edge_gateway "Publishes tags over OPC UA"
+            }
+        }
+
+        app app_aveva_historian "Process Historian (PI 2014)" {
+            description "On-premises time series historian holding plant tag history, queried by engineers through Excel add-ins"
+            owner "Process Control Manager"
+            tags ["Historian", "Time Series", "Legacy"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            version "2014"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 210000 unit year }
+            score { business_value 7.8 tech_fit 3.5 }
+            security { confidentiality "Medium" integrity "High" availability "High" }
+            lifecycle { phase Run start "2014-03-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "AVEVA"
+
+            component comp_historian_collector "Historian Interface Collectors" {
+                description "Interface nodes that poll PLCs and the legacy SCADA"
+                technology "OPC DA"
+                api_type "Event"
+                version "3.4"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_process_optimisation "Source of plant history for engineers"
+                this serves act_control_room_operator "Trend displays"
+                this writes data_scada_tags "Stores plant tag history"
+                this flows_to app_databricks_lakehouse "Nightly batch export of tag history"
+                this migrates_to app_databricks_lakehouse "History moves to the lakehouse and the historian is retired"
+            }
+        }
+
+        app app_dcs_honeywell "Distributed Control System (Experion)" {
+            description "Process control for the concentrator and thickeners at the Queensland site"
+            owner "Process Control Manager"
+            tags ["DCS", "OT"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            version "R520"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 460000 unit year }
+            score { business_value 4.8 tech_fit 6.0 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2016-05-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "Honeywell"
+            attr site_scope "Queensland Copper-Gold"
+
+            relationships {
+                this realizes cap_process_control "Control of the concentrator circuits"
+                this serves act_control_room_operator "Operator stations in the concentrator control room"
+                this writes data_scada_tags "Writes tag values to the historian"
+                this flows_to app_aveva_historian "Streams tag values"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 2. Mine operations
+    // ==========================================================
+    system system_mine_operations "Mine Operations Platform" {
+        description "Geology, planning, dispatch and autonomous haulage applications used from exploration drilling to the haul road"
+        owner "General Manager Mining"
+        tags ["Mining", "Fleet", "Planning"]
+        criticality "Mission-Critical"
+        attr risk_level "High"
+        attr sla_target "99.9% during production shifts"
+        status "Active"
+        tier "Tier-1"
+        time "Tolerate"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2008-01-01" }
+        attr site_scope "Pilbara Iron Ore"
+
+        app app_vulcan_geology "Geological Modelling (Vulcan)" {
+            description "Desktop modelling of drill hole data, geological domains and block models"
+            owner "Principal Geologist"
+            tags ["Geology", "Modelling", "Desktop"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "2023"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 4.7 tech_fit 6.4 }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2012-01-01" }
+            attr delivery_model "Vendor Package, Desktop"
+            attr vendor_name "Maptek"
+
+            relationships {
+                this realizes cap_geological_modelling "Primary modelling tool"
+                this realizes cap_resource_estimation "Produces the resource block model"
+                this realizes cap_grade_control "Grade control block models"
+                this serves act_geologist "Daily modelling tool"
+                this reads data_drill_assay "Reads drill hole and assay data"
+                this writes data_resource_model "Publishes block models"
+            }
+        }
+
+        app app_deswik_planning "Mine Planning (Deswik)" {
+            description "Pit design, scheduling and haulage simulation for long and short term plans"
+            owner "Principal Mine Planner"
+            tags ["Planning", "Scheduling"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "2024.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 290000 unit year }
+            score { business_value 4.6 tech_fit 7.0 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2016-01-01" }
+            attr delivery_model "Vendor Package, Desktop"
+            attr vendor_name "Deswik"
+
+            relationships {
+                this realizes cap_long_term_planning "Pit design and life of mine schedule"
+                this realizes cap_short_term_dispatch "Short interval schedules"
+                this serves act_mine_planner "Daily planning tool"
+                this reads data_resource_model "Uses the block model for scheduling"
+                this flows_to app_fleet_management "Loads shift plans into dispatch"
+            }
+        }
+
+        app app_blast_design "Blast Design Suite" {
+            description "Blast pattern design, charging plans and fragmentation reconciliation"
+            owner "Drill and Blast Superintendent"
+            tags ["Drill and Blast"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "5.2"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 150000 unit year }
+            score { business_value 4.4 tech_fit 6.0 }
+            security { confidentiality "Medium" integrity "Critical" availability "Medium" }
+            lifecycle { phase Run start "2014-01-01" }
+            attr delivery_model "Vendor Package, Desktop"
+            attr vendor_name "Explosives Supplier"
+
+            relationships {
+                this realizes cap_drill_blast "Blast design tool"
+                this serves act_drill_blast_contractor "Receives approved patterns"
+                this serves proc_blast_design "Design and approval workflow"
+                this reads data_drill_assay "Uses hole data for charging design"
+            }
+        }
+
+        app app_legacy_dispatch "Legacy Fleet Dispatch (v8)" {
+            description "Original truck dispatch server running on a single on-premises host at the Pilbara operations centre"
+            owner "Mine Operations Superintendent"
+            tags ["Dispatch", "Legacy", "Single Server"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            version "8.0"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 260000 unit year }
+            score { business_value 4.0 tech_fit 1.8 }
+            security { confidentiality "Medium" integrity "High" availability "Critical" }
+            lifecycle {
+                phase Run start "2008-01-01" end "2027-04-29"
+                phase Retire start "2027-04-30"
+            }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "Fleet Systems Vendor"
+            attr rto "8 hours"
+
+            relationships {
+                this realizes cap_short_term_dispatch "Dispatch for the older Pilbara pits"
+                this serves act_dispatcher "Dispatch console"
+                this serves proc_truck_dispatch "Assigns trucks to shovels"
+                this writes data_fleet_telemetry "Writes cycle and position data"
+                this migrates_to app_fleet_management "Pits move across by Q1 2027"
+            }
+        }
+
+        app app_fleet_management "Fleet Management System (MineStar)" {
+            description "Current fleet dispatch, health monitoring and operator guidance for manned trucks and loaders"
+            owner "Mine Operations Superintendent"
+            tags ["Fleet", "Dispatch", "Telemetry"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            version "2023"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 780000 unit year }
+            score { business_value 4.9 tech_fit 7.4 }
+            security { confidentiality "Medium" integrity "High" availability "Critical" }
+            lifecycle { phase Run start "2019-06-01" }
+            attr delivery_model "Vendor Package, Hybrid"
+            attr vendor_name "Caterpillar"
+
+            relationships {
+                this realizes cap_short_term_dispatch "Primary dispatch system"
+                this realizes cap_load_haul "Controls manned fleet cycles"
+                this serves act_dispatcher "Dispatch console"
+                this serves proc_truck_dispatch "Assigns trucks to shovels"
+                this writes data_fleet_telemetry "Writes cycle, payload and position data"
+                this flows_to app_edge_gateway "Publishes truck telemetry"
+            }
+        }
+
+        app app_autonomous_haulage "Autonomous Haulage System" {
+            description "Driverless truck control, geofencing and obstacle detection on the Pilbara haul roads"
+            owner "Head of Autonomy"
+            tags ["Autonomy", "Haulage", "Safety Critical"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "9.2"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 1850000 unit year }
+            score { business_value 9.7 tech_fit 8.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2020-02-01" }
+            attr delivery_model "Vendor Package, Edge Hosted"
+            attr vendor_name "Komatsu"
+            attr fleet_size "62 driverless trucks"
+
+            relationships {
+                this realizes cap_load_haul "Driverless haulage"
+                this serves act_dispatcher "Autonomous fleet supervision"
+                this reads data_fleet_telemetry "Uses fleet state and haul road data"
+                this writes data_fleet_telemetry "Writes autonomous cycle data"
+                this flows_to app_edge_gateway "Publishes truck sensor summaries"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 3. ERP and corporate systems
+    // ==========================================================
+    system system_erp "Enterprise Resource Planning" {
+        description "Finance, supply chain, payroll and payments across the group, part way through a move from SAP ECC to S/4HANA"
+        owner "Chief Financial Officer"
+        tags ["ERP", "Finance", "Migration"]
+        criticality "Business-Critical"
+        attr risk_level "High"
+        attr sla_target "99.5% during business hours"
+        status "Active"
+        tier "Tier-1"
+        time "Migrate"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2009-07-01" }
+        attr site_scope "Corporate"
+
+        app app_sap_ecc "SAP ECC 6.0" {
+            description "Core finance, purchasing, inventory and plant maintenance records on Oracle, with mainstream vendor support ending in 2027"
+            owner "Group Financial Controller"
+            tags ["SAP", "ERP", "Oracle", "Legacy"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            version "EHP7"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 2400000 unit year }
+            score { business_value 8.6 tech_fit 3.2 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2009-07-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "SAP"
+            attr rto "4 hours"
+            attr rpo "15 minutes"
+
+            component comp_oracle_ecc_db "Oracle 12c Database" {
+                description "Primary ECC database on an aging two-node cluster"
+                technology "Oracle 12c"
+                api_type "SQL"
+                version "12.2"
+                status "Active"
+                time "Migrate"
+            }
+
+            component comp_sap_po "SAP PO Integration Hub" {
+                description "Point to point and SOAP interfaces to maintenance, payroll and sales tools"
+                technology "SAP PO 7.5"
+                api_type "SOAP"
+                version "7.5"
+                status "Active"
+                time "Migrate"
+            }
+
+            relationships {
+                this realizes cap_finance_procurement "General ledger, accounts payable and purchasing"
+                this realizes cap_spares_inventory "Inventory and goods movements"
+                this serves proc_procure_to_pay "Purchase to pay execution"
+                this reads data_vendor_master "Vendor and bank details"
+                this writes data_financial_ledger "Posts ledger entries"
+                this migrates_to app_s4hana "Cutover planned for Q3 2027"
+                this flows_to app_maximo "Work order cost postings and spares reservations"
+            }
+        }
+
+        app app_s4hana "SAP S/4HANA Cloud (RISE)" {
+            description "Target ERP for finance, procurement and inventory, in the design and build phase"
+            owner "Group Financial Controller"
+            tags ["SAP", "ERP", "Cloud", "Migration Target"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2023"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1700000 unit year }
+            score { business_value 9.3 tech_fit 8.9 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Build start "2026-03-01" end "2027-09-30"
+                phase Run start "2027-10-01"
+            }
+            attr delivery_model "SaaS, Vendor Managed"
+            attr vendor_name "SAP"
+
+            relationships {
+                this realizes cap_finance_procurement "Target finance and purchasing platform"
+                this realizes cap_spares_inventory "Target inventory platform"
+                this reads data_vendor_master "Vendor master after cleansing"
+                this writes data_financial_ledger "Target ledger"
+                this flows_to app_databricks_lakehouse "Daily finance and inventory extracts"
+            }
+        }
+
+        app app_payroll_as400 "Legacy Payroll (AS/400)" {
+            description "RPG payroll for award and enterprise agreement rules, maintained by two contractors"
+            owner "Chief People Officer"
+            tags ["Payroll", "AS/400", "Legacy", "Key Person Risk"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            version "7.3"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 320000 unit year }
+            score { business_value 3.5 tech_fit 1.2 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Run start "1998-01-01" end "2027-05-30"
+                phase Retire start "2027-05-31"
+            }
+            attr delivery_model "In-House RPG Code"
+            attr vendor_name "IBM Power Systems"
+            attr rpo "24 hours"
+
+            relationships {
+                this realizes cap_workforce "Fortnightly pay calculation"
+                this serves proc_roster_payroll "Calculates pay"
+                this reads data_employee_records "Employee pay and award data"
+                this writes data_employee_records "Pay results"
+                this flows_to app_sap_ecc "Journal postings to the ledger"
+                this migrates_to app_workday_hcm "Payroll moves to Workday in the next pay cycle after cutover"
+            }
+        }
+
+        app app_sales_workbook "Sales Contract Workbook" {
+            description "Excel workbooks with SQL Server back end for contract pricing, nominations and provisional invoices"
+            owner "Head of Commercial Operations"
+            tags ["Sales", "Excel", "End User Computing"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            version "2012"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 90000 unit year }
+            score { business_value 8.0 tech_fit 2.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2010-03-01" }
+            attr delivery_model "In-House End User Computing"
+            attr vendor_name "Internal"
+
+            relationships {
+                this realizes cap_sales_contracts "Contract pricing and invoicing"
+                this serves act_steel_mill_customer "Issues provisional invoices"
+                this reads data_sales_contracts "Contract terms and pricing formulas"
+                this writes data_sales_contracts "Nominations and invoices"
+                this flows_to app_sap_ecc "Invoices keyed into the ledger"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 4. Data and AI platform
+    // ==========================================================
+    system system_data_ai "Data and AI Platform" {
+        description "Azure lakehouse, edge ingestion and AI gateway that host analytics, models and agent workflows"
+        owner "Head of Data and Analytics"
+        tags ["Data", "AI", "Azure", "Lakehouse"]
+        criticality "Business-Critical"
+        attr risk_level "Medium"
+        attr sla_target "99.9% for platform services"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Cloud"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2024-03-01" }
+        attr site_scope "All Sites"
+
+        app app_databricks_lakehouse "Operational Lakehouse (Databricks)" {
+            description "Delta Lake tables for plant, fleet, maintenance and finance data, with feature stores and model training"
+            owner "Head of Data and Analytics"
+            tags ["Lakehouse", "Databricks", "Delta Lake"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "Runtime 15"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1250000 unit year }
+            score { business_value 9.5 tech_fit 9.2 }
+            security { confidentiality "High" integrity "High" availability "High" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr delivery_model "In-House on Vendor Platform"
+            attr vendor_name "Databricks"
+            attr runtime_language "Python 3.11 and SQL"
+
+            component comp_delta_lake "Delta Lake Storage" {
+                description "Bronze, silver and gold tables on ADLS Gen2"
+                technology "Delta Lake"
+                api_type "SQL"
+                version "3.1"
+                status "Active"
+                time "Invest"
+            }
+
+            component comp_unity_catalog "Unity Catalog" {
+                description "Data catalogue, lineage and access policies"
+                technology "Unity Catalog"
+                api_type "REST"
+                version "1.0"
+                status "Active"
+                time "Invest"
+            }
+
+            relationships {
+                this realizes cap_data_ai "Core data platform"
+                this realizes cap_process_optimisation "Plant data for throughput and recovery analysis"
+                this serves act_data_scientist "Notebook and model workspace"
+                this reads data_scada_tags "Tag history and live tags"
+                this reads data_fleet_telemetry "Truck cycle and position data"
+                this reads data_work_orders "Maintenance history"
+                this reads data_drill_assay "Assay results"
+                this writes data_equipment_condition "Condition scores and health indexes"
+                this writes data_ai_prompt_logs "Stores model and agent logs"
+                this flows_to app_power_bi "Serves curated gold tables"
+                this flows_to app_ai_gateway "Supplies curated operational context"
+            }
+        }
+
+        app app_edge_gateway "Edge Telemetry Gateway" {
+            description "Site gateways that collect OPC UA and MQTT data from plant, fleet and sensors and send it to Azure"
+            owner "Lead OT Integration Engineer"
+            tags ["Edge", "IoT", "OPC UA", "MQTT"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2.8"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 430000 unit year }
+            score { business_value 8.8 tech_fit 8.7 }
+            security { confidentiality "Medium" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2024-09-01" }
+            attr delivery_model "In-House on Vendor Platform"
+            attr vendor_name "Microsoft"
+
+            component comp_opc_ua_connector "OPC UA Connector" {
+                description "Reads tags from the SCADA, DCS and PLC layer"
+                technology "OPC UA"
+                api_type "Event"
+                version "2.1"
+                status "Active"
+                time "Invest"
+            }
+
+            component comp_mqtt_broker "MQTT Broker" {
+                description "Local broker for fleet and sensor messages, with store and forward when the link drops"
+                technology "MQTT 5"
+                api_type "Event"
+                version "5.0"
+                status "Active"
+                time "Invest"
+            }
+
+            relationships {
+                this realizes cap_data_ai "Brings operational data into the platform"
+                this writes data_scada_tags "Forwards tag values to the lakehouse"
+                this reads data_fleet_telemetry "Reads truck telemetry"
+                this flows_to app_databricks_lakehouse "Streams through Event Hubs"
+            }
+        }
+
+        app app_ai_gateway "AI Gateway and Model Registry" {
+            description "Single entry point to Azure OpenAI and internal models, with prompt filtering, logging, quota and model versioning"
+            owner "Head of Data and Analytics"
+            tags ["AI", "Gateway", "LLM", "MLOps"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "1.4"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 540000 unit year }
+            score { business_value 9.1 tech_fit 8.9 }
+            security { confidentiality "High" integrity "High" availability "High" }
+            lifecycle { phase Run start "2025-04-01" }
+            attr delivery_model "In-House Cloud-Native"
+            attr vendor_name "Microsoft"
+            attr runtime_language "Python 3.12"
+
+            component comp_prompt_shield "Prompt and Content Filter" {
+                description "Screens prompts and responses for injection, sensitive data and unsafe content"
+                technology "Azure AI Content Safety"
+                api_type "REST"
+                version "2024-09"
+                status "Active"
+                time "Invest"
+            }
+
+            component comp_model_registry "Model Registry" {
+                description "Versioned models, evaluation results and approval status"
+                technology "MLflow"
+                api_type "REST"
+                version "2.14"
+                status "Active"
+                time "Invest"
+            }
+
+            relationships {
+                this realizes cap_data_ai "Controls how agents and applications use models"
+                this serves act_data_scientist "Model and prompt management"
+                this serves agent_geologist_copilot "Model access and logging"
+                this serves agent_knowledge_assistant "Model access and logging"
+                this serves agent_hse_triage "Model access and logging"
+                this serves agent_procurement_assistant "Model access and logging"
+                this serves agent_esg_reporter "Model access and logging"
+                this writes data_ai_prompt_logs "Logs prompts, responses and filter results"
+            }
+        }
+
+        app app_power_bi "Power BI Reporting" {
+            description "Dashboards for production, maintenance, safety and finance"
+            owner "Head of Data and Analytics"
+            tags ["Reporting", "BI", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 260000 unit year }
+            score { business_value 8.2 tech_fit 8.8 }
+            security { confidentiality "High" integrity "Medium" availability "Medium" }
+            lifecycle { phase Run start "2022-01-01" }
+            attr delivery_model "SaaS"
+            attr vendor_name "Microsoft"
+
+            relationships {
+                this realizes cap_process_optimisation "Throughput and recovery reporting"
+                this serves act_site_gm "Daily site performance"
+                this serves act_reliability_engineer "Reliability dashboards"
+                this reads data_work_orders "Maintenance reporting"
+                this reads data_incident_records "Safety reporting"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 5. Maintenance, HSE and sustainability
+    // ==========================================================
+    system system_asset_maintenance "Asset Maintenance Platform" {
+        description "Work management and condition monitoring for fixed plant and mobile fleet"
+        owner "Head of Asset Management"
+        tags ["Maintenance", "Reliability"]
+        criticality "Business-Critical"
+        attr risk_level "Medium"
+        attr sla_target "99.5% during planning hours"
+        status "Active"
+        tier "Tier-1"
+        time "Tolerate"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2012-01-01" }
+        attr site_scope "All Sites"
+
+        app app_maximo "Maintenance Management (Maximo 7.6)" {
+            description "Work orders, asset registers, preventive maintenance schedules and spares reservations"
+            owner "Maintenance Planning Manager"
+            tags ["Maximo", "EAM", "Work Orders"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            version "7.6.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 880000 unit year }
+            score { business_value 4.8 tech_fit 5.4 }
+            security { confidentiality "Medium" integrity "High" availability "High" }
+            lifecycle { phase Run start "2012-01-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "IBM"
+
+            relationships {
+                this realizes cap_maintenance_planning "Work management system of record"
+                this serves act_maintenance_planner "Daily planning tool"
+                this serves proc_work_order "Work order execution"
+                this writes data_work_orders "Work orders, failure codes and labour hours"
+                this flows_to app_databricks_lakehouse "Nightly extract of work orders and asset history"
+            }
+        }
+
+        app app_condition_monitoring "Condition Monitoring Platform" {
+            description "Vibration, oil and thermography data from mills, crushers, conveyors and trucks, with alert thresholds"
+            owner "Reliability Engineering Manager"
+            tags ["Condition Monitoring", "Vibration", "IoT"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            version "6.1"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 360000 unit year }
+            score { business_value 8.9 tech_fit 8.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Build start "2025-07-01" end "2026-09-30"
+                phase Run start "2026-10-01"
+            }
+            attr delivery_model "SaaS"
+            attr vendor_name "Condition Monitoring Vendor"
+
+            relationships {
+                this realizes cap_condition_monitoring "Sensor monitoring and alerting"
+                this serves act_reliability_engineer "Alert review"
+                this serves proc_condition_review "Alert source"
+                this writes data_equipment_condition "Vibration and oil readings"
+                this flows_to app_databricks_lakehouse "Streams sensor data for model training"
+            }
+        }
+    }
+
+    system system_hsec "HSE and Sustainability Platform" {
+        description "Safety, permits, tailings surveillance, emissions and heritage records"
+        owner "Chief Sustainability Officer"
+        tags ["HSE", "ESG", "Compliance"]
+        criticality "Mission-Critical"
+        attr risk_level "High"
+        attr sla_target "99.5% for safety reporting"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2016-01-01" }
+        attr site_scope "All Sites"
+
+        app app_intelex_hse "HSE Management (Intelex)" {
+            description "Incident reporting, investigations, inspections, critical control verification and corrective actions"
+            owner "Head of Safety"
+            tags ["HSE", "Incidents", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 420000 unit year }
+            score { business_value 9.6 tech_fit 8.0 }
+            security { confidentiality "High" integrity "High" availability "High" }
+            lifecycle { phase Run start "2021-06-01" }
+            attr delivery_model "SaaS"
+            attr vendor_name "Intelex"
+
+            relationships {
+                this realizes cap_safety_management "Incident and control management"
+                this serves act_hse_advisor "Daily tool"
+                this serves proc_incident_reporting "Incident register and investigation"
+                this writes data_incident_records "Incident and investigation records"
+                this reads data_medical_fitness "Fitness for work status in investigations"
+                this flows_to app_databricks_lakehouse "Daily incident extract"
+            }
+        }
+
+        app app_permit_access "Permit to Work (Access Database)" {
+            description "Microsoft Access forms with a shared network file for permits, held on a site file server and printed for sign-off"
+            owner "Head of Safety"
+            tags ["Permits", "Access", "End User Computing", "Legacy"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            version "2010"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 40000 unit year }
+            score { business_value 3.2 tech_fit 1.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2009-01-01" end "2027-03-14"
+                phase Retire start "2027-03-15"
+            }
+            attr delivery_model "In-House End User Computing"
+            attr vendor_name "Internal"
+
+            relationships {
+                this realizes cap_safety_management "Permit issue and isolation records"
+                this serves act_hse_advisor "Permit register"
+                this serves proc_permit_to_work "Permit forms and sign-off"
+                this writes data_incident_records "Permit exceptions and near misses"
+                this migrates_to app_intelex_hse "Permits move to the HSE platform"
+            }
+        }
+
+        app app_tailings_monitoring "Tailings Monitoring Platform" {
+            description "Piezometer, inclinometer and radar data from tailings storage facilities, with alarm rules and engineer review"
+            owner "Head of Environment"
+            tags ["Tailings", "Geotechnical", "GISTM"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "4.0"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 310000 unit year }
+            score { business_value 9.5 tech_fit 8.0 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2021-01-01" }
+            attr delivery_model "SaaS"
+            attr vendor_name "Geotechnical Monitoring Vendor"
+
+            relationships {
+                this realizes cap_environment_tailings "Dam surveillance"
+                this serves proc_tailings_inspection "Instrument review"
+                this serves act_mining_regulator "Quarterly surveillance reports"
+                this writes data_tailings_sensor "Instrument readings and alarms"
+            }
+        }
+
+        app app_carbon_platform "Carbon Accounting Platform" {
+            description "Collects fuel, electricity and production data and calculates emissions for NGER and annual disclosure"
+            owner "Head of ESG"
+            tags ["Emissions", "NGER", "ESG"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 180000 unit year }
+            score { business_value 8.6 tech_fit 8.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2023-07-01" }
+            attr delivery_model "SaaS"
+            attr vendor_name "Carbon Accounting Vendor"
+
+            relationships {
+                this realizes cap_emissions_esg "Emissions calculation"
+                this serves proc_emissions_reporting "Calculation and reporting tool"
+                this serves act_mining_regulator "NGER submission data"
+                this reads data_fleet_telemetry "Diesel burn by truck"
+                this writes data_emissions_inventory "Emissions inventory"
+            }
+        }
+
+        app app_heritage_gis "Cultural Heritage GIS Register" {
+            description "Mapped heritage sites, buffer zones and clearance records, checked before ground disturbance"
+            owner "Head of Community Relations"
+            tags ["GIS", "Heritage", "Land"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "10.9"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 75000 unit year }
+            score { business_value 4.5 tech_fit 5.8 }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2013-01-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr vendor_name "Esri"
+
+            relationships {
+                this realizes cap_community_heritage "Heritage site register"
+                this serves act_traditional_owners "Shared site review under the agreement"
+                this serves act_mine_planner "Clearance check before pit design changes"
+                this writes data_heritage_sites "Site boundaries and clearances"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 6. Standalone business and channel applications
+    // ==========================================================
+    app app_lims "Laboratory Information System (LabWare)" {
+        description "Sample login, assay results and certificates of analysis for ore, concentrate and shipments"
+        owner "Laboratory Manager"
+        tags ["LIMS", "Assay", "Quality"]
+        tier "Tier-2"
+        status "Active"
+        time "Tolerate"
+        version "7.0"
+        deployment_model "On-Premises"
+        internet_facing false
+        cost { amount 230000 unit year }
+        score { business_value 4.3 tech_fit 5.6 }
+        security { confidentiality "High" integrity "Critical" availability "Medium" }
+        lifecycle { phase Run start "2014-06-01" }
+        attr delivery_model "Vendor Package, On-Premises"
+        attr vendor_name "LabWare"
+
+        relationships {
+            this realizes cap_lab_assay "Sample and result management"
+            this serves proc_grade_control "Assay results for ore block marking"
+            this writes data_drill_assay "Assay results"
+            this flows_to app_vulcan_geology "Assay results loaded to the geology database"
+        }
+    }
+
+    app app_rail_port_scheduler "Rail and Port Scheduler" {
+        description "In-house .NET Framework application for train paths, stockyard positions and vessel loading plans"
+        owner "General Manager Logistics"
+        tags ["Rail", "Port", "In-House", ".NET Framework"]
+        tier "Tier-2"
+        status "Active"
+        time "Migrate"
+        version "3.2"
+        deployment_model "On-Premises"
+        internet_facing false
+        cost { amount 160000 unit year }
+        score { business_value 8.2 tech_fit 3.4 }
+        security { confidentiality "Medium" integrity "High" availability "High" }
+        lifecycle { phase Run start "2011-09-01" }
+        attr delivery_model "In-House Custom Build"
+        attr vendor_name "Internal"
+        attr runtime_language ".NET Framework 4.6"
+
+        relationships {
+            this realizes cap_rail_port "Train and ship planning"
+            this serves proc_shipment_scheduling "Planning tool"
+            this serves act_steel_mill_customer "Vessel loading windows"
+            this reads data_sales_contracts "Nominations and contract terms"
+            this flows_to app_sales_workbook "Loaded tonnes and certificates for invoicing"
+        }
+    }
+
+    app app_workday_hcm "Workday HCM" {
+        description "Employee records, rosters, competencies and leave"
+        owner "Chief People Officer"
+        tags ["HCM", "SaaS", "Workforce"]
+        tier "Tier-1"
+        status "Active"
+        time "Invest"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 710000 unit year }
+        score { business_value 8.4 tech_fit 8.6 }
+        security { confidentiality "Critical" integrity "High" availability "High" }
+        lifecycle { phase Run start "2023-01-01" }
+        attr delivery_model "SaaS"
+        attr vendor_name "Workday"
+
+        relationships {
+            this realizes cap_workforce "Employee records and rosters"
+            this serves proc_roster_payroll "Roster and leave management"
+            this reads data_employee_records "Employee records"
+            this writes data_employee_records "Roster and competency updates"
+            this flows_to app_payroll_as400 "Sends hours and rate changes until payroll cutover"
+        }
+    }
+
+    app app_field_mobile "Alpha Field Mobile App" {
+        description "Mobile app for hazard reports, inspections, work order updates and shift handover, with offline sync"
+        owner "Head of Digital Products"
+        tags ["Mobile", "Field", "Offline"]
+        tier "Tier-2"
+        status "Active"
+        time "Invest"
+        version "3.0"
+        deployment_model "Cloud"
+        internet_facing true
+        cost { amount 280000 unit year }
+        score { business_value 8.5 tech_fit 8.3 }
+        security { confidentiality "High" integrity "High" availability "Medium" }
+        lifecycle { phase Run start "2024-05-01" }
+        attr delivery_model "In-House Cloud-Native"
+        attr vendor_name "Internal"
+        attr runtime_language "React Native 0.74"
+
+        component comp_offline_sync "Offline Sync Service" {
+            description "Queues reports and updates on the device and syncs when the site network is reachable"
+            technology "SQLite and REST sync"
+            api_type "REST"
+            version "1.8"
+            status "Active"
+            time "Invest"
+            pii true
+            phi false
+        }
+
+        relationships {
+            this realizes cap_safety_management "Hazard and incident capture in the field"
+            this serves act_hse_advisor "Mobile reporting"
+            this serves act_maintenance_planner "Work order updates from the field"
+            this flows_to app_intelex_hse "Sends hazard and incident reports"
+            this flows_to app_maximo "Sends work order updates"
+        }
+    }
+
+    app app_supplier_portal "Supplier Portal" {
+        description "Web portal for suppliers to view purchase orders, submit invoices and update bank details"
+        owner "Supply Chain Manager"
+        tags ["Procurement", "Portal", "Internet Facing"]
+        tier "Tier-3"
+        status "Active"
+        time "Tolerate"
+        version "2.3"
+        deployment_model "Cloud"
+        internet_facing true
+        cost { amount 120000 unit year }
+        score { business_value 4.1 tech_fit 6.5 }
+        security { confidentiality "High" integrity "High" availability "Medium" }
+        lifecycle { phase Run start "2019-01-01" }
+        attr delivery_model "In-House Custom Build"
+        attr vendor_name "Internal"
+
+        relationships {
+            this realizes cap_finance_procurement "Supplier self service"
+            this serves proc_procure_to_pay "Invoice and PO view for suppliers"
+            this writes data_vendor_master "Bank detail change requests"
+            this flows_to app_sap_ecc "Invoices and vendor changes"
+        }
+    }
+
+    app app_entra_id "Identity and Access (Entra ID)" {
+        description "Workforce and contractor identity, multifactor authentication and conditional access"
+        owner "Chief Information Security Officer"
+        tags ["Identity", "IAM", "SSO"]
+        tier "Tier-1"
+        status "Active"
+        time "Invest"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 390000 unit year }
+        score { business_value 9.0 tech_fit 9.0 }
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+        lifecycle { phase Run start "2020-01-01" }
+        attr delivery_model "SaaS"
+        attr vendor_name "Microsoft"
+
+        relationships {
+            this realizes cap_cyber_it "Identity for corporate applications"
+            this serves act_data_scientist "Single sign-on"
+            this serves app_databricks_lakehouse "Authentication for the lakehouse"
+            this serves app_intelex_hse "Single sign-on"
+        }
+    }
+
+    app app_servicenow "IT Service Management (ServiceNow)" {
+        description "Incident, change, request and configuration management for IT and OT support teams"
+        owner "Head of IT Operations"
+        tags ["ITSM", "CMDB", "SaaS"]
+        tier "Tier-2"
+        status "Active"
+        time "Tolerate"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 330000 unit year }
+        score { business_value 4.2 tech_fit 7.8 }
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2018-01-01" }
+        attr delivery_model "SaaS"
+        attr vendor_name "ServiceNow"
+
+        relationships {
+            this realizes cap_cyber_it "IT service management"
+            this serves act_data_scientist "Requests and change records"
+            this serves app_entra_id "Access request workflow"
+        }
+    }
+
+    app app_sharepoint_docs "Document Management (SharePoint 2016)" {
+        description "On-premises document libraries for engineering drawings, procedures and agreements, with inherited permissions that no one fully understands"
+        owner "Head of IT Operations"
+        tags ["Documents", "SharePoint", "Legacy"]
+        tier "Tier-3"
+        status "Active"
+        time "Migrate"
+        version "2016"
+        deployment_model "On-Premises"
+        internet_facing false
+        cost { amount 110000 unit year }
+        score { business_value 6.0 tech_fit 3.0 }
+        security { confidentiality "High" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2016-06-01" }
+        attr delivery_model "Vendor Package, On-Premises"
+        attr vendor_name "Microsoft"
+
+        relationships {
+            this realizes cap_community_heritage "Agreements and heritage correspondence"
+            this serves agent_knowledge_assistant "Source documents for retrieval"
+            this serves act_site_gm "Procedures and agreements"
+        }
+    }
+}

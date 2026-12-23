@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "viewId": "erp_cutover_checklist",
+  "revision": "sha256:7adca6b8cbc634ddb1cb852d8d15b1004bc9403893c1b4b7e790412f17743a10",
+  "updatedAtUtc": "2026-12-23T05:35:59.700922Z",
+  "nodes": {
+    "data_employee_records": {
+      "x": 1527,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "data_financial_ledger": {
+      "x": 2323,
+      "y": 371,
+      "width": 280,
+      "height": 211
+    },
+    "data_vendor_master": {
+      "x": 2323,
+      "y": 856,
+      "width": 280,
+      "height": 211
+    },
+    "agent_procurement_assistant": {
+      "x": 850,
+      "y": 1473,
+      "width": 280,
+      "height": 211
+    },
+    "agent_invoice_matching": {
+      "x": 850,
+      "y": 660,
+      "width": 280,
+      "height": 211
+    },
+    "app_sap_ecc": {
+      "x": 1527,
+      "y": 896,
+      "width": 280,
+      "height": 211
+    },
+    "app_s4hana": {
+      "x": 1527,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_as400": {
+      "x": 850,
+      "y": 286,
+      "width": 280,
+      "height": 211
+    },
+    "app_sales_workbook": {
+      "x": 850,
+      "y": 931,
+      "width": 280,
+      "height": 211
+    },
+    "app_databricks_lakehouse": {
+      "x": 3119,
+      "y": 673,
+      "width": 280,
+      "height": 211
+    },
+    "app_maximo": {
+      "x": 2323,
+      "y": 1503,
+      "width": 280,
+      "height": 211
+    },
+    "app_workday_hcm": {
+      "x": 40,
+      "y": 93,
+      "width": 280,
+      "height": 211
+    },
+    "app_supplier_portal": {
+      "x": 850,
+      "y": 1202,
+      "width": 280,
+      "height": 211
+    },
+    "note_cutover": {
+      "x": 1837,
+      "y": 896,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "app_s4hana-flows_to-app_databricks_lakehouse": {
+      "startPoint": {
+        "x": 1817,
+        "y": 364,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3039,
+        "y": 743,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1817,
+          "y": 285,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3039,
+          "y": 285,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_supplier_portal-writes-data_vendor_master": {
+      "startPoint": {
+        "x": 1150,
+        "y": 1343,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2243,
+        "y": 997,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1150,
+          "y": 1469,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1817,
+          "y": 1469,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1817,
+          "y": 1351,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2243,
+          "y": 1351,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

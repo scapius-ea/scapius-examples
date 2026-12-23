@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "viewId": "workforce_privacy_flow",
+  "revision": "sha256:87458c616597c569e313ed5b43d0656bb2262a1bba5952fa01d271e8b6176287",
+  "updatedAtUtc": "2026-12-23T06:28:22.545457Z",
+  "nodes": {
+    "data_employee_records": {
+      "x": 1610,
+      "y": 467,
+      "width": 280,
+      "height": 211
+    },
+    "data_medical_fitness": {
+      "x": 908,
+      "y": 104,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_as400": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_erp": {
+      "x": 908,
+      "y": 550,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_intelex_hse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_hsec": {
+      "x": 40,
+      "y": 40,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_workday_hcm": {
+      "x": 88,
+      "y": 399,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "app_workday_hcm-reads-data_employee_records": {
+      "startPoint": {
+        "x": 383,
+        "y": 452,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1540,
+        "y": 510,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 402,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1540,
+          "y": 402,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_workday_hcm-writes-data_employee_records": {
+      "startPoint": {
+        "x": 393,
+        "y": 505,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1530,
+        "y": 552,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 393,
+          "y": 462,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 462,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

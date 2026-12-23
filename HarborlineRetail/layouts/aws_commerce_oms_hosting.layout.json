@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "viewId": "aws_commerce_oms_hosting",
+  "revision": "sha256:b323450c86eede997b92bedf0e8128e82b4caf44861a8b9bc75131154cefe479",
+  "updatedAtUtc": "2026-12-23T03:06:00.68063Z",
+  "nodes": {
+    "inf_aws_eks_commerce": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "inf_aws_eks_supply": {
+      "x": 24,
+      "y": 262,
+      "width": 280,
+      "height": 150
+    },
+    "env_aws_prod": {
+      "x": 40,
+      "y": 1607,
+      "width": 324,
+      "height": 432,
+      "collapsed": false
+    },
+    "comp_pci_vault": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_payment_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_fraud_scoring": {
+      "x": 24,
+      "y": 350,
+      "width": 280,
+      "height": 211
+    },
+    "system_payments_finance": {
+      "x": 656,
+      "y": 2852,
+      "width": 368,
+      "height": 581,
+      "collapsed": false
+    },
+    "app_pricing_engine": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_merchandising_core": {
+      "x": 656,
+      "y": 3497,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_na_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_web_na": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_web_eu": {
+      "x": 24,
+      "y": 350,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_ios": {
+      "x": 24,
+      "y": 609,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_android": {
+      "x": 24,
+      "y": 868,
+      "width": 280,
+      "height": 211
+    },
+    "system_omnichannel_commerce": {
+      "x": 656,
+      "y": 40,
+      "width": 368,
+      "height": 1099,
+      "collapsed": false
+    },
+    "comp_atp_cache": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_dom_oms": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_inventory_hub": {
+      "x": 24,
+      "y": 350,
+      "width": 280,
+      "height": 211
+    },
+    "system_planning_oms": {
+      "x": 656,
+      "y": 1848,
+      "width": 368,
+      "height": 581,
+      "collapsed": false
+    },
+    "app_wms_na": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_wms_logistics": {
+      "x": 656,
+      "y": 2493,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "comp_rate_limiter": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_api_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_kafka_mesh": {
+      "x": 24,
+      "y": 350,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai_platform": {
+      "x": 656,
+      "y": 1203,
+      "width": 368,
+      "height": 581,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_aws_eks_commerce-hosts-app_web_na": {
+      "startPoint": {
+        "x": 383,
+        "y": 1692,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 571,
+        "y": 223,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 337,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 571,
+          "y": 337,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_web_eu": {
+      "startPoint": {
+        "x": 393,
+        "y": 1714,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 393,
+        "y": 496,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_mobile_ios": {
+      "startPoint": {
+        "x": 403,
+        "y": 1735,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 403,
+        "y": 755,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_mobile_android": {
+      "startPoint": {
+        "x": 413,
+        "y": 1756,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 413,
+        "y": 1014,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_payment_gateway": {
+      "startPoint": {
+        "x": 403,
+        "y": 1954,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 403,
+        "y": 3035,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_fraud_scoring": {
+      "startPoint": {
+        "x": 393,
+        "y": 1976,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 393,
+        "y": 3308,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_pricing_engine": {
+      "startPoint": {
+        "x": 383,
+        "y": 1997,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 383,
+        "y": 3667,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

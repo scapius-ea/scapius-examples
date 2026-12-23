@@ -1,0 +1,274 @@
+layer "Application Architecture" {
+
+    agent agent_predictive_maintenance "Predictive Maintenance Agent" {
+        description "Scores failure risk for mill drives, crushers and haul truck engines, and drafts work orders for planner approval"
+        owner "Reliability Engineering Manager"
+        tags ["AI-Agent", "Predictive", "Maintenance"]
+        model "custom-gradient-boosting"
+        version "2.1"
+        time "Invest"
+        cost { amount 260000 unit year }
+        security { confidentiality "Medium" integrity "High" availability "Medium" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Databricks Model Serving"
+        attr evaluation_cadence "Monthly backtest against failures"
+
+        relationships {
+            this realizes cap_condition_monitoring "Predicts failures from sensor data"
+            this realizes proc_condition_review "Pre-screens alerts for the weekly review"
+            this realizes stage_detect_condition "Detects degradation before the operator"
+            this serves act_reliability_engineer "Ranked risk list"
+            this reads data_equipment_condition "Sensor and health score inputs"
+            this reads data_work_orders "Failure history for training"
+            this writes data_equipment_condition "Writes failure risk scores"
+            this triggers proc_work_order "Drafts work orders for approval"
+            this flows_to app_maximo "Submits draft work orders"
+        }
+    }
+
+    agent agent_haul_optimiser "Haul Cycle Optimisation Agent" {
+        description "Recommends truck allocations, queue reductions and dump point choices to dispatch during a shift"
+        owner "Mine Operations Superintendent"
+        tags ["AI-Agent", "Haulage", "Optimisation"]
+        model "custom-reinforcement-learning"
+        version "1.3"
+        time "Invest"
+        cost { amount 310000 unit year }
+        security { confidentiality "Medium" integrity "Critical" availability "High" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Edge inference on Azure Stack Edge"
+        attr safety_case "Recommendations only, dispatcher confirms every change"
+
+        relationships {
+            this realizes cap_short_term_dispatch "Improves allocation decisions"
+            this realizes stage_load_haul "Reduces queuing and idle time"
+            this serves act_dispatcher "Allocation recommendations"
+            this reads data_fleet_telemetry "Live cycle and position data"
+            this flows_to app_fleet_management "Sends recommendations to the dispatcher console"
+        }
+    }
+
+    agent agent_safety_vision "Safety Vision Monitoring Agent" {
+        description "Analyses camera and in-cab sensor feeds for fatigue, missing PPE and people inside exclusion zones, and alerts supervisors"
+        owner "Head of Safety"
+        tags ["AI-Agent", "Computer Vision", "Safety"]
+        model "azure-custom-vision"
+        version "1.1"
+        time "Invest"
+        cost { amount 340000 unit year }
+        security { confidentiality "High" integrity "High" availability "High" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Edge inference at site"
+        attr union_consultation "Completed for fatigue monitoring"
+
+        relationships {
+            this realizes cap_safety_management "Early detection of unsafe conditions"
+            this realizes stage_report_incident "Creates near miss reports from video events"
+            this serves act_hse_advisor "Event review queue"
+            this reads data_fleet_telemetry "Truck and light vehicle positions"
+            this writes data_incident_records "Raises hazard events for review"
+            this flows_to app_intelex_hse "Creates hazard reports"
+        }
+    }
+
+    agent agent_geologist_copilot "Geologist Copilot" {
+        description "Answers questions about drill hole data, logging codes and past models, and drafts logging summaries for geologist review"
+        owner "Chief Geologist"
+        tags ["AI-Agent", "LLM", "Geology"]
+        model "gpt-4o"
+        version "0.9"
+        time "Invest"
+        cost { amount 120000 unit year }
+        security { confidentiality "Critical" integrity "Medium" availability "Low" }
+        ai_governance {
+            autonomy_level "Assisted"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Australia East"
+        attr max_context_window "128k tokens"
+
+        relationships {
+            this realizes cap_geological_modelling "Speeds up logging and data lookup"
+            this serves act_geologist "Chat and drafting assistant"
+            this reads data_drill_assay "Queries drill and assay data"
+            this reads data_resource_model "Reads model summaries, never raw block models"
+        }
+    }
+
+    agent agent_grade_prediction "Ore Grade Prediction Agent" {
+        description "Predicts grade at the blast pattern level from blast hole data and plant feed, and flags ore blocks that differ from the model"
+        owner "Grade Control Superintendent"
+        tags ["AI-Agent", "Geostatistics", "Grade"]
+        model "custom-gradient-boosting"
+        version "1.0"
+        time "Invest"
+        cost { amount 150000 unit year }
+        security { confidentiality "High" integrity "Critical" availability "Low" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Databricks Model Serving"
+
+        relationships {
+            this realizes cap_grade_control "Improves ore and waste calls"
+            this realizes proc_grade_control "Supports ore block marking"
+            this serves act_geologist "Block grade suggestions"
+            this reads data_drill_assay "Blast hole assay inputs"
+            this reads data_resource_model "Model grade for comparison"
+        }
+    }
+
+    agent agent_hse_triage "HSE Incident Triage Agent" {
+        description "Reads new incident reports, suggests severity and classification, checks regulator notification rules and proposes investigators"
+        owner "Head of Safety"
+        tags ["AI-Agent", "LLM", "Safety"]
+        model "gpt-4o"
+        version "0.7"
+        time "Invest"
+        cost { amount 95000 unit year }
+        security { confidentiality "High" integrity "High" availability "Medium" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Australia East"
+        attr max_context_window "128k tokens"
+
+        relationships {
+            this realizes proc_incident_reporting "Pre-classifies incoming reports"
+            this realizes stage_triage_incident "Suggests severity and regulator notification"
+            this serves act_hse_advisor "Triage suggestions"
+            this reads data_incident_records "Incident text and history"
+            this flows_to app_intelex_hse "Writes suggested classification as a draft"
+        }
+    }
+
+    agent agent_procurement_assistant "Procurement Assistant" {
+        description "Helps buyers find catalogue items, compare quotes and draft purchase requisitions"
+        owner "Supply Chain Manager"
+        tags ["AI-Agent", "LLM", "Procurement"]
+        model "gpt-4o-mini"
+        version "0.5"
+        time "Invest"
+        cost { amount 70000 unit year }
+        security { confidentiality "Medium" integrity "Medium" availability "Low" }
+        ai_governance {
+            autonomy_level "Assisted"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Australia East"
+
+        relationships {
+            this realizes proc_procure_to_pay "Speeds up requisition drafting"
+            this serves act_maintenance_planner "Spares search and requisition drafts"
+            this reads data_vendor_master "Supplier and catalogue lookups"
+            this flows_to app_sap_ecc "Creates draft requisitions"
+        }
+    }
+
+    agent agent_invoice_matching "Invoice Matching Agent" {
+        description "Matches supplier invoices to purchase orders and goods receipts, and posts invoices within tolerance without review"
+        owner "Group Financial Controller"
+        tags ["AI-Agent", "Finance", "Automation"]
+        model "custom-document-model"
+        version "1.2"
+        time "Invest"
+        cost { amount 110000 unit year }
+        security { confidentiality "Medium" integrity "High" availability "Low" }
+        ai_governance {
+            autonomy_level "Autonomous"
+            human_in_loop false
+        }
+        attr inference_endpoint "Azure Document Intelligence"
+        attr posting_limit "Invoices under AUD 5,000 within 2% tolerance"
+
+        relationships {
+            this realizes proc_procure_to_pay "Automates three-way match"
+            this realizes cap_finance_procurement "Reduces invoice handling effort"
+            this reads data_vendor_master "Validates supplier and bank details"
+            this writes data_financial_ledger "Posts matched invoices"
+            this flows_to app_sap_ecc "Posts invoices within tolerance"
+        }
+    }
+
+    agent agent_data_quality "Telemetry Data Quality Agent" {
+        description "Detects stuck sensors, unit changes and missing tag history in the lakehouse and reroutes bad data to quarantine tables"
+        owner "Head of Data and Analytics"
+        tags ["AI-Agent", "Data Quality"]
+        model "custom-anomaly-detection"
+        version "1.0"
+        time "Invest"
+        cost { amount 60000 unit year }
+        security { confidentiality "Low" integrity "High" availability "Low" }
+        ai_governance {
+            autonomy_level "Autonomous"
+            human_in_loop false
+        }
+        attr inference_endpoint "Databricks Jobs"
+
+        relationships {
+            this realizes cap_data_ai "Keeps platform data trustworthy"
+            this reads data_scada_tags "Checks tag streams"
+            this reads data_fleet_telemetry "Checks fleet streams"
+            this writes data_scada_tags "Moves bad rows to quarantine"
+            this flows_to app_databricks_lakehouse "Writes quality flags"
+        }
+    }
+
+    agent agent_knowledge_assistant "Engineering Knowledge Assistant" {
+        description "Answers questions on equipment manuals, procedures and agreements by retrieving passages from controlled document libraries"
+        owner "Head of Digital Products"
+        tags ["AI-Agent", "LLM", "RAG"]
+        model "gpt-4o"
+        version "0.8"
+        time "Invest"
+        cost { amount 85000 unit year }
+        security { confidentiality "High" integrity "Medium" availability "Low" }
+        ai_governance {
+            autonomy_level "Assisted"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Australia East"
+        attr max_context_window "128k tokens"
+
+        relationships {
+            this realizes cap_data_ai "Retrieval over engineering documents"
+            this serves act_maintenance_planner "Procedure and manual lookup"
+            this serves act_site_gm "Agreement and procedure lookup"
+            this reads data_work_orders "Past repairs for context"
+        }
+    }
+
+    agent agent_esg_reporter "ESG Reporting Agent" {
+        description "Collects site data for the sustainability report and NGER return, drafts narrative sections and lists gaps for the ESG team"
+        owner "Head of ESG"
+        tags ["AI-Agent", "LLM", "ESG"]
+        model "gpt-4o"
+        version "0.6"
+        time "Invest"
+        cost { amount 75000 unit year }
+        security { confidentiality "Medium" integrity "High" availability "Low" }
+        ai_governance {
+            autonomy_level "Semi-Autonomous"
+            human_in_loop true
+        }
+        attr inference_endpoint "Azure OpenAI Australia East"
+
+        relationships {
+            this realizes proc_emissions_reporting "Drafts report sections and collects data"
+            this realizes cap_emissions_esg "Reduces manual compilation"
+            this reads data_emissions_inventory "Emissions values"
+            this flows_to app_carbon_platform "Pulls calculated results and data gaps"
+        }
+    }
+}

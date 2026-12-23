@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "viewId": "strategic_lineage",
+  "revision": "sha256:6cce648c222a98c477d1baa44f0f83e6a67eeb0dc546ca5c0583da917f4beb67",
+  "updatedAtUtc": "2026-12-23T03:05:49.678459Z",
+  "nodes": {
+    "cap_web_storefront": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_mobile_commerce": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_digital_commerce": {
+      "x": 2013,
+      "y": 572,
+      "width": 652,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_pos_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_store_operations": {
+      "x": 1625,
+      "y": 572,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_cdp_loyalty": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_customer_loyalty": {
+      "x": 921,
+      "y": 92,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_pricing_promotions": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_merchandising": {
+      "x": 2729,
+      "y": 572,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_demand_planning": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_oms_atp": {
+      "x": 1008,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_warehouse_wms": {
+      "x": 680,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_tms_returns": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_supply_chain": {
+      "x": 3344,
+      "y": 572,
+      "width": 1308,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_payments_fraud": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_payments_finance": {
+      "x": 509,
+      "y": 572,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "cap_iam_observability": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "cap_tech_corporate": {
+      "x": 145,
+      "y": 1047,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "goal_omnichannel_growth": {
+      "x": 2135,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_peak_resilience": {
+      "x": 1401,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_app_consolidation": {
+      "x": 1285,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "goal_inventory_accuracy": {
+      "x": 4453,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_fulfilment_cost": {
+      "x": 3731,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_pci_zero_trust": {
+      "x": 285,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_margin_uplift": {
+      "x": 2857,
+      "y": 1522,
+      "width": 280,
+      "height": 211
+    },
+    "goal_personalisation": {
+      "x": 945,
+      "y": 1047,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_online_share": {
+      "x": 2031,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_checkout_uptime": {
+      "x": 1649,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_inv_accuracy": {
+      "x": 4453,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_otif": {
+      "x": 4113,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_cost_per_order": {
+      "x": 3433,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_gross_margin": {
+      "x": 2753,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_conversion_rate": {
+      "x": 2371,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_return_rate": {
+      "x": 3773,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_apps": {
+      "x": 1285,
+      "y": 635,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_pci_controls": {
+      "x": 533,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_loyalty_repeat": {
+      "x": 945,
+      "y": 604,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_forecast_error": {
+      "x": 3093,
+      "y": 1081,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "viewId": "goals_kpi_tree",
+  "revision": "sha256:3ff052b939d81f7ead3d12d087aadab8ad46f96d89b82164be0ca85dacbf95c7",
+  "updatedAtUtc": "2026-12-23T06:34:56.302009Z",
+  "nodes": {
+    "goal_patient_safety": {
+      "x": 1182,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "goal_fhir_interop": {
+      "x": 2658,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_clinician_time": {
+      "x": 825,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy_clinical": {
+      "x": 2473,
+      "y": 854,
+      "width": 280,
+      "height": 211
+    },
+    "goal_zero_breach": {
+      "x": 1948,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "goal_financial_health": {
+      "x": 260,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_sepsis_lead_time": {
+      "x": 1182,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_charting_time": {
+      "x": 623,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_claim_denial_rate": {
+      "x": 260,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_fhir_coverage": {
+      "x": 2658,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_count": {
+      "x": 2288,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_portal_adoption": {
+      "x": 1028,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ed_wait_time": {
+      "x": 1608,
+      "y": 447,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_governed": {
+      "x": 1948,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

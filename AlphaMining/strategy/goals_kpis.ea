@@ -1,0 +1,197 @@
+layer "Strategy Layer" {
+
+    goal goal_zero_harm "Zero Fatalities and Serious Injuries" {
+        description "Eliminate fatal and serious injury events across all sites, with technology that detects fatigue, proximity hazards and unsafe work earlier than people can"
+        owner "Chief Operating Officer"
+        tags ["Safety", "Critical Controls", "Board Priority"]
+        priority "Critical"
+        attr target_date "2028-06-30"
+        attr executive_sponsor "Chief Operating Officer"
+    }
+
+    goal goal_ai_operations "Run AI in Production at Every Site" {
+        description "Move AI from isolated pilots to governed production use in maintenance, haulage, geology and HSE at the Pilbara, Queensland and port operations"
+        owner "Chief Digital Officer"
+        tags ["AI", "Digital", "Operations"]
+        priority "High"
+        attr target_date "2028-06-30"
+        attr executive_sponsor "Chief Digital Officer"
+        attr funding_status "Funded for FY27 and FY28"
+    }
+
+    goal goal_unit_cost "Reduce C1 Cash Cost by 12 Percent" {
+        description "Lower the cost per tonne through higher truck availability, fewer unplanned plant stops and better grade control"
+        owner "Chief Financial Officer"
+        tags ["Cost", "Productivity"]
+        priority "High"
+        attr target_date "2027-12-31"
+        attr executive_sponsor "Chief Financial Officer"
+    }
+
+    goal goal_decarbonise "Cut Scope 1 and 2 Emissions 35 Percent by 2030" {
+        description "Electrify haulage and process heat where possible, track emissions per tonne and report to the regulator without manual spreadsheets"
+        owner "Chief Sustainability Officer"
+        tags ["ESG", "Emissions", "NGER"]
+        priority "High"
+        attr target_date "2030-12-31"
+        attr executive_sponsor "Chief Sustainability Officer"
+    }
+
+    goal goal_retire_legacy "Retire the Legacy Plant Control and ERP Estate" {
+        description "Decommission end-of-support SCADA, the AS/400 payroll, the Access-based permit system and SAP ECC by moving to supported platforms"
+        owner "Chief Information Officer"
+        tags ["Modernization", "Technical Debt", "Decommissioning"]
+        priority "Critical"
+        attr target_date "2028-03-31"
+        attr executive_sponsor "Chief Information Officer"
+    }
+
+    goal goal_single_data_platform "Build One Operational Data Platform" {
+        description "Bring mine, plant, maintenance and finance data into one governed lakehouse so AI models and reports use the same numbers"
+        owner "Head of Data and Analytics"
+        tags ["Data", "Lakehouse", "Governance"]
+        priority "High"
+        attr target_date "2027-09-30"
+        attr executive_sponsor "Chief Digital Officer"
+    }
+
+    kpi kpi_ltifr "Lost Time Injury Frequency Rate" {
+        description "Lost time injuries per million hours worked, employees and contractors combined"
+        owner "Head of Safety"
+        tags ["Safety", "Lagging Indicator"]
+        target_value 0.8
+        current_value 1.4
+        unit "per million hrs"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_c1_cost "C1 Cash Cost per Tonne" {
+        description "Mining, processing and site administration cost per tonne of product, before royalties and freight"
+        owner "Chief Financial Officer"
+        tags ["Cost", "Finance"]
+        target_value 38.0
+        current_value 43.5
+        unit "USD/t"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_truck_availability "Haul Truck Availability" {
+        description "Share of scheduled hours that haul trucks are mechanically ready to work"
+        owner "Head of Mobile Maintenance"
+        tags ["Maintenance", "Haulage"]
+        target_value 92.0
+        current_value 87.5
+        unit "%"
+        trend "Up"
+        attr reporting_frequency "Weekly"
+    }
+
+    kpi kpi_unplanned_downtime "Unplanned Fixed Plant Downtime" {
+        description "Hours lost to unplanned stops at crushers, mills and conveyors as a share of scheduled hours"
+        owner "Head of Fixed Plant Maintenance"
+        tags ["Maintenance", "Processing"]
+        target_value 4.0
+        current_value 7.2
+        unit "%"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Weekly"
+    }
+
+    kpi kpi_grade_variance "Grade Reconciliation Variance" {
+        description "Difference between the resource model grade and the grade measured at the plant, averaged over the month"
+        owner "Chief Geologist"
+        tags ["Geology", "Reconciliation"]
+        target_value 2.0
+        current_value 4.1
+        unit "%"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Monthly"
+    }
+
+    kpi kpi_ai_use_cases "AI Use Cases in Production" {
+        description "Count of AI use cases that passed governance review and run on live operational data"
+        owner "Head of Data and Analytics"
+        tags ["AI", "Adoption"]
+        target_value 12
+        current_value 4
+        unit "count"
+        trend "Up"
+        attr reporting_frequency "Quarterly"
+    }
+
+    kpi kpi_scope12 "Scope 1 and 2 Emissions" {
+        description "Annual greenhouse gas emissions from diesel, electricity and process fuels"
+        owner "Chief Sustainability Officer"
+        tags ["ESG", "Emissions"]
+        target_value 2.6
+        current_value 3.4
+        unit "Mt CO2e"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Annually"
+    }
+
+    kpi kpi_legacy_apps "Legacy Applications Remaining" {
+        description "Applications on vendor-unsupported platforms, still in production use"
+        owner "Chief Enterprise Architect"
+        tags ["Modernization", "Technical Debt"]
+        target_value 10
+        current_value 31
+        unit "count"
+        lower_is_better true
+        trend "Down"
+        attr reporting_frequency "Quarterly"
+    }
+
+    kpi_ltifr influences goal_zero_harm "Fewer injuries confirm the critical controls are working"
+    kpi_c1_cost influences goal_unit_cost "Direct measure of the cost goal"
+    kpi_truck_availability influences goal_unit_cost "Truck hours are the largest controllable cost lever"
+    kpi_unplanned_downtime influences goal_unit_cost "Plant stops cut throughput and raise unit cost"
+    kpi_grade_variance influences goal_single_data_platform "Shared data and models narrow the gap between model and plant"
+    kpi_ai_use_cases influences goal_ai_operations "Production count shows pilots becoming operations"
+    kpi_scope12 influences goal_decarbonise "Direct measure of the emissions goal"
+    kpi_legacy_apps influences goal_retire_legacy "Direct measure of the decommissioning goal"
+    goal_ai_operations influences goal_unit_cost "AI use cases target downtime, haulage and grade losses"
+    goal_single_data_platform influences goal_ai_operations "AI use cases need one trusted data source"
+}
+
+metric alpha_app_count "Applications" {
+    include app
+    measure count
+}
+
+metric alpha_annual_spend "Application Spend" {
+    include app
+    measure sum(cost.annual)
+    unit "$"
+}
+
+metric alpha_retiring_spend "Spend on Systems Due for Retirement" {
+    include app where time == "Eliminate"
+    measure sum(cost.annual)
+    unit "$"
+    thresholds {
+        warn >= 150000
+        critical >= 600000
+    }
+}
+
+metric alpha_agent_count "AI Agents" {
+    include agent
+    measure count
+}
+
+metric alpha_open_threats "Open Threats" {
+    include threat where mitigation_status == "Open"
+    measure count
+    thresholds {
+        warn >= 3
+        critical >= 6
+    }
+}

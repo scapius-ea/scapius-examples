@@ -1,0 +1,947 @@
+// Harborline Retail Group views organized by 10 real stakeholder roles.
+// Every view answers one concrete question:
+//   1. What do I own, what does it cost, and what capabilities does it realize?
+//   2. What sits inside this system?
+//   3. What breaks if I change or retire this app?
+//   4. How do we move from legacy to target safely?
+
+group "CEO & CFO" {
+    views {
+        dashboard hr_executive_dashboard "Executive Spend and Portfolio Dashboard" {
+            description "Where our IT spend goes, retiring legacy cost, top 8 costliest apps and 5.5/5.5 portfolio quadrant"
+            tags ["Dashboard", "Executive", "Portfolio"]
+            include *
+
+            headline {
+                widget h_apps "Applications" { metric hr_app_count }
+                widget h_spend "Annual App Spend" { metric hr_annual_spend }
+                widget h_retiring "Decommissioning Spend" { metric hr_retiring_spend }
+                widget h_agents "AI Agents" { metric hr_agent_count }
+            }
+
+            section finops "Spend and Portfolio Quadrant (5.5/5.5)" {
+                widget spend_by_time "Spend by TIME" {
+                    include app
+                    measure sum(cost.annual)
+                    group_by time
+                    unit "$"
+                }
+                widget cost_by_layer "Cost by Layer" { builtin cost_rollup_by_layer }
+                widget portfolio "Portfolio Quadrant" { builtin portfolio_quadrant }
+                widget top_cost_apps "Top 8 Highest-Cost Apps" {
+                    include app
+                    top 8 by cost.annual
+                    unit "$"
+                }
+            }
+
+            section strategy_kpis "Strategic KPIs and Capability Maturity" {
+                widget kpi_cards "Retail KPIs" { builtin kpi_scorecards }
+                widget cap_maturity "Capability Maturity" { builtin capability_maturity }
+            }
+
+            style finops { columns 4 }
+            style spend_by_time { display donut col_span 1 }
+            style cost_by_layer { col_span 1 }
+            style portfolio { col_span 2 row_span 2 }
+            style top_cost_apps { display ranked_list col_span 2 }
+            style strategy_kpis { columns 3 }
+            style kpi_cards { col_span 2 }
+            style cap_maturity { col_span 1 }
+        }
+
+        capability_map enterprise_capabilities "Capability Consolidation Map" {
+            description "Highlights the 18 L2 capabilities flagged Consolidation Candidate (4+ overlapping apps) per manifest.yaml"
+            tags ["Capabilities", "Consolidation"]
+            include where kind == "Capability"
+            auto_layout LeftToRight
+        }
+
+        portfolio_matrix application_portfolio "120-App Portfolio Matrix (5.5 / 5.5)" {
+            description "Business value versus technical fit across all 120 retail apps using manifest.yaml thresholds"
+            tags ["Portfolio", "TIME", "Consolidation"]
+            include app
+            include system
+        }
+
+        lifecycle_roadmap consolidation_roadmap "Acquired Stack Exit Plan" {
+            description "Every retiring legacy platform (ATG, AS/400, POS, WMS, OMS, Cognos, Payment Switch, ECC) and its target replacement"
+            tags ["Roadmap", "Consolidation"]
+
+            include app_web_legacy_monolith
+            include app_web_na
+            include app_mobile_legacy_hybrid
+            include app_mobile_ios
+            include app_pos_legacy_na
+            include app_pos_legacy_acquired
+            include app_pos_core
+            include app_loyalty_legacy
+            include app_loyalty_ledger
+            include app_cdp_legacy_email
+            include app_email_esp
+            include app_legacy_sku_as400
+            include app_pim_core
+            include app_legacy_forecast
+            include app_demand_planning
+            include app_oms_legacy
+            include app_dom_oms
+            include app_wms_legacy_eu
+            include app_wms_legacy_apac
+            include app_wms_na
+            include app_payment_legacy_switch
+            include app_payment_gateway
+            include app_sap_ecc_legacy
+            include app_sap_s4hana
+            include app_payroll_legacy
+            include app_payroll_global
+            include app_bi_legacy_cognos
+            include app_bi_looker
+            include_verb migrates_to
+        }
+    }
+}
+
+group "Retail GM & Store Operations" {
+    views {
+        dashboard store_ops_dashboard "Store Systems Cost and Capability Scorecard" {
+            description "What systems run our 340 stores, what they cost per year, retiring POS cost and capability maturity"
+            tags ["Dashboard", "Department", "Stores"]
+            include system_store_operations
+            include app_pos_core
+            include app_pos_legacy_na
+            include app_pos_legacy_acquired
+            include app_self_checkout
+            include app_mobile_pos
+            include app_electronic_shelf_labels
+            include app_footfall_analytics
+            include app_loss_prevention
+            include app_store_task_mgmt
+            include app_bopis_app
+            include app_clienteling
+            include cap_pos_checkout
+            include cap_store_workforce_tasks
+            include cap_bopis_clienteling
+            include kpi_checkout_uptime
+            include agent_shrink_detector
+
+            headline {
+                widget h_st_apps "Store Apps" { include app measure count }
+                widget h_st_spend "Annual Store Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_st_retire "Retiring POS" { include app where time == "Eliminate" measure count }
+                widget h_st_agents "Store AI" { include agent measure count }
+            }
+            section st_body "Cost and Capabilities" {
+                widget st_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget st_caps "Store Capability Maturity" { builtin capability_maturity }
+                widget st_top "Top Store Apps" { include app top 8 by cost.annual unit "$" }
+            }
+            style st_body { columns 3 }
+            style st_time { display donut }
+            style st_top { display ranked_list }
+        }
+
+        landscape store_capability_map "Store Systems and Capabilities" {
+            description "Every app running in our 340 stores, which store capability it realizes and which staff role uses it"
+            tags ["Stores", "Capabilities"]
+
+            cluster store_caps "Store Capabilities" {
+                include cap_pos_checkout
+                include cap_store_workforce_tasks
+                include cap_bopis_clienteling
+            }
+
+            cluster store_retiring "Legacy POS (Migrate / Eliminate)" {
+                include app_pos_legacy_na
+                include app_pos_legacy_acquired
+            }
+
+            cluster store_modern "Modern Store Apps (Invest / Tolerate)" {
+                include app_pos_core
+                include app_self_checkout
+                include app_mobile_pos
+                include app_electronic_shelf_labels
+                include app_footfall_analytics
+                include app_loss_prevention
+                include app_store_task_mgmt
+                include app_bopis_app
+                include app_clienteling
+            }
+
+            include act_store_associate
+            include act_store_manager
+            exclude component
+
+            auto_layout LeftToRight
+
+            text note_store_retire """
+                40 acquired stores still run AS/400-backed POS (retires May 2027); 90 stores remain on Region A legacy POS.
+            """ {
+                anchor app_pos_legacy_acquired
+            }
+        }
+
+        landscape store_edge_resilience "In-Store Offline Resilience" {
+            description "What keeps ringing sales inside a store if the WAN drops (includes offline sales queue component)"
+            tags ["Technology", "Edge", "Stores"]
+
+            cluster store_offline_core "Offline-Capable Checkout" {
+                include app_pos_core
+                include comp_pos_offline
+                include app_self_checkout
+            }
+
+            include inf_store_micro_edge
+            include app_electronic_shelf_labels
+            include app_loss_prevention
+            include app_pos_legacy_na
+
+            auto_layout LeftToRight
+
+            text note_offline """
+                Offline Sales Queue buffers receipts locally on store micro-edge nodes until WAN connectivity returns.
+            """ {
+                anchor comp_pos_offline
+            }
+        }
+    }
+}
+
+group "Architect - Payments & Billing" {
+    views {
+        container payments_internals "Payments System Internals" {
+            description "What constitutes our payments stack, including the PCI tokenisation vault and protected card data"
+            tags ["Container", "Payments", "PCI-DSS"]
+
+            include app_payment_gateway
+            include comp_pci_vault
+            include app_fraud_scoring
+            include app_gift_card_ledger
+            include app_bnpl_connector
+            include app_chargeback_mgmt
+            include app_payment_legacy_switch
+            include data_payment_tokens
+
+            auto_layout LeftToRight
+        }
+
+        integration payments_blast_radius "Payments and Billing Blast Radius" {
+            description "If we change app_payment_gateway or retire the legacy switch, which storefronts, POS and finance apps are impacted"
+            tags ["Integration", "Impact", "Payments"]
+
+            include app_web_na
+            include app_pos_core
+            include app_payment_gateway
+            include app_gift_card_ledger
+            include app_fraud_scoring
+            include app_api_gateway
+            include app_dom_oms
+            include app_sap_s4hana
+            include app_tax_engine
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+
+            text note_pay_impact """
+                Both online checkout and in-store POS depend on app_payment_gateway; retiring app_payment_legacy_switch shrinks PCI scope in two regions.
+            """ {
+                anchor app_payment_gateway
+            }
+        }
+
+        data_flow checkout_payment_flow "Checkout to Ledger Payment Flow" {
+            description "Traces payment tokens, orders and ledger postings from shopper checkout to vault, fraud and ERP"
+            tags ["Data", "Payments", "PCI-DSS"]
+
+            include app_web_na
+            include app_pos_core
+            include app_payment_gateway
+            include app_fraud_scoring
+            include app_dom_oms
+            include app_sap_s4hana
+            include data_payment_tokens
+            include data_orders
+            include data_financial_ledger
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Architect - OMS & Fulfilment" {
+    views {
+        container oms_internals "OMS and Global ATP Internals" {
+            description "What sits inside our distributed order management stack, including the Redis ATP cache and order ledger"
+            tags ["Container", "OMS", "Supply Chain"]
+
+            include system_planning_oms
+            include app_dom_oms
+            include comp_atp_cache
+            include app_inventory_hub
+            include app_order_promise
+            include data_orders
+            include data_inventory_positions
+
+            auto_layout LeftToRight
+        }
+
+        integration oms_blast_radius "OMS Dependency and Blast Radius" {
+            description "Every channel feeding orders into app_dom_oms and every warehouse, store and event bus receiving releases"
+            tags ["Integration", "Impact", "OMS"]
+
+            cluster oms_channels "Inbound Order Channels" {
+                include app_web_na
+                include app_mobile_ios
+                include app_marketplace_hub
+                include app_b2b_portal
+                include app_api_gateway
+            }
+
+            cluster oms_core "Order & ATP Core" {
+                include app_dom_oms
+                include app_inventory_hub
+                include app_order_promise
+            }
+
+            cluster oms_downstream "Fulfilment & Analytics" {
+                include app_wms_na
+                include app_bopis_app
+                include app_kafka_mesh
+                include app_snowflake_dw
+            }
+
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+
+            text note_oms_blast """
+                Single fan-in bottleneck: all 4 digital channels route through app_dom_oms. Changes require regression testing WMS, BOPIS and Kafka events.
+            """ {
+                anchor app_dom_oms
+            }
+        }
+    }
+}
+
+group "Digital Commerce & Peak SRE" {
+    views {
+        dashboard dept_ecommerce_dashboard "Digital Commerce Cost and Peak Scorecard" {
+            description "Digital channel apps, annual spend, internet-facing footprint, conversion and peak uptime KPIs"
+            tags ["Dashboard", "Department", "Ecommerce"]
+            include system_omnichannel_commerce
+            include app_web_na
+            include app_web_eu
+            include app_web_apac
+            include app_web_outlet
+            include app_web_legacy_monolith
+            include app_headless_cms
+            include app_search_algolia
+            include app_ab_testing
+            include app_cdn_edge
+            include app_mobile_ios
+            include app_mobile_android
+            include app_mobile_legacy_hybrid
+            include app_marketplace_hub
+            include app_dropship_portal
+            include app_b2b_portal
+            include kpi_online_share
+            include kpi_conversion_rate
+            include kpi_checkout_uptime
+            include agent_shopping_concierge
+
+            headline {
+                widget h_ec_apps "Digital Apps" { include app measure count }
+                widget h_ec_spend "Annual Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_ec_inet "Internet-Facing" { include app where internet_facing == true measure count }
+                widget h_ec_retire "Retiring Apps" { include app where time == "Eliminate" measure count }
+            }
+            section ec_body "Portfolio and KPIs" {
+                widget ec_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget ec_top "Top Digital Apps" { include app top 8 by cost.annual unit "$" }
+                widget ec_kpis "Channel KPIs" { builtin kpi_scorecards }
+            }
+            style ec_body { columns 3 }
+            style ec_time { display donut }
+            style ec_top { display ranked_list }
+        }
+
+        integration peak_checkout_critical_path "Black Friday Checkout Critical Path" {
+            description "Tier-1 path from CDN and web checkout through rate limiter, search, promos, tax, payment and OMS"
+            tags ["Integration", "Peak Season", "SRE"]
+
+            cluster peak_edge "Edge & Discovery" {
+                include app_cdn_edge
+                include app_web_na
+                include app_headless_cms
+                include app_search_algolia
+                include app_ab_testing
+            }
+
+            cluster peak_tx "Checkout & Order Capture" {
+                include app_api_gateway
+                include app_promo_engine
+                include app_tax_engine
+                include app_order_promise
+                include app_payment_gateway
+                include app_dom_oms
+            }
+
+            include app_kafka_mesh
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+
+            text note_peak """
+                Zero non-emergency changes allowed Oct 20 to Jan 5 under the Peak Season Change Freeze Policy.
+            """ {
+                anchor app_web_na
+            }
+        }
+
+        landscape aws_commerce_oms_hosting "AWS Peak Hosting Topology" {
+            description "AWS EKS clusters carrying peak-critical storefronts, API gateway, OMS, WMS and payments"
+            tags ["Technology", "AWS", "Peak Season"]
+
+            include inf_aws_eks_commerce
+            include inf_aws_eks_supply
+            include app_web_na
+            include app_web_eu
+            include app_mobile_ios
+            include app_mobile_android
+            include app_api_gateway
+            include app_kafka_mesh
+            include app_dom_oms
+            include app_inventory_hub
+            include app_wms_na
+            include app_payment_gateway
+            include app_fraud_scoring
+            include app_pricing_engine
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Distribution & Logistics" {
+    views {
+        dashboard dept_supply_chain_dashboard "Supply Chain, WMS and Logistics Dashboard" {
+            description "Demand planning, OMS, warehouses, carriers, returns and supply chain KPIs"
+            tags ["Dashboard", "Department", "Supply Chain"]
+            include system_planning_oms
+            include system_wms_logistics
+            include app_demand_planning
+            include app_safety_stock
+            include app_legacy_forecast
+            include app_weather_feed
+            include app_dom_oms
+            include app_inventory_hub
+            include app_order_promise
+            include app_oms_legacy
+            include app_wms_na
+            include app_wms_legacy_eu
+            include app_wms_legacy_apac
+            include app_wes_robotics
+            include app_labor_mgmt_dc
+            include app_rf_scanner_fleet
+            include app_slotting_opt
+            include app_tms_core
+            include app_parcel_gateway
+            include app_yard_mgmt
+            include app_visibility_platform
+            include app_returns_portal
+            include app_reverse_wms
+            include app_customs_trade
+            include app_fleet_telematics
+            include app_cold_chain_iot
+            include app_dock_scheduling_legacy
+            include app_last_mile_dispatch
+            include kpi_inv_accuracy
+            include kpi_otif
+            include kpi_cost_per_order
+            include kpi_return_rate
+            include agent_demand_forecaster
+            include agent_order_sourcer
+            include agent_slotting_ai
+            include agent_returns_triage
+
+            headline {
+                widget h_sc_apps "Apps" { include app measure count }
+                widget h_sc_spend "Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_sc_retire "Retiring" { include app where time == "Eliminate" measure count }
+                widget h_sc_agents "AI Agents" { include agent measure count }
+            }
+            section sc_body "Fulfilment and AI" {
+                widget sc_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget sc_kpis "Supply Chain KPIs" { builtin kpi_scorecards }
+                widget sc_ai "Agent Oversight" { builtin agent_autonomy_risk }
+            }
+            style sc_body { columns 3 }
+            style sc_time { display donut }
+        }
+
+        integration flagship_dc_integrations "Flagship DC Integration Map" {
+            description "How inbound ASNs, robotics, parcel carriers, visibility and OMS connect to app_wms_na"
+            tags ["Integration", "WMS", "Logistics"]
+
+            include app_edi_b2b_gateway
+            include app_wms_na
+            include app_wes_robotics
+            include app_parcel_gateway
+            include app_dom_oms
+            include app_visibility_platform
+            include app_inventory_hub
+            exclude component
+            exclude system
+
+            auto_layout LeftToRight
+        }
+
+        value_stream_map order_to_delivery_stream "Order to Delivery Value Stream" {
+            description "End-to-end omnichannel flow from shopper browse through routing, picking and carrier delivery"
+            tags ["Value Stream", "Omnichannel", "Fulfilment"]
+            include vs_order_to_delivery
+            include proc_online_checkout
+            include proc_fraud_review
+            include proc_order_routing
+            include proc_dc_fulfilment
+            include proc_bopis_pickup
+            include app_web_na
+            include app_dom_oms
+            include app_wms_na
+            auto_layout LeftToRight
+        }
+
+        value_stream_map returns_recovery_stream "Returns Recovery Value Stream" {
+            description "Reverse logistics from return request through inspection, refund and restock or liquidation"
+            tags ["Value Stream", "Returns"]
+            include vs_returns_recovery
+            include proc_returns_reverse
+            include proc_customer_support
+            include app_returns_portal
+            include app_reverse_wms
+            include app_zendesk_cx
+            include agent_returns_triage
+            include agent_support_resolver
+            auto_layout LeftToRight
+        }
+
+        lifecycle_roadmap wms_consolidation_roadmap "WMS Consolidation Roadmap" {
+            description "Moving EU, APAC and dock scheduling onto core cloud WMS and Yard Management"
+            tags ["Roadmap", "WMS"]
+            include app_wms_legacy_eu
+            include app_wms_legacy_apac
+            include app_wms_na
+            include app_dock_scheduling_legacy
+            include app_yard_mgmt
+            include_verb migrates_to
+        }
+    }
+}
+
+group "Merchandising & Pricing" {
+    views {
+        dashboard merch_pricing_dashboard "Merchandising and Pricing Cost Dashboard" {
+            description "PIM, PLM, assortment, pricing, promo and markdown apps, annual spend and gross margin KPIs"
+            tags ["Dashboard", "Department", "Merchandising"]
+            include system_merchandising_core
+            include app_pim_core
+            include app_dam_assets
+            include app_plm_private_label
+            include app_legacy_sku_as400
+            include app_assortment_plan
+            include app_planogram_space
+            include app_allocation_engine
+            include app_pricing_engine
+            include app_promo_engine
+            include app_markdown_opt
+            include app_competitor_scraper
+            include app_legacy_promo_excel
+            include app_rebate_tracker
+            include kpi_gross_margin
+            include kpi_forecast_error
+            include agent_dynamic_pricer
+            include agent_markdown_advisor
+            include agent_catalog_enricher
+
+            headline {
+                widget h_mp_apps "Apps" { include app measure count }
+                widget h_mp_spend "Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_mp_retire "Retiring" { include app where time == "Eliminate" measure count }
+                widget h_mp_agents "AI Agents" { include agent measure count }
+            }
+            section mp_body "Margin and Catalog" {
+                widget mp_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget mp_kpis "Margin KPIs" { builtin kpi_scorecards }
+                widget mp_top "Top Merch Apps" { include app top 8 by cost.annual unit "$" }
+            }
+            style mp_body { columns 3 }
+            style mp_time { display donut }
+            style mp_top { display ranked_list }
+        }
+
+        data_flow price_to_shelf_flow "Price and Product to Shelf Propagation" {
+            description "How SKUs, competitor signals, prices and promos flow from PIM and pricing engines to web, POS and shelf labels"
+            tags ["Data", "Pricing", "Merchandising"]
+
+            include app_dam_assets
+            include app_pim_core
+            include app_search_algolia
+            include app_competitor_scraper
+            include app_pricing_engine
+            include app_promo_engine
+            include app_markdown_opt
+            include app_web_na
+            include app_pos_core
+            include app_electronic_shelf_labels
+            include data_product_catalog
+            include data_pricing_rules
+
+            auto_layout LeftToRight
+        }
+
+        value_stream_map concept_to_shelf_stream "Concept to Shelf Value Stream" {
+            description "Range plan, supplier PO, receipt/allocation and pricing/markdowns with linked systems and AI"
+            tags ["Value Stream", "Merchandising"]
+            include vs_concept_to_shelf
+            include proc_demand_forecast
+            include proc_supplier_po
+            include proc_store_replenishment
+            include proc_pricing_markdown
+            include app_demand_planning
+            include app_pricing_engine
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Marketing, Loyalty & CX" {
+    views {
+        dashboard loyalty_cx_dashboard "Loyalty and CX Cost Dashboard" {
+            description "CDP, loyalty, messaging, retail media and customer care apps, spend and repeat-rate KPIs"
+            tags ["Dashboard", "Department", "Loyalty"]
+            include system_customer_loyalty
+            include app_cdp_core
+            include app_loyalty_ledger
+            include app_loyalty_legacy
+            include app_referral_engine
+            include app_email_esp
+            include app_recommendations
+            include app_retail_media
+            include app_cdp_legacy_email
+            include app_zendesk_cx
+            include app_ccaas_voice
+            include app_reviews_ugc
+            include kpi_loyalty_repeat
+            include agent_campaign_copy
+            include agent_support_resolver
+
+            headline {
+                widget h_lc_apps "Apps" { include app measure count }
+                widget h_lc_spend "Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_lc_retire "Retiring" { include app where time == "Eliminate" measure count }
+                widget h_lc_agents "AI Agents" { include agent measure count }
+            }
+            section lc_body "Loyalty and CX" {
+                widget lc_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget lc_kpis "Loyalty KPIs" { builtin kpi_scorecards }
+                widget lc_top "Top Loyalty Apps" { include app top 8 by cost.annual unit "$" }
+            }
+            style lc_body { columns 3 }
+            style lc_time { display donut }
+            style lc_top { display ranked_list }
+        }
+
+        data_flow shopper_profile_lineage "Shopper Profile and Offer Lineage" {
+            description "How clickstream and profile data power email campaigns, clienteling and loyalty rewards"
+            tags ["Data", "CDP", "Loyalty"]
+
+            include app_kafka_mesh
+            include app_cdp_core
+            include app_email_esp
+            include app_clienteling
+            include app_loyalty_ledger
+            include data_clickstream
+            include data_customer_profiles
+            include data_loyalty_ledger
+
+            auto_layout LeftToRight
+        }
+
+        value_stream_map loyalty_retention_stream "Loyalty Retention Value Stream" {
+            description "Acquire, unify profile, personalise offer and redeem in store"
+            tags ["Value Stream", "Loyalty"]
+            include vs_loyalty_retention
+            include proc_campaign_execution
+            include proc_pos_checkout
+            include app_cdp_core
+            include app_loyalty_ledger
+            include app_email_esp
+            include app_pos_core
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "Finance, ERP & Procurement" {
+    views {
+        dashboard dept_finance_hr_dashboard "Finance, ERP, Procurement and HR Dashboard" {
+            description "Payment orchestration, fraud, SAP S/4HANA, ECC retirement, Coupa, Workday and payroll"
+            tags ["Dashboard", "Department", "Finance"]
+            include system_payments_finance
+            include system_procurement_hr
+            include app_payment_gateway
+            include app_fraud_scoring
+            include app_chargeback_mgmt
+            include app_gift_card_ledger
+            include app_bnpl_connector
+            include app_payment_legacy_switch
+            include app_sap_s4hana
+            include app_sap_ecc_legacy
+            include app_tax_engine
+            include app_treasury_cash
+            include app_fpa_anaplan
+            include app_recon_blackline
+            include app_expense_concur
+            include app_lease_accounting
+            include app_procurement_coupa
+            include app_edi_b2b_gateway
+            include app_vendor_onboarding
+            include app_clm_contracts
+            include app_ethical_sourcing
+            include app_workday_hcm
+            include app_store_scheduling
+            include app_payroll_global
+            include app_payroll_legacy
+            include app_lms_training
+            include kpi_pci_controls
+            include agent_fraud_investigator
+
+            headline {
+                widget h_fh_apps "Apps" { include app measure count }
+                widget h_fh_spend "Spend" { include app measure sum(cost.annual) unit "$" }
+                widget h_fh_retire "Retiring" { include app where time == "Eliminate" measure count }
+                widget h_fh_internet "Internet-Facing" { include app where internet_facing == true measure count }
+            }
+            section fh_body "Spend and Modernization" {
+                widget fh_time "Spend by TIME" { include app measure sum(cost.annual) group_by time unit "$" }
+                widget fh_roadmap "Retirements" { builtin lifecycle_roadmap }
+                widget fh_top "Top Apps" { include app top 8 by cost.annual unit "$" }
+            }
+            style fh_body { columns 3 }
+            style fh_time { display donut }
+            style fh_top { display ranked_list }
+        }
+
+        data_flow sox_ledger_supplier_flow "SOX Ledger and Supplier Master Flow" {
+            description "Financial ledger postings and vendor bank records for SOX and invoice-fraud control review"
+            tags ["Data", "SOX", "Procurement"]
+
+            include app_sap_s4hana
+            include app_fpa_anaplan
+            include app_vendor_onboarding
+            include app_procurement_coupa
+            include data_financial_ledger
+            include data_supplier_master
+
+            auto_layout LeftToRight
+        }
+
+        landscape legacy_dc_retirement_hosting "Legacy DC Retirement Footprint" {
+            description "What still sits in the acquired on-premises AS/400 data centre racks ahead of shutdown"
+            tags ["Technology", "Legacy", "Consolidation"]
+
+            include inf_legacy_as400_racks
+            include app_web_legacy_monolith
+            include app_pos_legacy_acquired
+            include app_legacy_sku_as400
+            include app_oms_legacy
+            include app_wms_legacy_eu
+            include app_wms_legacy_apac
+            include app_payment_legacy_switch
+            include app_sap_ecc_legacy
+            include app_payroll_legacy
+            include app_bi_legacy_cognos
+            include app_etl_legacy_informatica
+
+            auto_layout LeftToRight
+        }
+    }
+}
+
+group "CISO, Privacy & AI Governance" {
+    views {
+        dashboard hr_security_ai_dashboard "PCI-DSS, Security and AI Governance Dashboard" {
+            description "Internet-facing footprint, open threats, high/critical CVEs, compliance readiness and 12 AI agents"
+            tags ["Dashboard", "Security", "PCI-DSS", "AI"]
+            include *
+
+            headline {
+                widget h_internet "Internet-Facing Apps" { metric hr_internet_facing_count }
+                widget h_threats "Open Threats" { metric hr_open_threats }
+                widget h_vulns "High/Critical CVEs" { metric hr_critical_vulns }
+                widget h_agents "AI Agents" { metric hr_agent_count }
+            }
+
+            section sec_row "Security and Compliance" {
+                widget sec_posture "Security Posture" { builtin security_posture_score }
+                widget stride "STRIDE Threats" { builtin threat_landscape_stride }
+                widget compliance "Compliance Readiness" { builtin compliance_readiness_pct }
+                widget vulns "CVE Severity" { builtin vulnerability_severity }
+            }
+
+            section ai_row "AI Fleet Oversight" {
+                widget autonomy "Autonomy Risk" { builtin agent_autonomy_risk }
+                widget ai_spend "Top AI Agent Spend" {
+                    include agent
+                    top 8 by cost.annual
+                    unit "$"
+                }
+            }
+
+            style sec_row { columns 2 }
+            style ai_row { columns 2 }
+            style ai_spend { display ranked_list }
+        }
+
+        threat_model pci_storefront_threat_model "PCI-DSS CDE and Storefront Threats" {
+            description "Public edge and PCI CDE threats: Magecart, DDoS, credential stuffing, API auth and compensating controls"
+            tags ["Security", "PCI-DSS", "Storefront"]
+
+            include tb_public_edge
+            include tb_pci_cde
+            include app_web_na
+            include app_mobile_ios
+            include app_api_gateway
+            include app_payment_gateway
+            include app_loyalty_ledger
+            include data_payment_tokens
+            include data_orders
+            include threat_magecart_skimming
+            include threat_peak_ddos
+            include threat_credential_stuffing
+            include threat_api_priv_esc
+            include vuln_api_jwt
+            include control_waf_bot
+            include control_csp_sri
+            include control_p2pe_hsm
+            include control_siem_soc
+            include risk_pci_breach
+
+            auto_layout LeftToRight
+        }
+
+        threat_model legacy_decommission_risk "Legacy Decommission Cyber Risk" {
+            description "Why retiring ATG, ECC, Cognos and legacy POS/WMS eliminates our highest CVSS 9.8-10.0 exposures"
+            tags ["Security", "Legacy", "Consolidation"]
+
+            cluster crit_cves "Critical CVEs (CVSS 9.8 - 10.0)" {
+                include vuln_atg_rce
+                include vuln_sap_ecc_auth
+                include vuln_cognos_log4j
+            }
+
+            include tb_legacy_dc
+            include inf_legacy_as400_racks
+            include app_web_legacy_monolith
+            include app_pos_legacy_acquired
+            include app_wms_legacy_eu
+            include app_sap_ecc_legacy
+            include app_bi_legacy_cognos
+            include threat_pos_ransomware
+            include control_immutable_backup
+            include risk_legacy_consolidation
+
+            auto_layout LeftToRight
+        }
+
+        threat_model ai_guardrail_threat_model "AI Guardrails and Autonomy Risk" {
+            description "Prompt injection exposure across shopping concierge and support resolver with AI gateway protections"
+            tags ["Security", "AI", "Guardrails"]
+
+            cluster ai_agents_exposed "Exposed Customer-Facing Agents" {
+                include agent_shopping_concierge
+                include agent_support_resolver
+            }
+
+            include tb_ai_enclave
+            include app_ai_gateway
+            include comp_ai_guard
+            include data_ai_logs
+            include threat_prompt_injection_concierge
+            include control_ai_guardrails
+            include risk_ai_pricing_error
+
+            auto_layout LeftToRight
+        }
+
+        landscape azure_ai_data_hosting "Azure Data and AI Fleet Hosting" {
+            description "Where Snowflake, Databricks, AI gateway, feature store and retail AI agents run"
+            tags ["Technology", "Azure", "AI"]
+
+            include inf_azure_ai_cluster
+            include app_snowflake_dw
+            include app_databricks_ml
+            include app_ai_gateway
+            include app_feature_store
+            include app_model_registry
+            include app_siem_sentinel
+            include agent_shopping_concierge
+            include agent_support_resolver
+            include agent_dynamic_pricer
+            include agent_demand_forecaster
+            include agent_order_sourcer
+            include agent_fraud_investigator
+
+            auto_layout LeftToRight
+        }
+
+        attack_surface storefront_attack_surface "Storefront, API and PCI Attack Surface" {
+            description "Internet-facing DMZ, PCI CDE, threats, CVEs and WAF/P2PE controls"
+            tags ["Security", "Attack Surface", "PCI-DSS"]
+
+            include tb_public_edge
+            include tb_pci_cde
+            include_verb targets incoming
+            include_verb protects incoming
+            include vuln_atg_rce
+            include vuln_api_jwt
+            include vuln_pos_tls
+            include control_waf_bot
+            include control_csp_sri
+
+            auto_layout TopToBottom
+        }
+
+        risk_heatmap enterprise_risk_heatmap "Retail Enterprise Risk Heatmap" {
+            description "Likelihood versus impact across threats and inherent versus residual risk scenarios"
+            tags ["Risk", "Heatmap"]
+            include risk_scenario
+            include threat
+            auto_layout TopToBottom
+        }
+
+        compliance_matrix compliance_traceability "PCI-DSS, SOX, GDPR, ISO 27001 and ISO 42001 Matrix" {
+            description "Full compliance traceability with readiness, breach and unassessed metrics"
+            tags ["Governance", "Compliance", "PCI-DSS", "SOX", "GDPR"]
+
+            include where layer == "Governance & Policy"
+            include app_payment_gateway
+            include app_payment_legacy_switch
+            include app_pos_core
+            include app_pos_legacy_na
+            include app_pos_legacy_acquired
+            include app_web_na
+            include app_sap_s4hana
+            include app_sap_ecc_legacy
+            include app_cdp_core
+            include app_api_gateway
+            include app_ai_gateway
+            include data_payment_tokens
+            include data_financial_ledger
+            include data_customer_profiles
+            include_verb governed_by
+        }
+    }
+}

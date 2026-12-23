@@ -1,0 +1,803 @@
+layer "Application Architecture" {
+
+    // ==========================================================
+    // 1. Clinical core and patient care
+    // ==========================================================
+    system system_clinical_core "Clinical Core Platform" {
+        description "Electronic health record, pharmacy, bedside telemetry and patient engagement apps across four hospitals and twenty-two clinics"
+        owner "Chief Medical Information Officer"
+        tags ["Clinical", "EHR", "PHI"]
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2012-01-01" }
+        attr clinical_tier "Life Safety"
+        attr sla_target "99.99% inpatient availability"
+
+        app app_cloud_ehr "Cloud EHR Platform" {
+            description "Primary SaaS electronic health record for inpatient wards, emergency departments and outpatient clinics"
+            owner "Chief Medical Information Officer"
+            tags ["EHR", "PHI", "SaaS", "Modern"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2026.2"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 3800000 unit year }
+            score { business_value 9.8 tech_fit 9.0 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2023-04-01" }
+            attr delivery_model "Vendor SaaS, Domestic Cloud"
+            attr vendor_name "Cloud EHR Vendor"
+            attr clinical_tier "Life Safety"
+
+            component comp_ehr_orders "Order Entry and Results Module" {
+                description "Computerised physician order entry for labs, imaging and referrals"
+                technology "FHIR R4 / REST"
+                api_type "REST"
+                version "2026.2"
+                status "Active"
+                pii true
+                phi true
+            }
+
+            relationships {
+                this realizes cap_ehr_charting "Primary longitudinal medical record"
+                this realizes cap_emergency_triage "ED track board and triage charting"
+                this serves act_physician "Orders, notes and chart review"
+                this serves act_nurse "Vitals, care plans and triage"
+                this serves proc_clinical_doc "Encounter documentation"
+                this serves proc_ed_triage "Emergency charting"
+                this reads data_patient_demographics "Patient identity and coverage"
+                this writes data_ehr_records "Signed notes, orders and problem lists"
+                this flows_to app_fhir_gateway "Publishes clinical resources over FHIR R4"
+                this flows_to app_patient_portal "Shares results and visit summaries"
+            }
+        }
+
+        app app_ehr_legacy_onprem "Legacy Outpatient EHR" {
+            description "Older on-premises EHR module still used by six regional clinics pending migration to the cloud EHR"
+            owner "Chief Medical Information Officer"
+            tags ["EHR", "Legacy", "PHI"]
+            tier "Tier-2"
+            status "Active"
+            time "Migrate"
+            version "8.4"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 620000 unit year }
+            score { business_value 7.2 tech_fit 2.8 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2012-03-01" }
+            attr delivery_model "Vendor Package, On-Premises"
+            attr clinical_tier "Direct Care"
+
+            relationships {
+                this realizes cap_ehr_charting "Regional clinic charting"
+                this serves act_physician "Clinic notes during transition"
+                this writes data_ehr_records "Legacy encounter records"
+                this migrates_to app_cloud_ehr "Six clinics cut over by Q2 2027"
+                this flows_to app_legacy_hl7_broker "Sends HL7v2 ADT and ORU messages"
+            }
+        }
+
+        app app_pharmacy_system "Inpatient Pharmacy System" {
+            description "Medication orders, dispensing cabinets, barcode administration and formulary checks"
+            owner "Director of Pharmacy"
+            tags ["Pharmacy", "PHI", "Safety Critical"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            version "6.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 740000 unit year }
+            score { business_value 4.8 tech_fit 6.4 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2015-01-01" }
+            attr clinical_tier "Life Safety"
+
+            relationships {
+                this realizes cap_medication_mgmt "Prescribing and dispensing control"
+                this serves act_pharmacist "Verification queue"
+                this serves proc_medication_order "Medication order handling"
+                this reads data_ehr_records "Allergies and active problem list"
+                this writes data_medication_orders "Dispensing and administration records"
+                this flows_to app_fhir_gateway "MedicationRequest and Administration events"
+            }
+        }
+
+        app app_iomt_telemetry "Bedside Telemetry Hub" {
+            description "Streams continuous ECG, SpO2, blood pressure and smart pump telemetry from inpatient beds"
+            owner "Chief Nursing Officer"
+            tags ["IoMT", "Streaming", "Telemetry"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "3.5"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 510000 unit year }
+            score { business_value 9.4 tech_fit 8.3 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-02-01" }
+            attr clinical_tier "Life Safety"
+
+            component comp_iomt_broker "Medical Device MQTT Collector" {
+                description "Collects HL7 and MQTT vitals streams inside the hospital IoMT zone"
+                technology "MQTT / TLS"
+                api_type "Event"
+                version "3.5"
+                status "Active"
+                pii false
+                phi true
+            }
+
+            relationships {
+                this realizes cap_bedside_monitoring "Continuous bedside vitals"
+                this serves act_nurse "Ward monitoring dashboards"
+                this serves proc_sepsis_response "Feeds live vitals stream"
+                this writes data_vitals_stream "Persists second-by-second vitals"
+                this flows_to app_clinical_lakehouse "Streams vitals for early warning scoring"
+            }
+        }
+
+        app app_patient_portal "Patient Web Portal" {
+            description "Responsive web portal for booking, results, bills, consent preferences and secure messaging"
+            owner "Head of Digital Experience"
+            tags ["Portal", "Web", "PHI", "Internet Facing"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "5.2"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 430000 unit year }
+            score { business_value 9.0 tech_fit 8.8 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2022-05-01" }
+            attr clinical_tier "Administrative"
+
+            relationships {
+                this realizes cap_patient_portal "Online patient self-service"
+                this realizes cap_scheduling_intake "Online appointment booking"
+                this serves act_patient "Results, appointments and billing"
+                this serves proc_appointment_booking "Patient booking interface"
+                this reads data_ehr_records "Released lab and imaging results"
+                this reads data_patient_demographics "Contact and consent data"
+                this flows_to app_fhir_gateway "Queries patient-facing FHIR APIs"
+            }
+        }
+
+        app app_patient_mobile "Meridian Patient Mobile App" {
+            description "iOS and Android app for check-in, reminders, telehealth links and viewing test results"
+            owner "Head of Digital Experience"
+            tags ["Mobile", "PHI", "Internet Facing"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            version "4.1"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 290000 unit year }
+            score { business_value 8.6 tech_fit 8.9 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2023-08-01" }
+            attr clinical_tier "Administrative"
+
+            relationships {
+                this realizes cap_patient_portal "Mobile patient access"
+                this serves act_patient "Mobile check-in and messaging"
+                this reads data_patient_demographics "Authenticated profile"
+                this flows_to app_fhir_gateway "FHIR Patient Access API"
+            }
+        }
+
+        app app_telehealth "Telehealth Video Platform" {
+            description "HIPAA-eligible video consultation platform integrated with outpatient scheduling and the cloud EHR"
+            owner "Head of Digital Experience"
+            tags ["Telehealth", "Video", "SaaS", "Internet Facing"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 260000 unit year }
+            score { business_value 8.4 tech_fit 8.7 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2022-03-01" }
+            attr clinical_tier "Direct Care"
+
+            relationships {
+                this realizes cap_patient_portal "Virtual outpatient visits"
+                this realizes cap_ehr_charting "Launches video consults from the chart"
+                this serves act_patient "Remote video consultations"
+                this serves act_physician "Virtual clinic sessions"
+                this reads data_patient_demographics "Appointment and consent lookup"
+                this flows_to app_cloud_ehr "Posts visit status and duration"
+            }
+        }
+
+        app app_bed_management "Bed Management and Patient Flow" {
+            description "Tracks inpatient bed status, ED boarding, environmental cleaning and inter-hospital transfers"
+            owner "Emergency Medicine Director"
+            tags ["Patient Flow", "Capacity", "Operations"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "4.3"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 310000 unit year }
+            score { business_value 8.8 tech_fit 8.1 }
+            security { confidentiality "High" integrity "High" availability "Critical" }
+            lifecycle { phase Run start "2023-11-01" }
+            attr clinical_tier "Direct Care"
+
+            relationships {
+                this realizes cap_emergency_triage "Assigns ED patients to inpatient beds"
+                this serves act_nurse "Ward bed boards and transfer queue"
+                this serves proc_ed_triage "Coordinates bed placement"
+                this reads data_patient_demographics "Patient isolation and acuity flags"
+                this flows_to app_cloud_ehr "Syncs ADT bed assignments"
+            }
+        }
+
+        app app_contact_centre "Patient Access Contact Centre" {
+            description "Cloud telephony, referral queue and outpatient scheduling desk supporting twenty-two clinics"
+            owner "Patient Access Manager"
+            tags ["Telephony", "Scheduling", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 220000 unit year }
+            score { business_value 4.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Medium" availability "High" }
+            lifecycle { phase Run start "2020-08-01" }
+            attr clinical_tier "Administrative"
+
+            relationships {
+                this realizes cap_scheduling_intake "Phone bookings and referral intake"
+                this serves act_patient "Inbound scheduling calls"
+                this serves proc_appointment_booking "Agent-assisted bookings"
+                this reads data_patient_demographics "Caller verification"
+                this flows_to app_fhir_gateway "Creates appointments via FHIR"
+            }
+        }
+
+        app app_biomed_cmms "Biomedical Asset CMMS" {
+            description "Tracks medical device inventory, preventive maintenance, calibration schedules and firmware versions"
+            owner "Clinical Engineering Manager"
+            tags ["Biomed", "CMMS", "IoMT"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            version "5.4"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 175000 unit year }
+            score { business_value 4.5 tech_fit 6.5 }
+            security { confidentiality "Medium" integrity "High" availability "High" }
+            lifecycle { phase Run start "2017-05-01" }
+            attr clinical_tier "Direct Care"
+
+            relationships {
+                this realizes cap_bedside_monitoring "Keeps monitors and pumps calibrated"
+                this serves act_nurse "Device fault reporting"
+                this flows_to app_servicenow "Syncs clinical device tickets"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 2. Diagnostics and imaging
+    // ==========================================================
+    system system_diagnostics "Diagnostics and Imaging Platform" {
+        description "Cloud and legacy PACS imaging archives plus laboratory information systems"
+        owner "Director of Diagnostics"
+        tags ["Imaging", "Pathology", "DICOM"]
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Migrate"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2010-01-01" }
+        attr clinical_tier "Diagnostics"
+
+        app app_cloud_pacs "Cloud Diagnostic Imaging (PACS)" {
+            description "Vendor-neutral cloud DICOM archive and zero-footprint viewer across all four hospitals"
+            owner "Chief Radiologist"
+            tags ["PACS", "DICOM", "Cloud", "PHI"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2026.1"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1450000 unit year }
+            score { business_value 9.4 tech_fit 8.8 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2024-09-01" }
+            attr clinical_tier "Diagnostics"
+
+            relationships {
+                this realizes cap_radiology_imaging "Enterprise imaging archive and viewer"
+                this serves act_radiologist "Diagnostic reading worklist"
+                this serves proc_imaging_workflow "Imaging storage and reporting"
+                this writes data_imaging_studies "Stores CT, MRI and X-ray studies"
+                this flows_to app_fhir_gateway "Publishes DiagnosticReport resources"
+            }
+        }
+
+        app app_legacy_pacs "Legacy On-Prem PACS Archive" {
+            description "Aging RAID imaging archive holding pre-2023 studies on unsupported storage hardware"
+            owner "Chief Radiologist"
+            tags ["PACS", "Legacy", "End of Support"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            version "5.8"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 310000 unit year }
+            score { business_value 3.4 tech_fit 1.6 }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2010-06-01" end "2027-05-14"
+                phase Retire start "2027-05-15"
+            }
+            attr clinical_tier "Diagnostics"
+
+            relationships {
+                this realizes cap_radiology_imaging "Historical imaging archive"
+                this reads data_imaging_studies "Serves historical priors"
+                this migrates_to app_cloud_pacs "DICOM backfill finishes May 2027"
+            }
+        }
+
+        app app_lis "Laboratory Information System (LIS)" {
+            description "Tracks pathology specimens, interfaces with blood and microbiology analysers and issues critical alerts"
+            owner "Laboratory Director"
+            tags ["LIS", "Pathology", "PHI"]
+            tier "Tier-1"
+            status "Active"
+            time "Tolerate"
+            version "9.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 680000 unit year }
+            score { business_value 4.9 tech_fit 6.2 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2014-04-01" }
+            attr clinical_tier "Diagnostics"
+
+            relationships {
+                this realizes cap_lab_pathology "Specimen and result tracking"
+                this serves act_lab_scientist "Result verification console"
+                this serves proc_lab_result_flow "Lab execution"
+                this writes data_lab_results "Validated pathology results"
+                this flows_to app_fhir_gateway "Publishes Observation resources"
+                this flows_to app_legacy_hl7_broker "Legacy analyser ORU feeds"
+            }
+        }
+
+        app app_ris_radiology "Radiology Information System (RIS)" {
+            description "Imaging scheduling, technologist worklists, exam tracking and dictation interface paired with PACS"
+            owner "Chief Radiologist"
+            tags ["RIS", "Radiology", "Legacy"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            version "7.2"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 295000 unit year }
+            score { business_value 7.4 tech_fit 3.6 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr clinical_tier "Diagnostics"
+
+            relationships {
+                this realizes cap_radiology_imaging "Scheduling and technologist workflow"
+                this serves act_radiologist "Reporting worklists"
+                this serves proc_imaging_workflow "Tracks exam order to sign-off"
+                this reads data_imaging_studies "Links study accessions"
+                this flows_to app_cloud_pacs "Sends exam metadata and orders"
+                this migrates_to app_cloud_ehr "Imaging module consolidates into cloud EHR"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 3. Interoperability, data and AI
+    // ==========================================================
+    system system_data_interop "Interoperability, Data and AI Platform" {
+        description "FHIR API gateway, retiring HL7v2 broker, clinical lakehouse and enterprise AI gateway"
+        owner "Head of Data and AI"
+        tags ["FHIR", "Lakehouse", "AI", "Azure"]
+        criticality "Business-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Cloud"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2023-06-01" }
+        attr clinical_tier "Administrative"
+
+        app app_fhir_gateway "FHIR R4 API Gateway" {
+            description "Managed Azure Health Data Services and API gateway brokering clinical data, patient apps and partner feeds"
+            owner "Integration Architecture Lead"
+            tags ["FHIR", "APIM", "Interoperability", "Internet Facing"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2.4"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 540000 unit year }
+            score { business_value 9.5 tech_fit 9.1 }
+            security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2023-06-01" }
+
+            component comp_fhir_validator "FHIR Schema and Consent Validator" {
+                description "Validates R4 profiles and checks patient sharing consent per request"
+                technology "HL7 FHIR R4"
+                api_type "REST"
+                version "2.4"
+                status "Active"
+                pii true
+                phi true
+            }
+
+            relationships {
+                this realizes cap_api_exchange "Standards-based API exchange"
+                this reads data_patient_demographics "Resolves patient MPI identifiers"
+                this reads data_ehr_records "Serves authorised clinical resources"
+                this flows_to app_clinical_lakehouse "Streams FHIR change feeds"
+                this flows_to app_clearinghouse "Sends electronic claims and auth bundles"
+            }
+        }
+
+        app app_legacy_hl7_broker "Legacy HL7v2 Integration Broker" {
+            description "Point-to-point interface engine running on older Windows servers with undocumented routing scripts"
+            owner "Integration Architecture Lead"
+            tags ["HL7v2", "Legacy", "End of Support"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            version "6.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 260000 unit year }
+            score { business_value 3.8 tech_fit 1.4 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle {
+                phase Run start "2009-09-01" end "2027-03-30"
+                phase Retire start "2027-03-31"
+            }
+
+            relationships {
+                this realizes cap_event_brokering "Legacy HL7v2 routing"
+                this migrates_to app_fhir_gateway "Interfaces cut over to FHIR by March 2027"
+                this flows_to app_cloud_ehr "Remaining ADT feeds during cutover"
+            }
+        }
+
+        app app_legacy_fax_gateway "Legacy Referral Fax Gateway" {
+            description "On-premises e-fax server receiving incoming GP referrals and payer attachments as unindexed TIFF images"
+            owner "Patient Access Manager"
+            tags ["Fax", "Referrals", "Legacy", "End of Support"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            version "4.0"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 95000 unit year }
+            score { business_value 2.9 tech_fit 1.3 }
+            security { confidentiality "Critical" integrity "Medium" availability "Medium" }
+            lifecycle {
+                phase Run start "2011-04-01" end "2027-02-27"
+                phase Retire start "2027-02-28"
+            }
+            attr clinical_tier "Administrative"
+
+            relationships {
+                this realizes cap_event_brokering "Legacy referral document intake"
+                this writes data_patient_demographics "Incoming referral demographics"
+                this migrates_to app_fhir_gateway "Referrals move to FHIR ServiceRequest APIs"
+            }
+        }
+
+        app app_clinical_lakehouse "Clinical Data Lakehouse (Databricks)" {
+            description "Delta Lake platform consolidating FHIR resources, vitals, labs, imaging metadata and claims for analytics and AI"
+            owner "Head of Data and AI"
+            tags ["Databricks", "Lakehouse", "PHI"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "Runtime 15"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1320000 unit year }
+            score { business_value 9.4 tech_fit 9.2 }
+            security { confidentiality "Critical" integrity "High" availability "High" }
+            lifecycle { phase Run start "2024-06-01" }
+            attr runtime_language "Python 3.11 and SQL"
+
+            component comp_research_enclave "De-Identified Research Enclave" {
+                description "Isolated SQL workspace containing only k-anonymous, PHI-stripped cohorts"
+                technology "Delta Lake / Unity Catalog"
+                api_type "SQL"
+                version "3.1"
+                status "Active"
+                pii false
+                phi false
+            }
+
+            relationships {
+                this realizes cap_clinical_lakehouse "Enterprise analytics and quality tables"
+                this realizes cap_deid_research "Hosts approved research cohorts"
+                this serves act_data_scientist "Model training and analytics"
+                this serves act_researcher "De-identified cohort queries"
+                this reads data_ehr_records "Ingests structured encounters"
+                this reads data_vitals_stream "Ingests telemetry"
+                this reads data_lab_results "Ingests pathology results"
+                this writes data_research_cohort "Publishes verified de-identified tables"
+                this flows_to app_ai_gateway "Supplies curated clinical context and features"
+            }
+        }
+
+        app app_ai_gateway "Enterprise AI Gateway and Registry" {
+            description "Private endpoint proxy to Azure OpenAI and vision models with PHI redaction, prompt shields and audit logs"
+            owner "Head of Data and AI"
+            tags ["AI", "Gateway", "LLM", "MLOps"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "1.6"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 590000 unit year }
+            score { business_value 9.3 tech_fit 9.0 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2025-04-01" }
+            attr runtime_language "Python 3.12"
+
+            component comp_phi_scrubber "PHI Redaction and Prompt Shield" {
+                description "Detects direct identifiers, prompt injection and unsafe clinical output before and after model calls"
+                technology "Azure AI Content Safety"
+                api_type "REST"
+                version "2025-01"
+                status "Active"
+                pii true
+                phi true
+            }
+
+            relationships {
+                this realizes cap_ai_governance_ops "Central control plane for AI agents"
+                this serves act_data_scientist "Model evaluation and routing"
+                this serves agent_triage_assistant "Model access"
+                this serves agent_clinical_scribe "Model access"
+                this serves agent_medical_coding "Model access"
+                this serves agent_pharmacy_interaction "Model access"
+                this writes data_ai_audit_logs "Logs prompts, redactions and outputs"
+            }
+        }
+    }
+
+    // ==========================================================
+    // 4. Revenue cycle and corporate
+    // ==========================================================
+    system system_revenue_cycle "Revenue Cycle and ERP Platform" {
+        description "Electronic claims, retiring legacy billing, finance ledger and workforce systems"
+        owner "Chief Financial Officer"
+        tags ["Billing", "ERP", "Finance"]
+        criticality "Business-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Migrate"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2008-01-01" }
+
+        app app_clearinghouse "Electronic Claims Clearinghouse" {
+            description "SaaS clearinghouse validating and transmitting EDI 837/835 claims and 278 prior authorisations"
+            owner "Revenue Cycle Director"
+            tags ["Claims", "EDI", "SaaS", "Internet Facing"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 480000 unit year }
+            score { business_value 8.9 tech_fit 8.5 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2022-01-01" }
+
+            relationships {
+                this realizes cap_claims_billing "Electronic claim submission"
+                this realizes cap_prior_auth "Eligibility and prior auth exchange"
+                this serves act_billing_specialist "Claim tracking and denials"
+                this serves act_payer "Exchanges EDI 270/278/837/835"
+                this serves proc_claim_submission "Claim transmission"
+                this serves proc_prior_auth "Auth submission"
+                this writes data_claims_records "Submitted claims and remittance"
+                this flows_to app_s4hana_finance "Posts approved revenue and write-offs"
+            }
+        }
+
+        app app_legacy_billing "Legacy Patient Billing (AS/400)" {
+            description "Aging RPG patient statement and charge system scheduled for shutdown after clearinghouse cutover"
+            owner "Revenue Cycle Director"
+            tags ["Billing", "AS/400", "Legacy", "End of Support"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            version "7.1"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 3.1 tech_fit 1.2 }
+            security { confidentiality "Critical" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2004-01-01" end "2027-04-29"
+                phase Retire start "2027-04-30"
+            }
+
+            relationships {
+                this realizes cap_claims_billing "Legacy patient statements"
+                this reads data_patient_demographics "Patient guarantor details"
+                this writes data_claims_records "Historical billing ledger"
+                this migrates_to app_clearinghouse "Billing migrates by April 2027"
+            }
+        }
+
+        app app_s4hana_finance "SAP S/4HANA Finance" {
+            description "General ledger, supply chain, medical consumables inventory and accounts payable"
+            owner "Chief Financial Officer"
+            tags ["ERP", "Finance", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "2023"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1550000 unit year }
+            score { business_value 8.5 tech_fit 8.6 }
+            security { confidentiality "High" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2024-01-01" }
+
+            relationships {
+                this realizes cap_finance_hr "Core finance and supply chain"
+                this writes data_financial_ledger "Ledger postings"
+                this flows_to app_clinical_lakehouse "Daily cost and supply extracts"
+            }
+        }
+
+        app app_cac_coding "Computer-Assisted Coding (CAC) Workbench" {
+            description "Coder review workspace displaying discharge notes, ICD-10 and DRG suggestions and audit trails for billing release"
+            owner "Health Information Management Lead"
+            tags ["Coding", "ICD-10", "Revenue Cycle", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            version "Service"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 8.7 tech_fit 8.2 }
+            security { confidentiality "Critical" integrity "Critical" availability "High" }
+            lifecycle { phase Run start "2023-01-15" }
+            attr clinical_tier "Administrative"
+
+            relationships {
+                this realizes cap_medical_coding "Primary encounter coding application"
+                this serves act_medical_coder "Code validation and DRG review"
+                this serves proc_medical_coding "Assigns final encounter codes"
+                this reads data_ehr_records "Signed clinical notes"
+                this writes data_claims_records "Final coded charge sets"
+                this flows_to app_clearinghouse "Transmits coded encounters for claim build"
+            }
+        }
+    }
+
+    // Standalone corporate SaaS
+    app app_workday_hcm "Workday HCM" {
+        description "Staff records, clinical credentialing, shift rostering and payroll"
+        owner "Chief People Officer"
+        tags ["HCM", "SaaS", "PII"]
+        tier "Tier-1"
+        status "Active"
+        time "Tolerate"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 690000 unit year }
+        score { business_value 4.7 tech_fit 8.4 }
+        security { confidentiality "Critical" integrity "High" availability "High" }
+        lifecycle { phase Run start "2021-01-01" }
+
+        relationships {
+            this realizes cap_finance_hr "HR and credentialing"
+            this writes data_staff_records "Employee and licence records"
+        }
+    }
+
+    app app_entra_id "Identity and Access (Entra ID)" {
+        description "Workforce and clinician SSO, phishing-resistant MFA, tap-in badge access and conditional access"
+        owner "Chief Information Security Officer"
+        tags ["IAM", "SSO", "SaaS", "Internet Facing"]
+        tier "Tier-1"
+        status "Active"
+        time "Invest"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 410000 unit year }
+        score { business_value 9.2 tech_fit 9.1 }
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+        lifecycle { phase Run start "2020-01-01" }
+
+        relationships {
+            this realizes cap_identity_cyber "Enterprise identity platform"
+            this serves app_cloud_ehr "Clinician SSO and MFA"
+            this serves app_clinical_lakehouse "Analyst and researcher access"
+            this serves app_ai_gateway "Service and user identity"
+        }
+    }
+
+    app app_servicenow "IT Service Management (ServiceNow)" {
+        description "Clinical IT and biomedical device incident tracking, CMDB and access requests"
+        owner "Head of IT Operations"
+        tags ["ITSM", "CMDB", "SaaS"]
+        tier "Tier-2"
+        status "Active"
+        time "Tolerate"
+        version "Service"
+        deployment_model "SaaS"
+        internet_facing true
+        cost { amount 310000 unit year }
+        score { business_value 4.4 tech_fit 7.9 }
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2019-01-01" }
+
+        relationships {
+            this realizes cap_identity_cyber "IT and biomed incident workflow"
+            this serves app_entra_id "Access approval workflow"
+        }
+    }
+
+    app app_siem_iomt_security "Clinical SIEM and IoMT Security Monitor" {
+        description "Monitors connected medical device behaviour, abnormal chart access, break-the-glass events and API threats"
+        owner "Chief Information Security Officer"
+        tags ["SIEM", "IoMT", "Security", "Cloud"]
+        tier "Tier-1"
+        status "Active"
+        time "Invest"
+        version "Service"
+        deployment_model "Cloud"
+        internet_facing false
+        cost { amount 380000 unit year }
+        score { business_value 9.1 tech_fit 8.8 }
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+        lifecycle { phase Run start "2024-04-01" }
+        attr clinical_tier "Administrative"
+
+        relationships {
+            this realizes cap_identity_cyber "Detects IoMT and PHI anomalies"
+            this reads data_ai_audit_logs "Correlates AI safety alerts"
+            this flows_to app_servicenow "Opens security incident tickets"
+        }
+    }
+}

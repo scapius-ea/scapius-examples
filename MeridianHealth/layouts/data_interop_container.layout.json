@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "viewId": "data_interop_container",
+  "revision": "sha256:e9c6b6abcea5f3744063676b3900dc68876934bb0db7965d0be7cf9c6c2792a0",
+  "updatedAtUtc": "2026-12-23T06:34:16.152365Z",
+  "nodes": {
+    "data_research_cohort": {
+      "x": 2219,
+      "y": 287,
+      "width": 280,
+      "height": 211
+    },
+    "data_ai_audit_logs": {
+      "x": 2219,
+      "y": 558,
+      "width": 280,
+      "height": 211
+    },
+    "comp_fhir_validator": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_fhir_gateway": {
+      "x": 24,
+      "y": 323,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_legacy_hl7_broker": {
+      "x": 48,
+      "y": 645,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_fax_gateway": {
+      "x": 48,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "comp_research_enclave": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_clinical_lakehouse": {
+      "x": 623,
+      "y": 323,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "comp_phi_scrubber": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 1369,
+      "y": 425,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "system_data_interop": {
+      "x": 40,
+      "y": 40,
+      "width": 1713,
+      "height": 876,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_clinical_lakehouse-writes-data_research_cohort": {
+      "startPoint": {
+        "x": 1007,
+        "y": 498,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2199,
+        "y": 392.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1007,
+          "y": 441,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2199,
+          "y": 441,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

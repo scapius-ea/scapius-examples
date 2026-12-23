@@ -1,0 +1,124 @@
+layer "Application Architecture" {
+
+    data_object data_ehr_records "Electronic Health Records" {
+        description "Encounter notes, diagnoses, problem lists, allergies, orders and discharge summaries"
+        owner "Chief Medical Information Officer"
+        tags ["PHI", "Clinical", "EHR"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+        attr data_residency "Domestic Cloud"
+        attr retention_period "10 years or age 21 for minors"
+    }
+
+    data_object data_patient_demographics "Patient Demographics and MPI" {
+        description "Legal name, date of birth, address, emergency contacts, insurance ID and sharing consent flags"
+        owner "Patient Access Manager"
+        tags ["PII", "PHI", "MPI"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_imaging_studies "DICOM Medical Imaging Studies" {
+        description "CT, MRI, X-ray and ultrasound pixel data with embedded patient metadata"
+        owner "Chief Radiologist"
+        tags ["PHI", "DICOM", "Imaging"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_lab_results "Pathology and Lab Results" {
+        description "Haematology, biochemistry, microbiology and genetics test results"
+        owner "Laboratory Director"
+        tags ["PHI", "Pathology"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_medication_orders "Medication and Dispensing Records" {
+        description "Inpatient prescriptions, allergy overrides, dispensing logs and administration timestamps"
+        owner "Director of Pharmacy"
+        tags ["PHI", "Pharmacy"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "Critical" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_vitals_stream "Continuous Bedside Vitals Stream" {
+        description "Real-time ECG waveforms, SpO2, respiratory rate, heart rate and blood pressure telemetry"
+        owner "Chief Nursing Officer"
+        tags ["PHI", "IoMT", "Streaming"]
+        classification "Confidential"
+        pii false
+        phi true
+        security { confidentiality "High" integrity "Critical" availability "Critical" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_claims_records "Claims, Prior Auth and Remittance" {
+        description "EDI 278/837/835 payloads, ICD-10/DRG codes, payer denials and patient statements"
+        owner "Revenue Cycle Director"
+        tags ["PHI", "Finance", "EDI"]
+        classification "Confidential"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_research_cohort "De-Identified Research Cohorts" {
+        description "PHI-stripped, k-anonymous clinical datasets approved for outcomes and trial research"
+        owner "Clinical Research Director"
+        tags ["Research", "De-Identified"]
+        classification "Internal"
+        pii false
+        phi false
+        security { confidentiality "Medium" integrity "High" availability "Medium" }
+        attr data_residency "Approved Research Enclave"
+    }
+
+    data_object data_ai_audit_logs "Clinical AI Prompt and Audit Logs" {
+        description "Redacted prompts, retrieved context references, model outputs, safety filter flags and clinician overrides"
+        owner "Head of Data and AI"
+        tags ["AI", "Audit", "PHI"]
+        classification "Restricted"
+        pii true
+        phi true
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_financial_ledger "Hospital Financial Ledger" {
+        description "General ledger postings, departmental budgets, consumables spend and revenue accruals"
+        owner "Chief Financial Officer"
+        tags ["Finance"]
+        classification "Confidential"
+        pii false
+        phi false
+        security { confidentiality "High" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+
+    data_object data_staff_records "Staff and Credentialing Records" {
+        description "Employee identity, medical licences, board certifications, rosters and payroll data"
+        owner "Chief People Officer"
+        tags ["HR", "PII"]
+        classification "Restricted"
+        pii true
+        phi false
+        security { confidentiality "Critical" integrity "Critical" availability "High" }
+        attr data_residency "Domestic Cloud"
+    }
+}

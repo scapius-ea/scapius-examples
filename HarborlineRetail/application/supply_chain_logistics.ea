@@ -1,0 +1,646 @@
+layer "Application Architecture" {
+
+    system system_planning_oms "Planning and Distributed OMS" {
+        description "Demand forecasting, safety stock, global ATP and order routing"
+        owner "Chief Supply Chain Officer"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_demand_planning "AI Demand Planning Suite" {
+            description "Cloud SKU-location forecasting incorporating promos and weather"
+            owner "VP Planning"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 1420000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_demand_planning "Supports demand planning"
+                this serves act_demand_planner "Reviews forecasts"
+                this serves proc_demand_forecast "Weekly forecast run"
+                this writes data_demand_forecasts "Publishes forecasts"
+            }
+        }
+
+        app app_safety_stock "Inventory Optimisation Tool" {
+            description "Multi-echelon safety stock and reorder-point calculation"
+            owner "VP Planning"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 620000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_demand_planning "Supports demand planning"
+                this reads data_demand_forecasts "Sets buffer levels"
+            }
+        }
+
+        app app_legacy_forecast "Legacy Demand Planner (On-Prem)" {
+            description "Aging statistical tool still running for one apparel division"
+            owner "VP Planning"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-2"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 410000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-04-15"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_demand_planning "Supports demand planning"
+                this migrates_to app_demand_planning "Consolidated forecast"
+            }
+        }
+
+        app app_weather_feed "Weather and Event Demand Feed" {
+            description "External weather and local event signals for seasonal demand"
+            owner "VP Planning"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 140000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_demand_planning "Supports demand planning"
+                this flows_to app_demand_planning "Adds weather covariates"
+            }
+        }
+
+        app app_dom_oms "Distributed Order Management (OMS)" {
+            description "Global sourcing rules, order splitting, holds and status tracking"
+            owner "VP Fulfilment"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 2450000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            component comp_atp_cache "Global ATP Redis Cache" {
+                technology "Redis Cluster"
+                api_type "REST"
+                status "Active"
+            }
+
+            relationships {
+                this realizes cap_oms_atp "Supports oms atp"
+                this serves proc_order_routing "Sources every order"
+                this writes data_orders "System of record for orders"
+                this flows_to app_wms_na "Releases DC orders"
+                this flows_to app_bopis_app "Releases store orders"
+                this flows_to app_kafka_mesh "Publishes order lifecycle events"
+            }
+        }
+
+        app app_inventory_hub "Real-Time Inventory Visibility Hub" {
+            description "Aggregates stock across 340 stores, 6 DCs and in-transit loads"
+            owner "VP Fulfilment"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 1180000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_oms_atp "Supports oms atp"
+                this writes data_inventory_positions "Maintains global ATP"
+                this flows_to app_dom_oms "Serves live stock"
+            }
+        }
+
+        app app_order_promise "Delivery Promise Engine" {
+            description "Calculates accurate checkout delivery dates by ZIP code"
+            owner "VP Fulfilment"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 480000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_oms_atp "Supports oms atp"
+                this reads data_inventory_positions "Checks nearest node"
+                this flows_to app_web_na "Shows ETA on PDP/cart"
+            }
+        }
+
+        app app_oms_legacy "Legacy Order Broker" {
+            description "Older on-premises order router for two acquired regional brands"
+            owner "VP Fulfilment"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 780000 unit year }
+            score { business_value 2.6 tech_fit 2.0 }
+            security { confidentiality "Medium" integrity "Critical" availability "High" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-05-31"
+            }
+            attr peak_season_tier "Peak High"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_oms_atp "Supports oms atp"
+                this migrates_to app_dom_oms "Retires after migration"
+            }
+        }
+
+    }
+
+    system system_wms_logistics "Warehouse, TMS and Returns Platform" {
+        description "Cloud and legacy WMS, AS/RS robotics, TMS, parcel and reverse logistics"
+        owner "VP Distribution"
+        criticality "Mission-Critical"
+        status "Active"
+        tier "Tier-1"
+        time "Invest"
+        deployment_model "Hybrid"
+        security { confidentiality "Medium" integrity "Medium" availability "Medium" }
+        lifecycle { phase Run start "2015-01-01" }
+
+        app app_wms_na "Core Cloud WMS (Manhattan Active)" {
+            description "Modern cloud WMS running in 4 flagship distribution centres"
+            owner "VP Distribution"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing false
+            cost { amount 2850000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+                this serves act_warehouse_worker "RF picking and packing"
+                this serves proc_dc_fulfilment "Wave execution"
+                this writes data_warehouse_shipments "Logs cartons and pallets"
+            }
+        }
+
+        app app_wms_legacy_eu "Legacy WMS (Europe DC)" {
+            description "On-premises WMS due to replatform onto core cloud WMS"
+            owner "VP Distribution"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 1120000 unit year }
+            score { business_value 6.2 tech_fit 2.6 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+                this migrates_to app_wms_na "Cutover planned FY28"
+            }
+        }
+
+        app app_wms_legacy_apac "Legacy WMS (APAC DC)" {
+            description "Customised 2011 WMS with heavy vendor support cost"
+            owner "VP Distribution"
+            tags ["Migrate", "On-Premises"]
+            tier "Tier-1"
+            status "Active"
+            time "Migrate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 890000 unit year }
+            score { business_value 6.4 tech_fit 2.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2013-02-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+                this migrates_to app_wms_na "Cutover planned FY28"
+            }
+        }
+
+        app app_wes_robotics "Warehouse Execution & AS/RS Control" {
+            description "Orchestrates AutoStore shuttles, sorters and pack-to-light"
+            owner "VP Distribution"
+            tags ["Invest", "Hybrid"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 1640000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+                this flows_to app_wms_na "Reports tote picks"
+            }
+        }
+
+        app app_labor_mgmt_dc "DC Labour Management System" {
+            description "Tracks engineered standards, productivity and incentive pay"
+            owner "VP Distribution"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 420000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+            }
+        }
+
+        app app_rf_scanner_fleet "RF Handheld Device Platform" {
+            description "MDM and client software for 4,200 warehouse scanners"
+            owner "VP Distribution"
+            tags ["Tolerate", "Hybrid"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 330000 unit year }
+            score { business_value 4.0 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+            }
+        }
+
+        app app_slotting_opt "Warehouse Slotting Optimiser" {
+            description "Recommends bin moves based on SKU velocity and cube"
+            owner "VP Distribution"
+            tags ["Invest", "SaaS"]
+            tier "Tier-3"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 310000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_warehouse_wms "Supports warehouse wms"
+            }
+        }
+
+        app app_tms_core "Transportation Management System (TMS)" {
+            description "Freight tendering, route optimisation, audit and carrier settlement"
+            owner "VP Logistics"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 1280000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "Medium" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this serves act_carrier "Tenders freight loads"
+                this writes data_shipments "Tracks legs and costs"
+            }
+        }
+
+        app app_parcel_gateway "Multi-Carrier Parcel Gateway" {
+            description "Prints labels, rate-shops and tracks 40+ parcel carriers"
+            owner "VP Logistics"
+            tags ["Invest", "Cloud"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "Cloud"
+            internet_facing true
+            cost { amount 640000 unit year }
+            score { business_value 7.6 tech_fit 7.8 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this flows_to app_wms_na "Returns carrier labels"
+            }
+        }
+
+        app app_yard_mgmt "Yard Management System (YMS)" {
+            description "Schedules trailer gates, dock doors and detention tracking"
+            owner "VP Logistics"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 380000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+            }
+        }
+
+        app app_visibility_platform "Real-Time Freight Visibility (Project44)" {
+            description "Live ocean, rail and truck ETA tracking across inbound lanes"
+            owner "VP Logistics"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 560000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this flows_to app_inventory_hub "Updates in-transit ETAs"
+            }
+        }
+
+        app app_returns_portal "Self-Service Returns Portal" {
+            description "QR label generation, drop-off choice and instant store credit"
+            owner "VP Logistics"
+            tags ["Invest", "SaaS"]
+            tier "Tier-1"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 490000 unit year }
+            score { business_value 6.8 tech_fit 7.2 }
+            security { confidentiality "High" integrity "Critical" availability "Critical" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Peak Critical"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this serves act_shopper "Starts returns"
+                this serves proc_returns_reverse "Return intake"
+                this writes data_returns "Logs return reasons"
+            }
+        }
+
+        app app_reverse_wms "Returns Processing Workbench" {
+            description "Grading, refurbish routing, restock and liquidation batching"
+            owner "VP Logistics"
+            tags ["Tolerate", "Hybrid"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 340000 unit year }
+            score { business_value 3.6 tech_fit 6.4 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this reads data_returns "Processes incoming returns"
+            }
+        }
+
+        app app_customs_trade "Global Trade and Customs System" {
+            description "HS tariff codes, duty calculations and import declarations"
+            owner "VP Logistics"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 450000 unit year }
+            score { business_value 3.7 tech_fit 6.7 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+            }
+        }
+
+        app app_fleet_telematics "Private Fleet Routing and Telematics" {
+            description "Tracks owned store-delivery trucks, fuel and driver logs"
+            owner "VP Logistics"
+            tags ["Tolerate", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Tolerate"
+            deployment_model "SaaS"
+            internet_facing false
+            cost { amount 390000 unit year }
+            score { business_value 3.9 tech_fit 6.9 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2018-06-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+            }
+        }
+
+        app app_cold_chain_iot "Cold Chain Temperature Monitor" {
+            description "Sensors on refrigerated trailers and perishable DC bays"
+            owner "VP Logistics"
+            tags ["Invest", "Hybrid"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "Hybrid"
+            internet_facing false
+            cost { amount 280000 unit year }
+            score { business_value 8.4 tech_fit 8.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+            }
+        }
+
+        app app_dock_scheduling_legacy "Legacy Dock Appointment App" {
+            description "On-premises calendar tool scheduled for retirement"
+            owner "VP Logistics"
+            tags ["Eliminate", "On-Premises"]
+            tier "Tier-3"
+            status "Active"
+            time "Eliminate"
+            deployment_model "On-Premises"
+            internet_facing false
+            cost { amount 125000 unit year }
+            score { business_value 2.0 tech_fit 1.5 }
+            security { confidentiality "Medium" integrity "High" availability "Medium" }
+            lifecycle {
+                phase Run start "2012-01-01" end "2027-01-31"
+                phase Retire start "2027-03-15"
+            }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+                this migrates_to app_yard_mgmt "Consolidates scheduling"
+            }
+        }
+
+        app app_last_mile_dispatch "Same-Day Last-Mile Dispatch" {
+            description "Connects store-to-door courier partners for express orders"
+            owner "VP Logistics"
+            tags ["Invest", "SaaS"]
+            tier "Tier-2"
+            status "Active"
+            time "Invest"
+            deployment_model "SaaS"
+            internet_facing true
+            cost { amount 420000 unit year }
+            score { business_value 7.2 tech_fit 7.5 }
+            security { confidentiality "High" integrity "High" availability "Medium" }
+            lifecycle { phase Run start "2024-03-01" }
+            attr peak_season_tier "Standard"
+            attr pci_scope "Out of Scope"
+            attr region_footprint "Global"
+
+            relationships {
+                this realizes cap_tms_returns "Supports tms returns"
+            }
+        }
+
+    }
+}

@@ -1,0 +1,252 @@
+layer "Governance & Policy" {
+
+    standard standard_hipaa "HIPAA Security and Privacy Rule" {
+        description "Federal safeguards governing confidentiality, integrity and availability of electronic protected health information"
+        owner "Chief Compliance Officer"
+        tags ["HIPAA", "PHI", "Regulatory"]
+        framework "HIPAA"
+        standard_type "Regulatory"
+        version "2024"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include where phi == true
+            include app_cloud_ehr
+            include app_clinical_lakehouse
+            include app_cloud_pacs
+            include app_fhir_gateway
+            include app_legacy_pacs
+            include app_legacy_billing
+            include app_patient_portal
+            include app_patient_mobile
+            include app_telehealth
+            include app_cac_coding
+        }
+
+        relationships {
+            app_cloud_ehr governed_by this "Primary ePHI system of record" { status "Compliant" }
+            app_clinical_lakehouse governed_by this "Aggregated clinical PHI" { status "Compliant" }
+            app_cloud_pacs governed_by this "DICOM imaging PHI" { status "Compliant" }
+            app_fhir_gateway governed_by this "API exchange of ePHI" { status "Compliant" }
+            app_patient_portal governed_by this "Patient-facing ePHI access" { status "Compliant" }
+            app_patient_mobile governed_by this "Mobile ePHI access" { status "Compliant" }
+            app_telehealth governed_by this "Encrypted video visits under BAA" { status "Compliant" }
+            app_cac_coding governed_by this "Coding PHI audit controls" { status "Compliant" }
+            app_legacy_pacs governed_by this "Unsupported storage encryption gap" { status "Non-Compliant" }
+            app_legacy_billing governed_by this "Pending retirement by April 2027" { status "Exempt" }
+            data_ehr_records governed_by this "Protected health information" { status "Compliant" }
+            data_patient_demographics governed_by this "Identifiers and consent" { status "Compliant" }
+            data_lab_results governed_by this "Clinical laboratory ePHI" { status "Compliant" }
+            data_medication_orders governed_by this "Medication ePHI" { status "Compliant" }
+        }
+    }
+
+    standard standard_fhir_r4 "HL7 FHIR R4 Interoperability Standard" {
+        description "Standard API and data resource model for clinical exchange, patient access and payer integration"
+        owner "Integration Architecture Lead"
+        tags ["FHIR", "Interoperability"]
+        framework "FHIR R4"
+        standard_type "Industry"
+        version "4.0.1"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include app_fhir_gateway
+            include app_patient_portal
+            include app_patient_mobile
+            include app_legacy_hl7_broker
+            include app_legacy_fax_gateway
+            include app_contact_centre
+        }
+
+        relationships {
+            app_fhir_gateway governed_by this "Reference API implementation" { status "Compliant" }
+            app_patient_portal governed_by this "Patient Access API consumer" { status "Compliant" }
+            app_patient_mobile governed_by this "Mobile FHIR consumer" { status "Compliant" }
+            app_contact_centre governed_by this "Scheduling API integration" { status "Compliant" }
+            app_legacy_hl7_broker governed_by this "Retiring March 2027" { status "Non-Compliant" }
+            app_legacy_fax_gateway governed_by this "Retiring February 2027" { status "Exempt" }
+        }
+    }
+
+    standard standard_fda_samd "FDA SaMD and Clinical AI Guidance" {
+        description "Safety, validation, transparency and post-market monitoring expectations for AI software used in diagnosis and triage"
+        owner "Chief Medical Officer"
+        tags ["AI", "SaMD", "Regulatory"]
+        framework "FDA SaMD"
+        standard_type "Regulatory"
+        version "2025"
+        enforcement "enforced"
+        status "Active"
+
+        applies_to {
+            include agent_radiology_vision
+            include agent_sepsis_monitor
+            include agent_triage_assistant
+            include agent_pharmacy_interaction
+        }
+
+        relationships {
+            agent_radiology_vision governed_by this "Imaging triage model validation" { status "Compliant" }
+            agent_sepsis_monitor governed_by this "Early warning model validation" { status "Compliant" }
+            agent_triage_assistant governed_by this "Acuity decision support review" { status "Compliant" }
+            agent_pharmacy_interaction governed_by this "Annual bias re-evaluation pending"
+        }
+    }
+
+    standard standard_iso27001 "ISO/IEC 27001 Information Security" {
+        description "Information security management system standard for cloud infrastructure, identity and corporate systems"
+        owner "Chief Information Security Officer"
+        tags ["ISO-27001", "Cyber"]
+        framework "ISO 27001"
+        standard_type "Industry"
+        version "2022"
+        enforcement "mandatory"
+        status "Active"
+
+        applies_to {
+            include app_entra_id
+            include app_servicenow
+            include app_s4hana_finance
+            include app_siem_iomt_security
+        }
+
+        relationships {
+            app_entra_id governed_by this "Identity controls" { status "Compliant" }
+            app_servicenow governed_by this "ITSM and change controls" { status "Compliant" }
+            app_s4hana_finance governed_by this "ERP security controls" { status "Compliant" }
+            app_siem_iomt_security governed_by this "SOC monitoring integration" { status "Compliant" }
+        }
+    }
+
+    policy policy_hipaa_safeguards "PHI Safeguards and Contingency Policy" {
+        description "Requires encryption, audit trails, break-the-glass review and tested offline backups for all ePHI systems"
+        owner "Chief Information Security Officer"
+        tags ["HIPAA", "PHI", "Security"]
+        framework "HIPAA"
+        policy_type "Privacy"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "Critical"
+        status "Active"
+
+        applies_to {
+            include app_pharmacy_system
+            include app_lis
+            include data_imaging_studies
+            include data_ai_audit_logs
+            include inf_hospital_vmware
+            include inf_azure_pacs_storage
+        }
+
+        relationships {
+            app_pharmacy_system governed_by this "On-prem PHI safeguard" { status "Compliant" }
+            app_lis governed_by this "Pathology PHI safeguard" { status "Compliant" }
+            data_imaging_studies governed_by this "DICOM encryption and retention" { status "Compliant" }
+            data_ai_audit_logs governed_by this "Audit trail retention" { status "Compliant" }
+        }
+    }
+
+    policy policy_clinical_ai "Clinical AI Oversight Policy" {
+        description "Mandates human clinician sign-off for diagnostic, triage and prescribing agents and limits autonomous agents to administrative work"
+        owner "Chief Medical Officer"
+        tags ["AI", "Governance", "Safety"]
+        framework "FDA SaMD"
+        policy_type "AI Governance"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "Critical"
+        status "Active"
+
+        applies_to {
+            include app_ai_gateway
+            include agent
+        }
+
+        relationships {
+            app_ai_gateway governed_by this "Mandatory proxy for LLM agents" { status "Compliant" }
+            agent_clinical_scribe governed_by this "Physician signs every draft note" { status "Compliant" }
+            agent_medical_coding governed_by this "Coder approves drafted ICD-10 codes" { status "Compliant" }
+            agent_prior_auth governed_by this "Approved autonomous scope for EDI 278" { status "Compliant" }
+            agent_appointment_scheduler governed_by this "Approved autonomous scheduling scope" { status "Compliant" }
+            agent_deid_pipeline governed_by this "Automated QA gate before research release" { status "Compliant" }
+            agent_triage_assistant governed_by this "Human-in-loop confirmation active" { status "Compliant" }
+            agent_radiology_vision governed_by this "Radiologist reviews flagged scans" { status "Compliant" }
+            agent_sepsis_monitor governed_by this "Nurse bedside review required" { status "Compliant" }
+        }
+    }
+
+    policy policy_iomt_segmentation "Medical Device Segmentation Policy" {
+        description "Requires isolated VLANs, certificate admission and no direct internet access for connected bedside medical devices"
+        owner "Clinical Engineering Manager"
+        tags ["IoMT", "Network", "Safety"]
+        framework "HIPAA"
+        policy_type "Security"
+        classification "Internal"
+        enforcement "enforced"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_iomt_telemetry
+            include app_biomed_cmms
+            include inf_iomt_gateways
+        }
+
+        relationships {
+            app_iomt_telemetry governed_by this "Runs strictly inside IoMT zone" { status "Compliant" }
+            app_biomed_cmms governed_by this "Device inventory reconciliation pending"
+        }
+    }
+
+    policy policy_fhir_first "FHIR-First Integration Policy" {
+        description "Bans new point-to-point HL7v2 interfaces and requires FHIR R4 APIs for all new clinical and partner integrations"
+        owner "Chief Enterprise Architect"
+        tags ["FHIR", "Architecture", "Modernization"]
+        framework "FHIR R4"
+        policy_type "IT Governance"
+        classification "Internal"
+        enforcement "recommended"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_ehr_legacy_onprem
+            include app_legacy_pacs
+            include app_legacy_billing
+            include app_ris_radiology
+        }
+
+        relationships {
+            app_ehr_legacy_onprem governed_by this "No new HL7v2 feeds approved" { status "Compliant" }
+            app_legacy_pacs governed_by this "Decommission scheduled" { status "Exempt" }
+            app_legacy_billing governed_by this "Decommission scheduled" { status "Exempt" }
+            app_ris_radiology governed_by this "Consolidation scoped for 2027"
+        }
+    }
+
+    policy policy_vendor_baa "Third-Party Vendor BAA Policy" {
+        description "Requires signed Business Associate Agreements, annual SOC 2 review and domestic data residency for SaaS handling PHI"
+        owner "Chief Compliance Officer"
+        tags ["Vendor", "BAA", "HIPAA"]
+        framework "HIPAA"
+        policy_type "Vendor Risk Management"
+        classification "Internal"
+        enforcement "mandatory"
+        priority "High"
+        status "Active"
+
+        applies_to {
+            include app_clearinghouse
+            include app_workday_hcm
+            include inf_saas_clinical_tenants
+        }
+
+        relationships {
+            app_clearinghouse governed_by this "External claims vendor BAA" { status "Compliant" }
+            app_workday_hcm governed_by this "Annual SOC 2 review" { status "Compliant" }
+        }
+    }
+}

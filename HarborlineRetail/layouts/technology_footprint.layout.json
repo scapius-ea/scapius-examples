@@ -1,0 +1,5413 @@
+{
+  "schemaVersion": 1,
+  "viewId": "technology_footprint",
+  "revision": "sha256:e5bdc769ab5624502ae40865cbffd6ed5014ec0a9543aea3b31cc339b7e8fca3",
+  "updatedAtUtc": "2026-12-23T02:26:34.847283Z",
+  "nodes": {
+    "inf_aws_eks_commerce": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "inf_aws_eks_supply": {
+      "x": 24,
+      "y": 262,
+      "width": 280,
+      "height": 150
+    },
+    "env_aws_prod": {
+      "x": 330,
+      "y": 7122,
+      "width": 324,
+      "height": 432,
+      "collapsed": false
+    },
+    "inf_azure_ai_cluster": {
+      "x": 24,
+      "y": 83,
+      "width": 280,
+      "height": 150
+    },
+    "env_azure_ai": {
+      "x": 220,
+      "y": 2561,
+      "width": 324,
+      "height": 253,
+      "collapsed": false
+    },
+    "inf_store_micro_edge": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "env_store_edge": {
+      "x": 330,
+      "y": 3466,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "inf_legacy_as400_racks": {
+      "x": 24,
+      "y": 102,
+      "width": 280,
+      "height": 150
+    },
+    "env_dc_legacy": {
+      "x": 200,
+      "y": 13190,
+      "width": 324,
+      "height": 272,
+      "collapsed": false
+    },
+    "inf_saas_hub": {
+      "x": 24,
+      "y": 269,
+      "width": 280,
+      "height": 150
+    },
+    "env_saas_ecosystem": {
+      "x": 40,
+      "y": 21062,
+      "width": 324,
+      "height": 439,
+      "collapsed": false
+    },
+    "app_payment_gateway": {
+      "x": 519,
+      "y": 474,
+      "width": 280,
+      "height": 211
+    },
+    "app_fraud_scoring": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_chargeback_mgmt": {
+      "x": 24,
+      "y": 2870,
+      "width": 280,
+      "height": 211
+    },
+    "app_gift_card_ledger": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_bnpl_connector": {
+      "x": 24,
+      "y": 1084,
+      "width": 280,
+      "height": 211
+    },
+    "app_payment_legacy_switch": {
+      "x": 24,
+      "y": 566,
+      "width": 280,
+      "height": 211
+    },
+    "app_sap_s4hana": {
+      "x": 519,
+      "y": 825,
+      "width": 280,
+      "height": 211
+    },
+    "app_sap_ecc_legacy": {
+      "x": 24,
+      "y": 825,
+      "width": 280,
+      "height": 211
+    },
+    "app_tax_engine": {
+      "x": 24,
+      "y": 1575,
+      "width": 280,
+      "height": 211
+    },
+    "app_treasury_cash": {
+      "x": 24,
+      "y": 1316,
+      "width": 280,
+      "height": 211
+    },
+    "app_fpa_anaplan": {
+      "x": 24,
+      "y": 2093,
+      "width": 280,
+      "height": 211
+    },
+    "app_recon_blackline": {
+      "x": 24,
+      "y": 2352,
+      "width": 280,
+      "height": 211
+    },
+    "app_expense_concur": {
+      "x": 24,
+      "y": 1834,
+      "width": 280,
+      "height": 211
+    },
+    "app_lease_accounting": {
+      "x": 24,
+      "y": 2611,
+      "width": 280,
+      "height": 211
+    },
+    "system_payments_finance": {
+      "x": 3029,
+      "y": 24849,
+      "width": 819,
+      "height": 3101,
+      "collapsed": false
+    },
+    "app_procurement_coupa": {
+      "x": 24,
+      "y": 1877,
+      "width": 280,
+      "height": 211
+    },
+    "app_edi_b2b_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_vendor_onboarding": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "app_clm_contracts": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_ethical_sourcing": {
+      "x": 24,
+      "y": 2109,
+      "width": 280,
+      "height": 211
+    },
+    "app_workday_hcm": {
+      "x": 24,
+      "y": 1618,
+      "width": 280,
+      "height": 211
+    },
+    "app_store_scheduling": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_global": {
+      "x": 526,
+      "y": 358,
+      "width": 280,
+      "height": 211
+    },
+    "app_payroll_legacy": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_lms_training": {
+      "x": 24,
+      "y": 1359,
+      "width": 280,
+      "height": 211
+    },
+    "system_procurement_hr": {
+      "x": 1755,
+      "y": 23864,
+      "width": 826,
+      "height": 2340,
+      "collapsed": false
+    },
+    "agent_shopping_concierge": {
+      "x": 1755,
+      "y": 1124,
+      "width": 280,
+      "height": 211
+    },
+    "agent_support_resolver": {
+      "x": 1755,
+      "y": 2750,
+      "width": 280,
+      "height": 211
+    },
+    "agent_dynamic_pricer": {
+      "x": 1755,
+      "y": 1666,
+      "width": 280,
+      "height": 211
+    },
+    "agent_markdown_advisor": {
+      "x": 1755,
+      "y": 1937,
+      "width": 280,
+      "height": 211
+    },
+    "agent_demand_forecaster": {
+      "x": 1755,
+      "y": 1395,
+      "width": 280,
+      "height": 211
+    },
+    "agent_order_sourcer": {
+      "x": 1755,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "agent_slotting_ai": {
+      "x": 1755,
+      "y": 3021,
+      "width": 280,
+      "height": 211
+    },
+    "agent_returns_triage": {
+      "x": 1755,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "agent_fraud_investigator": {
+      "x": 1755,
+      "y": 2479,
+      "width": 280,
+      "height": 211
+    },
+    "agent_catalog_enricher": {
+      "x": 1755,
+      "y": 853,
+      "width": 280,
+      "height": 211
+    },
+    "agent_campaign_copy": {
+      "x": 1755,
+      "y": 2208,
+      "width": 280,
+      "height": 211
+    },
+    "agent_shrink_detector": {
+      "x": 1755,
+      "y": 311,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdp_core": {
+      "x": 24,
+      "y": 814,
+      "width": 280,
+      "height": 211
+    },
+    "app_loyalty_ledger": {
+      "x": 540,
+      "y": 520,
+      "width": 280,
+      "height": 211
+    },
+    "app_loyalty_legacy": {
+      "x": 24,
+      "y": 555,
+      "width": 280,
+      "height": 211
+    },
+    "app_referral_engine": {
+      "x": 24,
+      "y": 1305,
+      "width": 280,
+      "height": 211
+    },
+    "app_email_esp": {
+      "x": 540,
+      "y": 894,
+      "width": 280,
+      "height": 211
+    },
+    "app_recommendations": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_retail_media": {
+      "x": 24,
+      "y": 2082,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdp_legacy_email": {
+      "x": 24,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "app_zendesk_cx": {
+      "x": 24,
+      "y": 1823,
+      "width": 280,
+      "height": 211
+    },
+    "app_ccaas_voice": {
+      "x": 24,
+      "y": 1046,
+      "width": 280,
+      "height": 211
+    },
+    "app_reviews_ugc": {
+      "x": 24,
+      "y": 1564,
+      "width": 280,
+      "height": 211
+    },
+    "system_customer_loyalty": {
+      "x": 1755,
+      "y": 17041,
+      "width": 840,
+      "height": 2313,
+      "collapsed": false
+    },
+    "app_pim_core": {
+      "x": 568,
+      "y": 1450,
+      "width": 280,
+      "height": 211
+    },
+    "app_dam_assets": {
+      "x": 24,
+      "y": 2638,
+      "width": 280,
+      "height": 211
+    },
+    "app_plm_private_label": {
+      "x": 24,
+      "y": 1861,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_sku_as400": {
+      "x": 24,
+      "y": 1370,
+      "width": 280,
+      "height": 211
+    },
+    "app_assortment_plan": {
+      "x": 24,
+      "y": 1111,
+      "width": 280,
+      "height": 211
+    },
+    "app_planogram_space": {
+      "x": 24,
+      "y": 593,
+      "width": 280,
+      "height": 211
+    },
+    "app_allocation_engine": {
+      "x": 24,
+      "y": 852,
+      "width": 280,
+      "height": 211
+    },
+    "app_pricing_engine": {
+      "x": 24,
+      "y": 75,
+      "width": 280,
+      "height": 211
+    },
+    "app_promo_engine": {
+      "x": 568,
+      "y": 299,
+      "width": 280,
+      "height": 211
+    },
+    "app_markdown_opt": {
+      "x": 24,
+      "y": 2379,
+      "width": 280,
+      "height": 211
+    },
+    "app_competitor_scraper": {
+      "x": 24,
+      "y": 1602,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_promo_excel": {
+      "x": 24,
+      "y": 334,
+      "width": 280,
+      "height": 211
+    },
+    "app_rebate_tracker": {
+      "x": 24,
+      "y": 2120,
+      "width": 280,
+      "height": 211
+    },
+    "system_merchandising_core": {
+      "x": 1755,
+      "y": 14020,
+      "width": 868,
+      "height": 2869,
+      "collapsed": false
+    },
+    "comp_na_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_web_na": {
+      "x": 654,
+      "y": 1040,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_web_eu": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_apac": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_outlet": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_web_legacy_monolith": {
+      "x": 24,
+      "y": 1602,
+      "width": 280,
+      "height": 211
+    },
+    "app_headless_cms": {
+      "x": 24,
+      "y": 2352,
+      "width": 280,
+      "height": 211
+    },
+    "app_search_algolia": {
+      "x": 24,
+      "y": 2611,
+      "width": 280,
+      "height": 211
+    },
+    "app_ab_testing": {
+      "x": 24,
+      "y": 2870,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdn_edge": {
+      "x": 24,
+      "y": 1111,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_ios": {
+      "x": 654,
+      "y": 781,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_android": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_legacy_hybrid": {
+      "x": 24,
+      "y": 1861,
+      "width": 280,
+      "height": 211
+    },
+    "app_marketplace_hub": {
+      "x": 24,
+      "y": 3129,
+      "width": 280,
+      "height": 211
+    },
+    "app_dropship_portal": {
+      "x": 24,
+      "y": 2093,
+      "width": 280,
+      "height": 211
+    },
+    "app_b2b_portal": {
+      "x": 24,
+      "y": 1370,
+      "width": 280,
+      "height": 211
+    },
+    "system_omnichannel_commerce": {
+      "x": 3029,
+      "y": 5708,
+      "width": 998,
+      "height": 3360,
+      "collapsed": false
+    },
+    "comp_pos_offline": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_pos_core": {
+      "x": 561,
+      "y": 282,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_pos_legacy_na": {
+      "x": 24,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "app_pos_legacy_acquired": {
+      "x": 24,
+      "y": 1591,
+      "width": 280,
+      "height": 211
+    },
+    "app_self_checkout": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_mobile_pos": {
+      "x": 24,
+      "y": 1073,
+      "width": 280,
+      "height": 211
+    },
+    "app_electronic_shelf_labels": {
+      "x": 24,
+      "y": 814,
+      "width": 280,
+      "height": 211
+    },
+    "app_footfall_analytics": {
+      "x": 24,
+      "y": 1850,
+      "width": 280,
+      "height": 211
+    },
+    "app_loss_prevention": {
+      "x": 24,
+      "y": 555,
+      "width": 280,
+      "height": 211
+    },
+    "app_store_task_mgmt": {
+      "x": 24,
+      "y": 2109,
+      "width": 280,
+      "height": 211
+    },
+    "app_bopis_app": {
+      "x": 24,
+      "y": 1332,
+      "width": 280,
+      "height": 211
+    },
+    "app_clienteling": {
+      "x": 24,
+      "y": 2368,
+      "width": 280,
+      "height": 211
+    },
+    "system_store_operations": {
+      "x": 1755,
+      "y": 7239,
+      "width": 905,
+      "height": 2599,
+      "collapsed": false
+    },
+    "app_demand_planning": {
+      "x": 561,
+      "y": 590,
+      "width": 280,
+      "height": 211
+    },
+    "app_safety_stock": {
+      "x": 24,
+      "y": 1046,
+      "width": 280,
+      "height": 211
+    },
+    "app_legacy_forecast": {
+      "x": 24,
+      "y": 555,
+      "width": 280,
+      "height": 211
+    },
+    "app_weather_feed": {
+      "x": 24,
+      "y": 1305,
+      "width": 280,
+      "height": 211
+    },
+    "comp_atp_cache": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_dom_oms": {
+      "x": 561,
+      "y": 205,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_inventory_hub": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_order_promise": {
+      "x": 24,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "app_oms_legacy": {
+      "x": 24,
+      "y": 814,
+      "width": 280,
+      "height": 211
+    },
+    "system_planning_oms": {
+      "x": 1755,
+      "y": 10331,
+      "width": 905,
+      "height": 1536,
+      "collapsed": false
+    },
+    "app_wms_na": {
+      "x": 561,
+      "y": 1591,
+      "width": 280,
+      "height": 211
+    },
+    "app_wms_legacy_eu": {
+      "x": 24,
+      "y": 1850,
+      "width": 280,
+      "height": 211
+    },
+    "app_wms_legacy_apac": {
+      "x": 24,
+      "y": 1591,
+      "width": 280,
+      "height": 211
+    },
+    "app_wes_robotics": {
+      "x": 24,
+      "y": 1073,
+      "width": 280,
+      "height": 211
+    },
+    "app_labor_mgmt_dc": {
+      "x": 24,
+      "y": 2859,
+      "width": 280,
+      "height": 211
+    },
+    "app_rf_scanner_fleet": {
+      "x": 24,
+      "y": 555,
+      "width": 280,
+      "height": 211
+    },
+    "app_slotting_opt": {
+      "x": 24,
+      "y": 2341,
+      "width": 280,
+      "height": 211
+    },
+    "app_tms_core": {
+      "x": 24,
+      "y": 2082,
+      "width": 280,
+      "height": 211
+    },
+    "app_parcel_gateway": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_yard_mgmt": {
+      "x": 561,
+      "y": 1930,
+      "width": 280,
+      "height": 211
+    },
+    "app_visibility_platform": {
+      "x": 24,
+      "y": 3118,
+      "width": 280,
+      "height": 211
+    },
+    "app_returns_portal": {
+      "x": 24,
+      "y": 3636,
+      "width": 280,
+      "height": 211
+    },
+    "app_reverse_wms": {
+      "x": 24,
+      "y": 1332,
+      "width": 280,
+      "height": 211
+    },
+    "app_customs_trade": {
+      "x": 24,
+      "y": 3377,
+      "width": 280,
+      "height": 211
+    },
+    "app_fleet_telematics": {
+      "x": 24,
+      "y": 3895,
+      "width": 280,
+      "height": 211
+    },
+    "app_cold_chain_iot": {
+      "x": 24,
+      "y": 814,
+      "width": 280,
+      "height": 211
+    },
+    "app_dock_scheduling_legacy": {
+      "x": 24,
+      "y": 296,
+      "width": 280,
+      "height": 211
+    },
+    "app_last_mile_dispatch": {
+      "x": 24,
+      "y": 2600,
+      "width": 280,
+      "height": 211
+    },
+    "system_wms_logistics": {
+      "x": 1755,
+      "y": 19586,
+      "width": 861,
+      "height": 4126,
+      "collapsed": false
+    },
+    "app_api_gateway": {
+      "x": 24,
+      "y": 1645,
+      "width": 280,
+      "height": 211
+    },
+    "app_kafka_mesh": {
+      "x": 574,
+      "y": 1563,
+      "width": 280,
+      "height": 211
+    },
+    "comp_dbt_transforms": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_snowflake_dw": {
+      "x": 24,
+      "y": 868,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_databricks_ml": {
+      "x": 24,
+      "y": 1154,
+      "width": 280,
+      "height": 211
+    },
+    "app_bi_looker": {
+      "x": 574,
+      "y": 2457,
+      "width": 280,
+      "height": 211
+    },
+    "app_bi_legacy_cognos": {
+      "x": 48,
+      "y": 2422,
+      "width": 280,
+      "height": 211
+    },
+    "app_mdm_hub": {
+      "x": 24,
+      "y": 1904,
+      "width": 280,
+      "height": 211
+    },
+    "app_data_catalog": {
+      "x": 24,
+      "y": 2681,
+      "width": 280,
+      "height": 211
+    },
+    "app_etl_legacy_informatica": {
+      "x": 48,
+      "y": 2163,
+      "width": 280,
+      "height": 211
+    },
+    "comp_ai_guard": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 150
+    },
+    "app_ai_gateway": {
+      "x": 24,
+      "y": 323,
+      "width": 324,
+      "height": 234,
+      "collapsed": false
+    },
+    "app_feature_store": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_model_registry": {
+      "x": 24,
+      "y": 1413,
+      "width": 280,
+      "height": 211
+    },
+    "app_vector_db": {
+      "x": 24,
+      "y": 609,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai_platform": {
+      "x": 1755,
+      "y": 4252,
+      "width": 874,
+      "height": 2912,
+      "collapsed": false
+    },
+    "app_okta_iam": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_servicenow_itsm": {
+      "x": 24,
+      "y": 1359,
+      "width": 280,
+      "height": 211
+    },
+    "app_datadog_obs": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "app_siem_sentinel": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_secrets_vault": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_chaos_testing": {
+      "x": 24,
+      "y": 1618,
+      "width": 280,
+      "height": 211
+    },
+    "app_collaboration_m365": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "system_cyber_corporate": {
+      "x": 1884,
+      "y": 11931,
+      "width": 324,
+      "height": 1849,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "inf_aws_eks_commerce-hosts-app_web_na": {
+      "startPoint": {
+        "x": 654,
+        "y": 7261,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3663,
+        "y": 6865,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 654,
+          "y": 9862,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3663,
+          "y": 9862,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_web_eu": {
+      "startPoint": {
+        "x": 673,
+        "y": 7198,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2964,
+        "y": 5877,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 673,
+          "y": 3779,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 3779,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 3726,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2964,
+          "y": 3726,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_web_apac": {
+      "startPoint": {
+        "x": 683,
+        "y": 7209,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2954,
+        "y": 6136,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 683,
+          "y": 3823,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1690,
+          "y": 3823,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1690,
+          "y": 3770,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2954,
+          "y": 3770,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_web_outlet": {
+      "startPoint": {
+        "x": 703,
+        "y": 7232,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2934,
+        "y": 6654,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 703,
+          "y": 3911,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2934,
+          "y": 3911,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_cdn_edge": {
+      "startPoint": {
+        "x": 723,
+        "y": 7255,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2914,
+        "y": 6924,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 723,
+          "y": 3999,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2914,
+          "y": 3999,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_mobile_ios": {
+      "startPoint": {
+        "x": 654,
+        "y": 7261,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3663,
+        "y": 6594.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 654,
+          "y": 4228,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3663,
+          "y": 4228,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_mobile_android": {
+      "startPoint": {
+        "x": 693,
+        "y": 7221,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2944,
+        "y": 6395,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 693,
+          "y": 3867,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 3867,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 3824,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2944,
+          "y": 3824,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_b2b_portal": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -1193,
+        "y": 35,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_aws_eks_commerce-hosts-app_mobile_pos": {
+      "startPoint": {
+        "x": 743,
+        "y": 7278,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1590,
+        "y": 8417,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 743,
+          "y": 6193,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1590,
+          "y": 6193,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_bopis_app": {
+      "startPoint": {
+        "x": 753,
+        "y": 7290,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1580,
+        "y": 8676,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 753,
+          "y": 6681,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1580,
+          "y": 6681,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_commerce-hosts-app_api_gateway": {
+      "startPoint": {
+        "x": 813,
+        "y": 7324,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1140,
+        "y": 6002,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 813,
+          "y": 7651,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1140,
+          "y": 7651,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_dom_oms": {
+      "startPoint": {
+        "x": 654,
+        "y": 7459,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2296,
+        "y": 10653,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 654,
+          "y": 10862,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2296,
+          "y": 10862,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_order_promise": {
+      "startPoint": {
+        "x": 773,
+        "y": 7424,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1550,
+        "y": 10732,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 773,
+          "y": 7827,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 7827,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_wms_na": {
+      "startPoint": {
+        "x": 654,
+        "y": 7459,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2296,
+        "y": 21282.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 654,
+          "y": 21412,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2296,
+          "y": 21412,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_parcel_gateway": {
+      "startPoint": {
+        "x": 693,
+        "y": 7504,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1490,
+        "y": 19755,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 693,
+          "y": 9979,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1490,
+          "y": 9979,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_payment_gateway": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -1581,
+        "y": -8878,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_aws_eks_supply-hosts-app_fraud_scoring": {
+      "startPoint": {
+        "x": 723,
+        "y": 7474,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3014,
+        "y": 25019,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 723,
+          "y": 9839,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 9839,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 9902,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3014,
+          "y": 9902,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_gift_card_ledger": {
+      "startPoint": {
+        "x": 713,
+        "y": 7484,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2994,
+        "y": 25278,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 713,
+          "y": 9883,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1590,
+          "y": 9883,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1590,
+          "y": 9946,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2994,
+          "y": 9946,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_edi_b2b_gateway": {
+      "startPoint": {
+        "x": 673,
+        "y": 7524,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1430,
+        "y": 24033,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 673,
+          "y": 10040,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1430,
+          "y": 10040,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_loyalty_ledger": {
+      "startPoint": {
+        "x": 654,
+        "y": 7459,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2275,
+        "y": 17666.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 654,
+          "y": 17831,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2275,
+          "y": 17831,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_recommendations": {
+      "startPoint": {
+        "x": 763,
+        "y": 7434,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1540,
+        "y": 17210,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 763,
+          "y": 7898,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1540,
+          "y": 7898,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_promo_engine": {
+      "startPoint": {
+        "x": 743,
+        "y": 7454,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2285,
+        "y": 14389,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 743,
+          "y": 7986,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 7986,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 14084,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2285,
+          "y": 14084,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_aws_eks_supply-hosts-app_mdm_hub": {
+      "startPoint": {
+        "x": 803,
+        "y": 7394,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1150,
+        "y": 6261,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 803,
+          "y": 7695,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1150,
+          "y": 7695,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_snowflake_dw": {
+      "startPoint": {
+        "x": 554,
+        "y": 2772,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1670,
+        "y": 5239,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 2795,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 2795,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 3391,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1670,
+          "y": 3391,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_databricks_ml": {
+      "startPoint": {
+        "x": 544,
+        "y": 2779,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1660,
+        "y": 5511,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 2805,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 2805,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 3435,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1660,
+          "y": 3435,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_ai_gateway": {
+      "startPoint": {
+        "x": 574,
+        "y": 2758,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1700,
+        "y": 4694,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 574,
+          "y": 2775,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 2775,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 3303,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1700,
+          "y": 3303,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_model_registry": {
+      "startPoint": {
+        "x": 534,
+        "y": 2786,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1650,
+        "y": 5770,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 534,
+          "y": 2815,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 2815,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 3479,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1650,
+          "y": 3479,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_vector_db": {
+      "startPoint": {
+        "x": 564,
+        "y": 2765,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1680,
+        "y": 4966,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 564,
+          "y": 2785,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 2785,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 3347,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1680,
+          "y": 3347,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-app_siem_sentinel": {
+      "startPoint": {
+        "x": 594,
+        "y": 2744,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1710,
+        "y": 12359,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 594,
+          "y": 2755,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 2755,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 3215,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1710,
+          "y": 3215,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": -488,
+        "y": -3842,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_azure_ai_cluster-hosts-app_secrets_vault": {
+      "startPoint": {
+        "x": 604,
+        "y": 2736,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1740,
+        "y": 12100,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 604,
+          "y": 2745,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 2745,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 3198,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1740,
+          "y": 3198,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": {
+        "x": -498,
+        "y": -3696,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_azure_ai_cluster-hosts-agent_shopping_concierge": {
+      "startPoint": {
+        "x": 574,
+        "y": 2679,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 713,
+        "y": 1230,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 574,
+          "y": 2665,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 2665,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_order_sourcer": {
+      "startPoint": {
+        "x": 554,
+        "y": 2665,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 693,
+        "y": 688,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 2645,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 2645,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_returns_triage": {
+      "startPoint": {
+        "x": 534,
+        "y": 2651,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 673,
+        "y": 146,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 534,
+          "y": 2625,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 2625,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_catalog_enricher": {
+      "startPoint": {
+        "x": 564,
+        "y": 2672,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 703,
+        "y": 959,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 564,
+          "y": 2655,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 2655,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_ai_cluster-hosts-agent_shrink_detector": {
+      "startPoint": {
+        "x": 544,
+        "y": 2658,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 683,
+        "y": 417,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 2635,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 2635,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_store_micro_edge-hosts-app_self_checkout": {
+      "startPoint": {
+        "x": 673,
+        "y": 3555,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1640,
+        "y": 7408,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 673,
+          "y": 3523,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1640,
+          "y": 3523,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_store_micro_edge-hosts-app_electronic_shelf_labels": {
+      "startPoint": {
+        "x": 673,
+        "y": 3655,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1600,
+        "y": 8158,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 673,
+          "y": 3699,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1600,
+          "y": 3699,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_store_micro_edge-hosts-app_loss_prevention": {
+      "startPoint": {
+        "x": 683,
+        "y": 3630,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1610,
+        "y": 7899,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 683,
+          "y": 3655,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1610,
+          "y": 3655,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_store_micro_edge-hosts-app_pos_legacy_na": {
+      "startPoint": {
+        "x": 673,
+        "y": 3605,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1620,
+        "y": 7640,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 673,
+          "y": 3611,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1620,
+          "y": 3611,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_web_legacy_monolith": {
+      "startPoint": {
+        "x": 514,
+        "y": 13298,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 7415,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 514,
+          "y": 13254,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 13254,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 10092,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 10092,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1720,
+          "y": 10108,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 10108,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_mobile_legacy_hybrid": {
+      "startPoint": {
+        "x": 574,
+        "y": 13334,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2904,
+        "y": 7674,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 574,
+          "y": 13314,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 13314,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 12708,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1230,
+          "y": 12708,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1230,
+          "y": 10243,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2904,
+          "y": 10243,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_pos_legacy_acquired": {
+      "startPoint": {
+        "x": 524,
+        "y": 13304,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1120,
+        "y": 8935,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 524,
+          "y": 13264,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 13264,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 10528,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 10528,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_loyalty_legacy": {
+      "startPoint": {
+        "x": 594,
+        "y": 13346,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1450,
+        "y": 17701,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 594,
+          "y": 13334,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 13334,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 12777,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1450,
+          "y": 12777,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_cdp_legacy_email": {
+      "startPoint": {
+        "x": 584,
+        "y": 13340,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1480,
+        "y": 17442,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 584,
+          "y": 13324,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 13324,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 12760,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1480,
+          "y": 12760,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_legacy_sku_as400": {
+      "startPoint": {
+        "x": 614,
+        "y": 13376,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1400,
+        "y": 15495,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 614,
+          "y": 13384,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 803,
+          "y": 13384,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 803,
+          "y": 12997,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1400,
+          "y": 12997,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_assortment_plan": {
+      "startPoint": {
+        "x": 624,
+        "y": 13370,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1410,
+        "y": 15236,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 793,
+          "y": 13374,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 793,
+          "y": 12953,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1410,
+          "y": 12953,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_planogram_space": {
+      "startPoint": {
+        "x": 614,
+        "y": 13358,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1440,
+        "y": 14718,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 773,
+          "y": 13354,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 773,
+          "y": 12865,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1440,
+          "y": 12865,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_allocation_engine": {
+      "startPoint": {
+        "x": 783,
+        "y": 13364,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1420,
+        "y": 14977,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 783,
+          "y": 12909,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1420,
+          "y": 12909,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_legacy_forecast": {
+      "startPoint": {
+        "x": 554,
+        "y": 13322,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1520,
+        "y": 10991,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 13294,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 13294,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 10687,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1520,
+          "y": 10687,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_oms_legacy": {
+      "startPoint": {
+        "x": 564,
+        "y": 13328,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1120,
+        "y": 11250,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 564,
+          "y": 13304,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 13304,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 10704,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 10704,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_wms_legacy_eu": {
+      "startPoint": {
+        "x": 534,
+        "y": 13424,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1190,
+        "y": 21541,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 534,
+          "y": 13464,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 13464,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 13772,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1190,
+          "y": 13772,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_wms_legacy_apac": {
+      "startPoint": {
+        "x": 544,
+        "y": 13418,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1210,
+        "y": 21282,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 13454,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 13454,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 13728,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1210,
+          "y": 13728,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_wes_robotics": {
+      "startPoint": {
+        "x": 564,
+        "y": 13406,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1260,
+        "y": 20764,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 564,
+          "y": 13434,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 13434,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 13640,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1260,
+          "y": 13640,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_rf_scanner_fleet": {
+      "startPoint": {
+        "x": 584,
+        "y": 13394,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1330,
+        "y": 20246,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 584,
+          "y": 13414,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 13414,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 13552,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1330,
+          "y": 13552,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_reverse_wms": {
+      "startPoint": {
+        "x": 554,
+        "y": 13412,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1230,
+        "y": 21023,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 13444,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 13444,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 13684,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1230,
+          "y": 13684,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_cold_chain_iot": {
+      "startPoint": {
+        "x": 574,
+        "y": 13400,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1290,
+        "y": 20505,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 574,
+          "y": 13424,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 13424,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 13596,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1290,
+          "y": 13596,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_dock_scheduling_legacy": {
+      "startPoint": {
+        "x": 594,
+        "y": 13388,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1370,
+        "y": 19987,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 594,
+          "y": 13404,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 13404,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 13508,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1370,
+          "y": 13508,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_payment_legacy_switch": {
+      "startPoint": {
+        "x": 604,
+        "y": 13382,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2934,
+        "y": 25520,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 604,
+          "y": 13394,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 13394,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 13483,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1560,
+          "y": 13483,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1560,
+          "y": 13871,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2934,
+          "y": 13871,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_sap_ecc_legacy": {
+      "startPoint": {
+        "x": 524,
+        "y": 13430,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 25779,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 524,
+          "y": 13474,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 13474,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 13824,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 13824,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 13888,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 13888,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_payroll_legacy": {
+      "startPoint": {
+        "x": 514,
+        "y": 13436,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1120,
+        "y": 24292,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 514,
+          "y": 13484,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 13484,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 13849,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 13849,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_bi_legacy_cognos": {
+      "startPoint": {
+        "x": 544,
+        "y": 13316,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1170,
+        "y": 6779,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 13284,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 13284,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 10616,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1170,
+          "y": 10616,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_legacy_as400_racks-hosts-app_etl_legacy_informatica": {
+      "startPoint": {
+        "x": 534,
+        "y": 13310,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1160,
+        "y": 6520,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 534,
+          "y": 13274,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 13274,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 10599,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1160,
+          "y": 10599,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_headless_cms": {
+      "startPoint": {
+        "x": 384,
+        "y": 21341,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2944,
+        "y": 8165,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 384,
+          "y": 21156,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 21156,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 14022,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1360,
+          "y": 14022,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1360,
+          "y": 16953,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2944,
+          "y": 16953,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_search_algolia": {
+      "startPoint": {
+        "x": 404,
+        "y": 21347,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2964,
+        "y": 8424,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 404,
+          "y": 21176,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 21176,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 15306,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1320,
+          "y": 15306,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1320,
+          "y": 19445,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2964,
+          "y": 19445,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_ab_testing": {
+      "startPoint": {
+        "x": 434,
+        "y": 21354,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2984,
+        "y": 8683,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 434,
+          "y": 21206,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 21206,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 16231,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1130,
+          "y": 16231,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1130,
+          "y": 19498,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2984,
+          "y": 19498,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_marketplace_hub": {
+      "startPoint": {
+        "x": 594,
+        "y": 21416,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3004,
+        "y": 8942,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 594,
+          "y": 21446,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 913,
+          "y": 21446,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 913,
+          "y": 23776,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3004,
+          "y": 23776,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_dropship_portal": {
+      "startPoint": {
+        "x": 354,
+        "y": 21334,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2924,
+        "y": 7906,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 354,
+          "y": 21126,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 21126,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 13901,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 13901,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 13932,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2924,
+          "y": 13932,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_footfall_analytics": {
+      "startPoint": {
+        "x": 364,
+        "y": 21336,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1180,
+        "y": 9194,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 21136,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 21136,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 13953,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1180,
+          "y": 13953,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_store_task_mgmt": {
+      "startPoint": {
+        "x": 374,
+        "y": 21339,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1200,
+        "y": 9453,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 374,
+          "y": 21146,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 21146,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 13970,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1200,
+          "y": 13970,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_clienteling": {
+      "startPoint": {
+        "x": 394,
+        "y": 21344,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1220,
+        "y": 9712,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 394,
+          "y": 21166,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 21166,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 15254,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1220,
+          "y": 15254,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_cdp_core": {
+      "startPoint": {
+        "x": 524,
+        "y": 21378,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1530,
+        "y": 17960,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 524,
+          "y": 21296,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 843,
+          "y": 21296,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 843,
+          "y": 18040,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 18040,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_referral_engine": {
+      "startPoint": {
+        "x": 554,
+        "y": 21385,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1540,
+        "y": 18451,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 21326,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 873,
+          "y": 21326,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 873,
+          "y": 19730,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1540,
+          "y": 19730,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_email_esp": {
+      "startPoint": {
+        "x": 364,
+        "y": 21406,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2275,
+        "y": 18040.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 17831,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2275,
+          "y": 17831,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_zendesk_cx": {
+      "startPoint": {
+        "x": 574,
+        "y": 21390,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1560,
+        "y": 18969,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 574,
+          "y": 21346,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 893,
+          "y": 21346,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 893,
+          "y": 19818,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1560,
+          "y": 19818,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_ccaas_voice": {
+      "startPoint": {
+        "x": 544,
+        "y": 21383,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1530,
+        "y": 18192,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 21316,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 863,
+          "y": 21316,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 863,
+          "y": 19686,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1530,
+          "y": 19686,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_reviews_ugc": {
+      "startPoint": {
+        "x": 564,
+        "y": 21388,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1550,
+        "y": 18710,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 564,
+          "y": 21336,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 883,
+          "y": 21336,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 883,
+          "y": 19774,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1550,
+          "y": 19774,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_pim_core": {
+      "startPoint": {
+        "x": 364,
+        "y": 21406,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2303,
+        "y": 15575.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 15366,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2303,
+          "y": 15366,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_dam_assets": {
+      "startPoint": {
+        "x": 614,
+        "y": 21411,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1520,
+        "y": 16763,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 614,
+          "y": 21426,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 933,
+          "y": 21426,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 933,
+          "y": 22690,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1520,
+          "y": 22690,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_plm_private_label": {
+      "startPoint": {
+        "x": 614,
+        "y": 21401,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1440,
+        "y": 15986,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 614,
+          "y": 21386,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 933,
+          "y": 21386,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 933,
+          "y": 19994,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1440,
+          "y": 19994,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_markdown_opt": {
+      "startPoint": {
+        "x": 953,
+        "y": 21406,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1500,
+        "y": 16504,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 953,
+          "y": 20082,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1500,
+          "y": 20082,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_competitor_scraper": {
+      "startPoint": {
+        "x": 604,
+        "y": 21398,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1410,
+        "y": 15727,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 604,
+          "y": 21376,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 923,
+          "y": 21376,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 923,
+          "y": 19950,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1410,
+          "y": 19950,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_rebate_tracker": {
+      "startPoint": {
+        "x": 624,
+        "y": 21403,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1470,
+        "y": 16245,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 624,
+          "y": 21396,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 943,
+          "y": 21396,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 943,
+          "y": 20038,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1470,
+          "y": 20038,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_safety_stock": {
+      "startPoint": {
+        "x": 504,
+        "y": 21372,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1340,
+        "y": 11482,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 504,
+          "y": 21276,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 823,
+          "y": 21276,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 823,
+          "y": 17147,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1340,
+          "y": 17147,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_weather_feed": {
+      "startPoint": {
+        "x": 514,
+        "y": 21375,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1380,
+        "y": 11741,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 514,
+          "y": 21286,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 833,
+          "y": 21286,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 833,
+          "y": 17191,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1380,
+          "y": 17191,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_visibility_platform": {
+      "startPoint": {
+        "x": 554,
+        "y": 21427,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1570,
+        "y": 22809,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 554,
+          "y": 21486,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 873,
+          "y": 21486,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 873,
+          "y": 25008,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1570,
+          "y": 25008,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_returns_portal": {
+      "startPoint": {
+        "x": 534,
+        "y": 21432,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1590,
+        "y": 23327,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 534,
+          "y": 21506,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 853,
+          "y": 21506,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 853,
+          "y": 25096,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1590,
+          "y": 25096,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_customs_trade": {
+      "startPoint": {
+        "x": 544,
+        "y": 21429,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1580,
+        "y": 23068,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 544,
+          "y": 21496,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 863,
+          "y": 21496,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 863,
+          "y": 25052,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1580,
+          "y": 25052,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_fleet_telematics": {
+      "startPoint": {
+        "x": 524,
+        "y": 21434,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1600,
+        "y": 23586,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 524,
+          "y": 21516,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 843,
+          "y": 21516,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 843,
+          "y": 25140,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1600,
+          "y": 25140,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_chargeback_mgmt": {
+      "startPoint": {
+        "x": 354,
+        "y": 21478,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 27825,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 354,
+          "y": 21686,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 21686,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 673,
+          "y": 27317,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 27317,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_bnpl_connector": {
+      "startPoint": {
+        "x": 514,
+        "y": 21437,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 26039,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 514,
+          "y": 21526,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 833,
+          "y": 21526,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 833,
+          "y": 25192,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1710,
+          "y": 25192,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1710,
+          "y": 26268,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 26268,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_sap_s4hana": {
+      "startPoint": null,
+      "endPoint": null,
+      "anchors": null,
+      "labelOffset": {
+        "x": -1670,
+        "y": -2080,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_saas_hub-hosts-app_tax_engine": {
+      "startPoint": {
+        "x": 474,
+        "y": 21447,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 26530,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 474,
+          "y": 21566,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 793,
+          "y": 21566,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 793,
+          "y": 25416,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 25416,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1120,
+          "y": 26543,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 26543,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_treasury_cash": {
+      "startPoint": {
+        "x": 494,
+        "y": 21442,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2914,
+        "y": 26271,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 494,
+          "y": 21546,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 813,
+          "y": 21546,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 813,
+          "y": 25253,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1670,
+          "y": 25253,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1670,
+          "y": 26392,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2914,
+          "y": 26392,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_fpa_anaplan": {
+      "startPoint": {
+        "x": 384,
+        "y": 21471,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2924,
+        "y": 27048,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 384,
+          "y": 21656,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 21656,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 703,
+          "y": 26863,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2924,
+          "y": 26863,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_recon_blackline": {
+      "startPoint": {
+        "x": 374,
+        "y": 21473,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2914,
+        "y": 27307,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 374,
+          "y": 21666,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 21666,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 693,
+          "y": 27014,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2914,
+          "y": 27014,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_expense_concur": {
+      "startPoint": {
+        "x": 404,
+        "y": 21465,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2894,
+        "y": 26789,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 404,
+          "y": 21636,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 21636,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 723,
+          "y": 26587,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1710,
+          "y": 26587,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1710,
+          "y": 26695,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2894,
+          "y": 26695,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_lease_accounting": {
+      "startPoint": {
+        "x": 364,
+        "y": 21476,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2904,
+        "y": 27566,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 21676,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 21676,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 683,
+          "y": 27166,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2904,
+          "y": 27166,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_procurement_coupa": {
+      "startPoint": {
+        "x": 424,
+        "y": 21460,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1660,
+        "y": 25846,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 424,
+          "y": 21616,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 21616,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 26047,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1660,
+          "y": 26047,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_vendor_onboarding": {
+      "startPoint": {
+        "x": 454,
+        "y": 21453,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1630,
+        "y": 25069,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 454,
+          "y": 21586,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 773,
+          "y": 21586,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 773,
+          "y": 25785,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1630,
+          "y": 25785,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_clm_contracts": {
+      "startPoint": {
+        "x": 484,
+        "y": 21445,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1610,
+        "y": 24551,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 484,
+          "y": 21556,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 803,
+          "y": 21556,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 803,
+          "y": 25278,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1610,
+          "y": 25278,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_ethical_sourcing": {
+      "startPoint": {
+        "x": 394,
+        "y": 21468,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1700,
+        "y": 26078,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 394,
+          "y": 21646,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 21646,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 713,
+          "y": 26612,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1700,
+          "y": 26612,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_workday_hcm": {
+      "startPoint": {
+        "x": 434,
+        "y": 21458,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1650,
+        "y": 25587,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 434,
+          "y": 21606,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 21606,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 753,
+          "y": 25895,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1650,
+          "y": 25895,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_store_scheduling": {
+      "startPoint": {
+        "x": 464,
+        "y": 21450,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1620,
+        "y": 24810,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 464,
+          "y": 21576,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 783,
+          "y": 21576,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 783,
+          "y": 25441,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1620,
+          "y": 25441,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_payroll_global": {
+      "startPoint": {
+        "x": 364,
+        "y": 21406,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2261,
+        "y": 24327.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 24422,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2261,
+          "y": 24422,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_lms_training": {
+      "startPoint": {
+        "x": 444,
+        "y": 21455,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1640,
+        "y": 25328,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 444,
+          "y": 21596,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 21596,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 25829,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1640,
+          "y": 25829,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_data_catalog": {
+      "startPoint": {
+        "x": 474,
+        "y": 21365,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1240,
+        "y": 7038,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 474,
+          "y": 21246,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 793,
+          "y": 21246,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 793,
+          "y": 17042,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1240,
+          "y": 17042,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_okta_iam": {
+      "startPoint": {
+        "x": 424,
+        "y": 21352,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1280,
+        "y": 12877,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 424,
+          "y": 21196,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 21196,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 743,
+          "y": 16179,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1280,
+          "y": 16179,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_servicenow_itsm": {
+      "startPoint": {
+        "x": 454,
+        "y": 21359,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1350,
+        "y": 13395,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 454,
+          "y": 21226,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 773,
+          "y": 21226,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 773,
+          "y": 16927,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1350,
+          "y": 16927,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_datadog_obs": {
+      "startPoint": {
+        "x": 444,
+        "y": 21357,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1310,
+        "y": 13136,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 444,
+          "y": 21216,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 21216,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 763,
+          "y": 16883,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1310,
+          "y": 16883,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_chaos_testing": {
+      "startPoint": {
+        "x": 464,
+        "y": 21362,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1390,
+        "y": 13654,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 464,
+          "y": 21236,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 783,
+          "y": 21236,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 783,
+          "y": 16971,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1390,
+          "y": 16971,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_saas_hub-hosts-app_collaboration_m365": {
+      "startPoint": {
+        "x": 414,
+        "y": 21349,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1250,
+        "y": 12618,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 414,
+          "y": 21186,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 21186,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 733,
+          "y": 15358,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1250,
+          "y": 15358,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_cdp_legacy_email-migrates_to-app_email_esp": {
+      "startPoint": {
+        "x": 2257,
+        "y": 17442,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2257,
+        "y": 18005,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": {
+        "x": -99,
+        "y": -202,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_web_legacy_monolith-migrates_to-app_web_na": {
+      "startPoint": {
+        "x": 3663,
+        "y": 7415,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3663,
+        "y": 6867,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_mobile_legacy_hybrid-migrates_to-app_mobile_ios": {
+      "startPoint": {
+        "x": 3653,
+        "y": 7674,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3653,
+        "y": 6630,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_pos_legacy_acquired-migrates_to-app_pos_core": {
+      "startPoint": {
+        "x": 2278,
+        "y": 8935,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2278,
+        "y": 7700,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_oms_legacy-migrates_to-app_dom_oms": {
+      "startPoint": {
+        "x": 2278,
+        "y": 11250,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2278,
+        "y": 10695,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": {
+        "x": -109,
+        "y": 188,
+        "width": null,
+        "height": null
+      }
+    },
+    "app_dock_scheduling_legacy-migrates_to-app_yard_mgmt": {
+      "startPoint": {
+        "x": 2278,
+        "y": 19987,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2278,
+        "y": 21586,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_etl_legacy_informatica-migrates_to-app_kafka_mesh": {
+      "startPoint": {
+        "x": 2291,
+        "y": 6520,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2291,
+        "y": 5956,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_okta_iam-serves-app_web_na": {
+      "startPoint": {
+        "x": 2208,
+        "y": 12877.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3663,
+        "y": 6865,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2208,
+          "y": 11891,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3663,
+          "y": 11891,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_okta_iam-serves-app_sap_s4hana": {
+      "startPoint": {
+        "x": 2954,
+        "y": 12912,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 3520,
+        "y": 25727,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 2954,
+          "y": 25404,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 3520,
+          "y": 25404,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

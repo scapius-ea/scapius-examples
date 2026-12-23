@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "viewId": "cloud_data_ai_hosting",
+  "revision": "sha256:12443df888d8aa645904ea773f6ca55c9db9378ea429ca119ce4c9c776e91d8e",
+  "updatedAtUtc": "2026-12-23T05:36:17.480456Z",
+  "nodes": {
+    "inf_databricks_workspace": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "inf_adls_storage": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "inf_event_hubs": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "inf_azure_openai": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "inf_aks_apps": {
+      "x": 24,
+      "y": 1100,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_aue": {
+      "x": 40,
+      "y": 877,
+      "width": 324,
+      "height": 1331,
+      "collapsed": false
+    },
+    "inf_dr_storage": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "env_azure_ase": {
+      "x": 80,
+      "y": 248,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_predictive_maintenance": {
+      "x": 871,
+      "y": 40,
+      "width": 280,
+      "height": 211
+    },
+    "agent_geologist_copilot": {
+      "x": 1605,
+      "y": 705,
+      "width": 280,
+      "height": 211
+    },
+    "agent_hse_triage": {
+      "x": 1605,
+      "y": 2022,
+      "width": 280,
+      "height": 211
+    },
+    "agent_invoice_matching": {
+      "x": 871,
+      "y": 2250,
+      "width": 280,
+      "height": 211
+    },
+    "comp_delta_lake": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "comp_unity_catalog": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_databricks_lakehouse": {
+      "x": 29,
+      "y": 620,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "comp_opc_ua_connector": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_mqtt_broker": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_edge_gateway": {
+      "x": 29,
+      "y": 1176,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "comp_prompt_shield": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "comp_model_registry": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 186
+    },
+    "app_ai_gateway": {
+      "x": 27,
+      "y": 64,
+      "width": 324,
+      "height": 504,
+      "collapsed": false
+    },
+    "system_data_ai": {
+      "x": 871,
+      "y": 311,
+      "width": 373,
+      "height": 1700,
+      "collapsed": false
+    },
+    "comp_offline_sync": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 186
+    },
+    "app_field_mobile": {
+      "x": 871,
+      "y": 2521,
+      "width": 324,
+      "height": 270,
+      "collapsed": false
+    },
+    "app_supplier_portal": {
+      "x": 871,
+      "y": 2855,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {
+    "inf_databricks_workspace-hosts-agent_predictive_maintenance": {
+      "startPoint": {
+        "x": 423,
+        "y": 1012,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 423,
+        "y": 146,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": {
+        "x": 0,
+        "y": 184,
+        "width": null,
+        "height": null
+      }
+    },
+    "inf_azure_openai-hosts-app_ai_gateway": {
+      "startPoint": {
+        "x": 433,
+        "y": 1760,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 786,
+        "y": 714,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 433,
+          "y": 991,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 786,
+          "y": 991,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_geologist_copilot": {
+      "startPoint": {
+        "x": 463,
+        "y": 1803,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1525,
+        "y": 846,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 463,
+          "y": 2106,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1267,
+          "y": 2106,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1267,
+          "y": 1979,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1525,
+          "y": 1979,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_azure_openai-hosts-agent_hse_triage": {
+      "startPoint": {
+        "x": 453,
+        "y": 1845,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 453,
+        "y": 2162,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "inf_aks_apps-hosts-app_supplier_portal": {
+      "startPoint": {
+        "x": 423,
+        "y": 2118,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 423,
+        "y": 2961,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    },
+    "app_ai_gateway-serves-agent_hse_triage": {
+      "startPoint": {
+        "x": 1277,
+        "y": 714,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1277,
+        "y": 2092,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": {
+        "x": 164,
+        "y": 567,
+        "width": null,
+        "height": null
+      }
+    }
+  }
+}

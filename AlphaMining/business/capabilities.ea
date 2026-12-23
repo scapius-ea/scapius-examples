@@ -1,0 +1,302 @@
+layer "Business Architecture" {
+
+    capability cap_resource_development "Exploration and Resource Development" {
+        description "Finding, defining and estimating the ore bodies that feed the mine plan"
+        owner "Chief Geologist"
+        tags ["Geology"]
+        number "1.0"
+        maturity "Defined"
+        score { business_value 9.0 tech_fit 6.5 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_geological_modelling "Geological Modelling" {
+            description "Building 3D geological and grade models from drill hole and assay data"
+            owner "Principal Geologist"
+            tags ["Geology", "Modelling"]
+            number "1.1"
+            maturity "Defined"
+            score { business_value 8.8 tech_fit 7.0 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+
+        capability cap_resource_estimation "Resource and Reserve Estimation" {
+            description "Estimating tonnes and grade for JORC reporting and the life of mine plan"
+            owner "Resource Geologist"
+            tags ["Geology", "JORC"]
+            number "1.2"
+            maturity "Managed"
+            score { business_value 9.2 tech_fit 6.8 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+
+        capability cap_grade_control "Grade Control" {
+            description "Short-range sampling and ore block marking that decides what goes to the mill and what goes to the waste dump"
+            owner "Grade Control Superintendent"
+            tags ["Geology", "Grade"]
+            number "1.3"
+            maturity "Managed"
+            score { business_value 9.0 tech_fit 5.5 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+    }
+
+    capability cap_mine_production "Mine Planning and Production" {
+        description "Turning the resource model into a schedule and then into tonnes moved"
+        owner "General Manager Mining"
+        tags ["Mining"]
+        number "2.0"
+        maturity "Defined"
+        score { business_value 9.5 tech_fit 7.0 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_long_term_planning "Long-Term Mine Planning" {
+            description "Pit design, staging and life of mine scheduling"
+            owner "Principal Mine Planner"
+            tags ["Planning"]
+            number "2.1"
+            maturity "Defined"
+            score { business_value 8.5 tech_fit 7.5 }
+            lifecycle { phase Run start "2011-01-01" }
+        }
+
+        capability cap_short_term_dispatch "Short-Term Scheduling and Dispatch" {
+            description "Weekly and shift plans, and live truck and shovel assignment"
+            owner "Mine Operations Superintendent"
+            tags ["Dispatch"]
+            number "2.2"
+            maturity "Managed"
+            score { business_value 9.3 tech_fit 6.0 }
+            lifecycle { phase Run start "2008-01-01" }
+        }
+
+        capability cap_drill_blast "Drill and Blast" {
+            description "Blast design, drilling, charging and fragmentation review"
+            owner "Drill and Blast Superintendent"
+            tags ["Drill and Blast"]
+            number "2.3"
+            maturity "Managed"
+            score { business_value 8.0 tech_fit 6.5 }
+            lifecycle { phase Run start "2013-01-01" }
+        }
+
+        capability cap_load_haul "Load and Haul" {
+            description "Moving ore and waste with manned and autonomous trucks"
+            owner "Mine Operations Superintendent"
+            tags ["Haulage", "Autonomy"]
+            number "2.4"
+            maturity "Optimizing"
+            score { business_value 9.6 tech_fit 8.4 }
+            lifecycle { phase Run start "2019-01-01" }
+        }
+    }
+
+    capability cap_mineral_processing "Mineral Processing" {
+        description "Crushing, screening, milling and concentrating ore into saleable product"
+        owner "General Manager Processing"
+        tags ["Processing"]
+        number "3.0"
+        maturity "Defined"
+        score { business_value 9.4 tech_fit 5.8 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_process_control "Plant Process Control" {
+            description "Supervisory control and automation of crushers, mills, conveyors and thickeners"
+            owner "Process Control Manager"
+            tags ["SCADA", "OT"]
+            number "3.1"
+            maturity "Managed"
+            score { business_value 9.5 tech_fit 4.5 }
+            lifecycle { phase Run start "2004-01-01" }
+        }
+
+        capability cap_process_optimisation "Process Optimisation" {
+            description "Tuning throughput, recovery and energy use using plant data and models"
+            owner "Principal Process Engineer"
+            tags ["Optimisation", "Data"]
+            number "3.2"
+            maturity "Initial"
+            score { business_value 8.7 tech_fit 7.2 }
+            lifecycle { phase Build start "2026-02-01" }
+        }
+
+        capability cap_lab_assay "Laboratory and Assay" {
+            description "Sample preparation, assay and quality results for ore, concentrate and shipments"
+            owner "Laboratory Manager"
+            tags ["Laboratory", "Quality"]
+            number "3.3"
+            maturity "Managed"
+            score { business_value 8.2 tech_fit 6.0 }
+            lifecycle { phase Run start "2014-01-01" }
+        }
+    }
+
+    capability cap_asset_management "Asset Management and Maintenance" {
+        description "Keeping fixed plant and mobile fleet available at the lowest lifecycle cost"
+        owner "Head of Asset Management"
+        tags ["Maintenance"]
+        number "4.0"
+        maturity "Defined"
+        score { business_value 9.1 tech_fit 6.5 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_maintenance_planning "Maintenance Planning and Execution" {
+            description "Work order planning, scheduling, execution and close-out"
+            owner "Maintenance Planning Manager"
+            tags ["Work Orders"]
+            number "4.1"
+            maturity "Managed"
+            score { business_value 8.6 tech_fit 6.2 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+
+        capability cap_condition_monitoring "Condition Monitoring and Reliability" {
+            description "Vibration, oil, thermography and sensor monitoring to predict failures"
+            owner "Reliability Engineering Manager"
+            tags ["Reliability", "Predictive"]
+            number "4.2"
+            maturity "Initial"
+            score { business_value 9.0 tech_fit 7.5 }
+            lifecycle { phase Build start "2025-07-01" }
+        }
+
+        capability cap_spares_inventory "Spares and MRO Inventory" {
+            description "Stocking, purchasing and issuing spares and consumables"
+            owner "Supply Chain Manager"
+            tags ["Inventory", "MRO"]
+            number "4.3"
+            maturity "Managed"
+            score { business_value 7.5 tech_fit 5.5 }
+            lifecycle { phase Run start "2009-01-01" }
+        }
+    }
+
+    capability cap_logistics_marketing "Logistics and Marketing" {
+        description "Getting product to customers and selling it"
+        owner "Chief Commercial Officer"
+        tags ["Commercial"]
+        number "5.0"
+        maturity "Defined"
+        score { business_value 8.8 tech_fit 5.0 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_rail_port "Rail and Port Logistics" {
+            description "Train scheduling, stockyard management and ship loading"
+            owner "General Manager Logistics"
+            tags ["Rail", "Port"]
+            number "5.1"
+            maturity "Managed"
+            score { business_value 8.9 tech_fit 4.8 }
+            lifecycle { phase Run start "2011-01-01" }
+        }
+
+        capability cap_sales_contracts "Sales Contracts and Invoicing" {
+            description "Contract pricing, shipment nomination, provisional and final invoicing"
+            owner "Head of Commercial Operations"
+            tags ["Sales", "Invoicing"]
+            number "5.2"
+            maturity "Initial"
+            score { business_value 8.3 tech_fit 3.8 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+    }
+
+    capability cap_hsec "Health, Safety, Environment and Community" {
+        description "Protecting people, land and community relationships"
+        owner "Chief Sustainability Officer"
+        tags ["HSEC"]
+        number "6.0"
+        maturity "Defined"
+        score { business_value 9.8 tech_fit 6.8 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_safety_management "Safety and Critical Control Management" {
+            description "Incident reporting, permits, critical control verification and investigations"
+            owner "Head of Safety"
+            tags ["Safety"]
+            number "6.1"
+            maturity "Managed"
+            score { business_value 9.9 tech_fit 7.0 }
+            lifecycle { phase Run start "2016-01-01" }
+        }
+
+        capability cap_environment_tailings "Environmental Monitoring and Tailings" {
+            description "Water, dust and tailings storage facility monitoring against licence conditions"
+            owner "Head of Environment"
+            tags ["Environment", "Tailings"]
+            number "6.2"
+            maturity "Managed"
+            score { business_value 9.4 tech_fit 7.2 }
+            lifecycle { phase Run start "2021-01-01" }
+        }
+
+        capability cap_emissions_esg "Emissions and ESG Reporting" {
+            description "Measuring emissions and producing NGER and annual sustainability disclosures"
+            owner "Head of ESG"
+            tags ["ESG", "NGER"]
+            number "6.3"
+            maturity "Initial"
+            score { business_value 8.4 tech_fit 7.4 }
+            lifecycle { phase Run start "2023-01-01" }
+        }
+
+        capability cap_community_heritage "Community and Cultural Heritage" {
+            description "Agreements with Traditional Owners, heritage site protection and community engagement"
+            owner "Head of Community Relations"
+            tags ["Community", "Heritage"]
+            number "6.4"
+            maturity "Managed"
+            score { business_value 8.8 tech_fit 4.5 }
+            lifecycle { phase Run start "2012-01-01" }
+        }
+    }
+
+    capability cap_corporate_services "Corporate Services" {
+        description "Finance, people, technology and risk functions"
+        owner "Chief Financial Officer"
+        tags ["Corporate"]
+        number "7.0"
+        maturity "Defined"
+        score { business_value 7.8 tech_fit 6.0 }
+        lifecycle { phase Run start "2005-01-01" }
+
+        capability cap_finance_procurement "Finance and Procure-to-Pay" {
+            description "General ledger, accounts payable, vendor management and purchasing"
+            owner "Group Financial Controller"
+            tags ["Finance"]
+            number "7.1"
+            maturity "Managed"
+            score { business_value 8.0 tech_fit 5.2 }
+            lifecycle { phase Run start "2009-01-01" }
+        }
+
+        capability cap_workforce "Workforce and Rostering" {
+            description "Fly-in fly-out rosters, payroll, competencies and fatigue rules"
+            owner "Chief People Officer"
+            tags ["People", "Payroll"]
+            number "7.2"
+            maturity "Managed"
+            score { business_value 7.9 tech_fit 5.0 }
+            lifecycle { phase Run start "2011-01-01" }
+        }
+
+        capability cap_data_ai "Data, Analytics and AI" {
+            description "Platform, governance and delivery of analytics and AI use cases"
+            owner "Head of Data and Analytics"
+            tags ["Data", "AI"]
+            number "7.3"
+            maturity "Initial"
+            score { business_value 9.2 tech_fit 8.5 }
+            lifecycle { phase Build start "2025-03-01" }
+        }
+
+        capability cap_cyber_it "Technology and Cyber Security" {
+            description "IT service management, identity, OT security and security operations"
+            owner "Chief Information Security Officer"
+            tags ["Cyber", "IT"]
+            number "7.4"
+            maturity "Managed"
+            score { business_value 8.5 tech_fit 6.8 }
+            lifecycle { phase Run start "2010-01-01" }
+        }
+    }
+}
