@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "viewId": "ai_modernization_lineage",
+  "revision": "sha256:b0d53edec4697f5c9362d8e24a9717a9cc6be55855cbf63d781d7689afa98cde",
+  "updatedAtUtc": "2026-12-23T21:40:51.443644Z",
+  "nodes": {
+    "cap_data_ai": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_cyber_it": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_corporate_services": {
+      "x": 271,
+      "y": 545,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_databricks_lakehouse": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_ai_gateway": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai": {
+      "x": 107,
+      "y": 40,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_ai_operations": {
+      "x": 448,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "goal_retire_legacy": {
+      "x": 958,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    },
+    "goal_single_data_platform": {
+      "x": 618,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_ai_use_cases": {
+      "x": 274,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_legacy_apps": {
+      "x": 1118,
+      "y": 633,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}

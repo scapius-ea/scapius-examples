@@ -236,6 +236,7 @@ layer "Governance & Policy" {
             include app_legacy_scada
             include app_modern_scada
             include app_edge_gateway
+            include inf_site_ot_network
         }
 
         relationships {

@@ -603,6 +603,7 @@ group "CISO & OT Security" {
             include vuln_eternalblue
             include vuln_bluekeep
             include vuln_sap_recon
+            include app_sap_ecc
             include vuln_libwebp
             include control_ot_firewall
             include control_entra_mfa

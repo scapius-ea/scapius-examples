@@ -142,7 +142,7 @@ layer "Strategy Layer" {
         owner "Chief Enterprise Architect"
         tags ["Modernization", "Technical Debt"]
         target_value 10
-        current_value 31
+        current_value 4
         unit "count"
         lower_is_better true
         trend "Down"
