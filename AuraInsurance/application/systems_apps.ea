@@ -191,7 +191,7 @@ layer "Application Architecture" {
         status "Active"
         tier "Tier-1"
         time "Invest"
-        cost { amount 920000 unit year }
+        cost { amount 1200000 unit year }
         score { business_value 9.1 tech_fit 8.9 }
         security { confidentiality "Medium" integrity "Medium" availability "Medium" }
         lifecycle { phase Run start "2023-10-01" }

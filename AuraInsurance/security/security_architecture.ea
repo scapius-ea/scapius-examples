@@ -38,7 +38,7 @@ layer "Security Architecture" {
         category "Repudiation"
         likelihood "Medium"
         impact "Medium"
-        mitigation_status "Mitigated"
+        mitigation_status "Open"
         attr threat_actor "Disputed Beneficiary Claimant"
 
         relationships {

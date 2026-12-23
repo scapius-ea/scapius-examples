@@ -1,51 +1,41 @@
 {
-  "schema_version": 1,
-  "view_id": "technology_footprint",
-  "revision": "sha256:741dbea12f914d6212c714bf78bdd693a6526257cb9ac0adaa1f5744b794f378",
-  "updated_at_utc": "2026-10-31T05:49:27.496617Z",
+  "schemaVersion": 1,
+  "viewId": "technology_footprint",
+  "revision": "sha256:62a4d1189db7d940e9289777b62e5d98a2ca5a6ea4346ac1a2572441649a14ae",
+  "updatedAtUtc": "2026-12-22T10:09:40.075267Z",
   "nodes": {
     "inf_aws_eks": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 148
+      "height": 178
     },
     "env_aws_prod": {
-      "x": 741,
-      "y": 141,
+      "x": 801,
+      "y": 160,
       "width": 324,
-      "height": 232
+      "height": 262,
+      "collapsed": false
     },
     "inf_ibm_z16": {
       "x": 40,
-      "y": 78,
+      "y": 72,
       "width": 280,
-      "height": 148
+      "height": 178
     },
     "app_mobile_banking": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 160
+      "height": 193
     },
     "system_core_banking": {
-      "x": 1458,
+      "x": 1578,
       "y": 40,
       "width": 324,
-      "height": 244
+      "height": 277,
+      "collapsed": false
     }
   },
-  "edges": {
-    "inf_aws_eks-hosts-app_mobile_banking": {
-      "start_point": null,
-      "end_point": null,
-      "anchors": null,
-      "label_offset": {
-        "x": -131,
-        "y": -5,
-        "width": null,
-        "height": null
-      }
-    }
-  }
+  "edges": {}
 }

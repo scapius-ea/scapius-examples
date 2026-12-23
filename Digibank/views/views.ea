@@ -85,6 +85,7 @@ views {
         tags ["Governance", "Compliance", "PCI-DSS", "SOX", "ISO27001", "GDPR", "IAM", "TPRM", "CIS"]
         include standard
         include policy
+        include where pii == true
         include_verb governed_by incoming
         exclude policy_ai_governance
         exclude agent
@@ -201,7 +202,7 @@ group "System Views" {
                 widget h_annual_spend "Annual Spend" {
                     metric digibank_annual_spend
                 }
-                widget h_retiring_spend "Eliminate Spend" {
+                widget h_retiring_spend "Migrate / Eliminate Spend" {
                     metric digibank_retiring_spend
                     hide_when_empty true
                 }
@@ -295,7 +296,7 @@ group "System Views" {
                     metric digibank_risk_count
                 }
                 widget h_threats "Active Threats" {
-                    include threat
+                    include threat where mitigation_status == "Open"
                     measure count
                 }
                 widget h_vulns "Vulnerabilities" {

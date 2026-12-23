@@ -66,6 +66,7 @@ layer "Strategy Layer" {
         current_value 12
         unit "minutes"
         trend Down
+        lower_is_better true
     }
 
     kpi kpi_platform_availability "Core Platform Availability" {
@@ -93,6 +94,7 @@ layer "Strategy Layer" {
         current_value 34
         unit "days"
         trend Down
+        lower_is_better true
     }
 
     kpi kpi_corporate_deposits "Corporate Deposit Growth" {
@@ -134,6 +136,7 @@ metric digibank_annual_spend "Annual Platform Spend" {
 }
 
 metric digibank_retiring_spend "Retiring Mainframe & Legacy Spend" {
+    include * where time == "Migrate"
     include * where time == "Eliminate"
     measure sum(cost.annual)
     unit "$"

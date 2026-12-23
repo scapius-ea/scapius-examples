@@ -11,6 +11,7 @@ layer "Governance & Policy" {
         framework "HIPAA"
         applies_to {
             include where phi == true
+            include app_health_claims_adjudicator
         }
         attr authority "US Department of Health and Human Services"
         attr regulation_citation "45 CFR Part 160 and Part 164"
@@ -25,6 +26,7 @@ layer "Governance & Policy" {
         framework "PCI-DSS"
         applies_to {
             include env_saas_stripe_network
+            include app_stripe_payments_platform
         }
         attr authority "PCI Security Standards Council"
         attr standard_version "4.0"
@@ -37,6 +39,9 @@ layer "Governance & Policy" {
         tags ["Financial", "IFRS17", "Accounting", "Statutory"]
         standard_type "Financial"
         framework "IFRS 17"
+        applies_to {
+            include app_sap_s4hana_cloud
+        }
         attr authority "International Accounting Standards Board"
         attr mandatory_effective_date "2023-01-01"
         attr primary_valuation_approach "General Measurement Model (GMM)"

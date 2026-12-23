@@ -7,6 +7,14 @@ layer "Governance & Policy" {
         enforcement "Mandatory"
         applies_to {
             include where pii == true
+            include data_corporate_account
+            include data_mortgage_application
+            include data_employee_record
+            include app_sanctions_screening
+            include app_consent_mgmt
+            include app_dsr_mgmt
+            include system_privacy_management
+            include risk_data_breach
         }
     }
 

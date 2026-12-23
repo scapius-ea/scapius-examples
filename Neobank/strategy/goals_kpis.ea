@@ -11,7 +11,8 @@ layer "Strategy Layer" {
         target_value 5.0
         current_value 3.8
         unit "minutes"
-        trend "Down"        
+        trend "Down"
+        lower_is_better true
     }
 
     kpi_onboarding_time influences goal_double_customers "Faster registration drives higher conversion rates"

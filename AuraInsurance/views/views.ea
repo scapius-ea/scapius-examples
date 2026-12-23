@@ -252,7 +252,7 @@ views {
             widget h_apps "Applications" {
                 metric aura_active_app_count
             }
-            widget h_spend "Annual Tech Spend" {
+            widget h_spend "Application Spend" {
                 metric aura_total_annual_spend
             }
             widget h_retiring "Retiring Legacy Spend" {
@@ -329,6 +329,7 @@ views {
         description "AI agent fleet autonomy, annual inference spend, STRIDE threat landscape, PHI/PII exposure, and regulatory compliance readiness."
         tags ["Dashboard", "AI", "Security", "HIPAA", "PCI-DSS"]
         include agent
+        include app
         include where layer == "Security Architecture"
         include where layer == "Governance & Policy"
         include data_object
@@ -339,10 +340,10 @@ views {
                 measure count
             }
             widget h_threats "Active Threats" {
-                include threat
+                include threat where mitigation_status == "Open"
                 measure count
             }
-            widget h_vulns "Open Vulnerabilities" {
+            widget h_vulns "Vulnerabilities" {
                 include vulnerability
                 measure count
             }
