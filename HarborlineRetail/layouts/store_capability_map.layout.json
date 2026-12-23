@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "viewId": "store_capability_map",
+  "revision": "sha256:e8c56f09b7710a1d13f93493689093592086facc00050074a9703e7dede491d9",
+  "updatedAtUtc": "2026-12-23T07:16:46.077483Z",
+  "nodes": {
+    "store_caps": {
+      "x": 1497,
+      "y": 1220,
+      "width": 328,
+      "height": 706,
+      "collapsed": false
+    },
+    "store_retiring": {
+      "x": 40,
+      "y": 1916,
+      "width": 328,
+      "height": 509,
+      "collapsed": false
+    },
+    "store_modern": {
+      "x": 739,
+      "y": 40,
+      "width": 328,
+      "height": 2244,
+      "collapsed": false
+    },
+    "cap_pos_checkout": {
+      "x": 24,
+      "y": 504,
+      "width": 280,
+      "height": 178
+    },
+    "cap_store_workforce_tasks": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 178
+    },
+    "cap_bopis_clienteling": {
+      "x": 24,
+      "y": 278,
+      "width": 280,
+      "height": 178
+    },
+    "act_store_associate": {
+      "x": 1497,
+      "y": 2349,
+      "width": 280,
+      "height": 179
+    },
+    "act_store_manager": {
+      "x": 1497,
+      "y": 175,
+      "width": 280,
+      "height": 179
+    },
+    "app_pos_core": {
+      "x": 24,
+      "y": 2020,
+      "width": 280,
+      "height": 200
+    },
+    "app_pos_legacy_na": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 200
+    },
+    "app_pos_legacy_acquired": {
+      "x": 24,
+      "y": 300,
+      "width": 280,
+      "height": 185
+    },
+    "app_self_checkout": {
+      "x": 24,
+      "y": 1280,
+      "width": 280,
+      "height": 200
+    },
+    "app_mobile_pos": {
+      "x": 24,
+      "y": 1774,
+      "width": 280,
+      "height": 198
+    },
+    "app_electronic_shelf_labels": {
+      "x": 24,
+      "y": 543,
+      "width": 280,
+      "height": 198
+    },
+    "app_footfall_analytics": {
+      "x": 24,
+      "y": 298,
+      "width": 280,
+      "height": 197
+    },
+    "app_loss_prevention": {
+      "x": 24,
+      "y": 789,
+      "width": 280,
+      "height": 197
+    },
+    "app_store_task_mgmt": {
+      "x": 24,
+      "y": 52,
+      "width": 280,
+      "height": 198
+    },
+    "app_bopis_app": {
+      "x": 24,
+      "y": 1528,
+      "width": 280,
+      "height": 198
+    },
+    "app_clienteling": {
+      "x": 24,
+      "y": 1034,
+      "width": 280,
+      "height": 198
+    },
+    "note_store_retire": {
+      "x": 374,
+      "y": 2216,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "app_pos_legacy_na-realizes-cap_pos_checkout": {
+      "startPoint": {
+        "x": 364,
+        "y": 2166.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1501,
+        "y": 1902,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 364,
+          "y": 2423,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1501,
+          "y": 2423,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_pos_legacy_acquired-realizes-cap_pos_checkout": {
+      "startPoint": {
+        "x": 403,
+        "y": 2461,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1442,
+        "y": 1964,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 403,
+          "y": 2525,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1142,
+          "y": 2525,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1142,
+          "y": 2421,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1442,
+          "y": 2421,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_electronic_shelf_labels-realizes-cap_store_workforce_tasks": {
+      "startPoint": {
+        "x": 1112,
+        "y": 716,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1442,
+        "y": 1453,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1112,
+          "y": 889,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1442,
+          "y": 889,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_footfall_analytics-realizes-cap_store_workforce_tasks": {
+      "startPoint": {
+        "x": 1122,
+        "y": 492,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1452,
+        "y": 1416,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1122,
+          "y": 764,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1452,
+          "y": 764,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_store_task_mgmt-realizes-cap_store_workforce_tasks": {
+      "startPoint": {
+        "x": 1063,
+        "y": 197.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1501,
+        "y": 1434,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1063,
+          "y": 402,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1501,
+          "y": 402,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_bopis_app-serves-act_store_associate": {
+      "startPoint": {
+        "x": 1063,
+        "y": 1787,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1152,
+        "y": 2515,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1063,
+          "y": 2244,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1152,
+          "y": 2244,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

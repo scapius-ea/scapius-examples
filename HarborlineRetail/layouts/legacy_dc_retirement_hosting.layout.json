@@ -1,142 +1,142 @@
 {
   "schemaVersion": 1,
   "viewId": "legacy_dc_retirement_hosting",
-  "revision": "sha256:c18ffc63f825afb30a9f683e5b8cdd0c5f5a2f0eb5c2b1c48b52e920a40dca66",
-  "updatedAtUtc": "2026-12-23T03:06:08.263756Z",
+  "revision": "sha256:ebd0ab4cbc69f45ea513563e693a0b8cec8aebbf03a46a7f7837313322302773",
+  "updatedAtUtc": "2026-12-23T07:17:02.609836Z",
   "nodes": {
     "inf_legacy_as400_racks": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 150
+      "height": 142
     },
     "env_dc_legacy": {
       "x": 40,
-      "y": 1766,
+      "y": 1690,
       "width": 324,
-      "height": 234,
+      "height": 226,
       "collapsed": false
     },
     "app_payment_legacy_switch": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 185
     },
     "app_sap_ecc_legacy": {
       "x": 24,
-      "y": 323,
+      "y": 297,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_payments_finance": {
       "x": 656,
-      "y": 2094,
+      "y": 2008,
       "width": 324,
-      "height": 554,
+      "height": 516,
       "collapsed": false
     },
     "app_payroll_legacy": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_procurement_hr": {
       "x": 656,
-      "y": 2712,
+      "y": 2588,
       "width": 324,
-      "height": 295,
+      "height": 283,
       "collapsed": false
     },
     "app_legacy_sku_as400": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_merchandising_core": {
       "x": 656,
-      "y": 758,
+      "y": 720,
       "width": 324,
-      "height": 295,
+      "height": 283,
       "collapsed": false
     },
     "app_web_legacy_monolith": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_omnichannel_commerce": {
       "x": 656,
       "y": 40,
       "width": 324,
-      "height": 295,
+      "height": 283,
       "collapsed": false
     },
     "app_pos_legacy_acquired": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 185
     },
     "system_store_operations": {
       "x": 656,
-      "y": 399,
+      "y": 387,
       "width": 324,
-      "height": 295,
+      "height": 269,
       "collapsed": false
     },
     "app_oms_legacy": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_planning_oms": {
       "x": 656,
-      "y": 1117,
+      "y": 1067,
       "width": 324,
-      "height": 295,
+      "height": 283,
       "collapsed": false
     },
     "app_wms_legacy_eu": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "app_wms_legacy_apac": {
       "x": 24,
-      "y": 323,
+      "y": 311,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_wms_logistics": {
       "x": 656,
-      "y": 1476,
+      "y": 1414,
       "width": 324,
-      "height": 554,
+      "height": 530,
       "collapsed": false
     },
     "app_bi_legacy_cognos": {
       "x": 24,
       "y": 64,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "app_etl_legacy_informatica": {
       "x": 24,
-      "y": 323,
+      "y": 311,
       "width": 280,
-      "height": 211
+      "height": 199
     },
     "system_data_ai_platform": {
       "x": 656,
-      "y": 3071,
+      "y": 2935,
       "width": 324,
-      "height": 554,
+      "height": 530,
       "collapsed": false
     }
   },

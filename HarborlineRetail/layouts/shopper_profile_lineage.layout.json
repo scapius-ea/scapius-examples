@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "viewId": "shopper_profile_lineage",
+  "revision": "sha256:5e660c1a75c8fb051e25745e34438f4770282e3333126b05c8fab78857d44544",
+  "updatedAtUtc": "2026-12-23T11:19:38.234003Z",
+  "nodes": {
+    "data_customer_profiles": {
+      "x": 721,
+      "y": 728,
+      "width": 280,
+      "height": 211
+    },
+    "data_loyalty_ledger": {
+      "x": 721,
+      "y": 457,
+      "width": 280,
+      "height": 211
+    },
+    "data_clickstream": {
+      "x": 721,
+      "y": 1255,
+      "width": 280,
+      "height": 211
+    },
+    "app_cdp_core": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_loyalty_ledger": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_email_esp": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_customer_loyalty": {
+      "x": 40,
+      "y": 399,
+      "width": 324,
+      "height": 813,
+      "collapsed": false
+    },
+    "app_clienteling": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_store_operations": {
+      "x": 40,
+      "y": 40,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    },
+    "app_kafka_mesh": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_data_ai_platform": {
+      "x": 40,
+      "y": 1276,
+      "width": 324,
+      "height": 295,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_clienteling-reads-data_customer_profiles": {
+      "startPoint": {
+        "x": 641,
+        "y": 210,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 641,
+        "y": 781,
+        "width": null,
+        "height": null
+      },
+      "anchors": [],
+      "labelOffset": null
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "viewId": "price_to_shelf_flow",
+  "revision": "sha256:66908150c0b1038f1b145bc630352cc7f47d2ea1eca1e3cd7c1575cbca3c610c",
+  "updatedAtUtc": "2026-12-23T11:21:26.58385Z",
+  "nodes": {
+    "data_product_catalog": {
+      "x": 2439,
+      "y": 1003,
+      "width": 280,
+      "height": 211
+    },
+    "data_pricing_rules": {
+      "x": 2439,
+      "y": 232,
+      "width": 280,
+      "height": 211
+    },
+    "app_pim_core": {
+      "x": 547,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_dam_assets": {
+      "x": 24,
+      "y": 582,
+      "width": 280,
+      "height": 211
+    },
+    "app_pricing_engine": {
+      "x": 547,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_promo_engine": {
+      "x": 547,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "app_markdown_opt": {
+      "x": 24,
+      "y": 841,
+      "width": 280,
+      "height": 211
+    },
+    "app_competitor_scraper": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_merchandising_core": {
+      "x": 40,
+      "y": 326,
+      "width": 847,
+      "height": 1072,
+      "collapsed": false
+    },
+    "app_web_na": {
+      "x": 547,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_search_algolia": {
+      "x": 24,
+      "y": 144,
+      "width": 280,
+      "height": 211
+    },
+    "system_omnichannel_commerce": {
+      "x": 1242,
+      "y": 746,
+      "width": 847,
+      "height": 375,
+      "collapsed": false
+    },
+    "app_pos_core": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_electronic_shelf_labels": {
+      "x": 24,
+      "y": 323,
+      "width": 280,
+      "height": 211
+    },
+    "system_store_operations": {
+      "x": 1504,
+      "y": 128,
+      "width": 324,
+      "height": 554,
+      "collapsed": false
+    }
+  },
+  "edges": {
+    "app_pim_core-writes-data_product_catalog": {
+      "startPoint": {
+        "x": 906,
+        "y": 1049,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2359,
+        "y": 1143,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 906,
+          "y": 1185,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2359,
+          "y": 1185,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_pricing_engine-writes-data_pricing_rules": {
+      "startPoint": {
+        "x": 906,
+        "y": 496,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2359,
+        "y": 303,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 906,
+          "y": 67,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2359,
+          "y": 67,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "app_search_algolia-reads-data_product_catalog": {
+      "startPoint": {
+        "x": 1566,
+        "y": 995.5,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 2419,
+        "y": 1108.5,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 1566,
+          "y": 1045,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 2419,
+          "y": 1045,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}

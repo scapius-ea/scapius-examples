@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "viewId": "payments_internals",
-  "revision": "sha256:2ce8b74d1160afbf567338d35bc4843838a9447a26e00f5f9c73c549b1a50138",
-  "updatedAtUtc": "2026-12-23T06:51:18.347238Z",
+  "revision": "sha256:84f3274a5540b2ba7b75d5511be5e118c06d0f4de2287018d0417c84aae02767",
+  "updatedAtUtc": "2026-12-23T11:36:17.923331Z",
   "nodes": {
     "comp_pci_vault": {
       "x": 24,
@@ -18,8 +18,8 @@
       "collapsed": false
     },
     "app_fraud_scoring": {
-      "x": 609,
-      "y": 519,
+      "x": 564.038255885634,
+      "y": 373.7389805535868,
       "width": 280,
       "height": 198
     },
@@ -55,8 +55,8 @@
       "collapsed": false
     },
     "data_payment_tokens": {
-      "x": 1271,
-      "y": 672,
+      "x": 1004.6881310149092,
+      "y": 599.3694902767934,
       "width": 280,
       "height": 190
     }

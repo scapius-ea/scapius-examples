@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "viewId": "store_edge_resilience",
+  "revision": "sha256:b2ab3e5a2637ffb9d3f6782b31e80c80b324c7076048f955280ac9d941060218",
+  "updatedAtUtc": "2026-12-23T07:16:49.124663Z",
+  "nodes": {
+    "store_offline_core": {
+      "x": 1335,
+      "y": 500,
+      "width": 372,
+      "height": 552,
+      "collapsed": false
+    },
+    "inf_store_micro_edge": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "env_store_edge": {
+      "x": 40,
+      "y": 396,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "comp_pos_offline": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 140
+    },
+    "app_pos_core": {
+      "x": 24,
+      "y": 52,
+      "width": 324,
+      "height": 224,
+      "collapsed": false
+    },
+    "app_pos_legacy_na": {
+      "x": 24,
+      "y": 555,
+      "width": 280,
+      "height": 200
+    },
+    "app_self_checkout": {
+      "x": 24,
+      "y": 328,
+      "width": 280,
+      "height": 200
+    },
+    "app_electronic_shelf_labels": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 198
+    },
+    "app_loss_prevention": {
+      "x": 24,
+      "y": 310,
+      "width": 280,
+      "height": 197
+    },
+    "system_store_operations": {
+      "x": 656,
+      "y": 128,
+      "width": 324,
+      "height": 775,
+      "collapsed": false
+    },
+    "note_offline": {
+      "x": 1693,
+      "y": 616,
+      "width": 340,
+      "height": 136
+    }
+  },
+  "edges": {
+    "inf_store_micro_edge-hosts-app_pos_core": {
+      "startPoint": {
+        "x": 383,
+        "y": 501,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1250,
+        "y": 633,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 67,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1250,
+          "y": 67,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    },
+    "inf_store_micro_edge-hosts-app_self_checkout": {
+      "startPoint": {
+        "x": 383,
+        "y": 601,
+        "width": null,
+        "height": null
+      },
+      "endPoint": {
+        "x": 1250,
+        "y": 1000,
+        "width": null,
+        "height": null
+      },
+      "anchors": [
+        {
+          "x": 383,
+          "y": 1022,
+          "width": null,
+          "height": null
+        },
+        {
+          "x": 1250,
+          "y": 1022,
+          "width": null,
+          "height": null
+        }
+      ],
+      "labelOffset": null
+    }
+  }
+}
