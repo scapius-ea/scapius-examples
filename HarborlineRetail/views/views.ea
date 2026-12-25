@@ -941,6 +941,16 @@ group "CISO, Privacy & AI Governance" {
             include data_payment_tokens
             include data_financial_ledger
             include data_customer_profiles
+            include data_orders
+            include data_returns
+            include data_clickstream
+            include data_supplier_master
+            include data_loyalty_ledger
+            include agent_markdown_advisor
+            include agent_slotting_ai
+            include agent_returns_triage
+            include agent_catalog_enricher
+            include agent_campaign_copy
             include_verb governed_by
         }
     }

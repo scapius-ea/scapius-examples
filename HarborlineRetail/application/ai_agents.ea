@@ -90,6 +90,7 @@ layer "Application Architecture" {
         cost { amount 460000 unit year }
         security { confidentiality "Medium" integrity "Critical" availability "High" }
         ai_governance { autonomy_level "Autonomous" human_in_loop false }
+        attr agentType "LLM"
 
         relationships {
             this realizes cap_demand_planning "Generates baseline forecasts"
@@ -164,7 +165,6 @@ layer "Application Architecture" {
         model "gpt-4o"
         version "1.7"
         time "Invest"
-        cost { amount 280000 unit year }
         security { confidentiality "Critical" integrity "Critical" availability "High" }
         ai_governance { autonomy_level "Semi-Autonomous" human_in_loop true }
 

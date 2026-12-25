@@ -229,6 +229,7 @@ layer "Governance & Policy" {
             include app_cdp_core
             include app_workday_hcm
             include app_procurement_coupa
+            include inf_saas_hub
         }
 
         relationships {

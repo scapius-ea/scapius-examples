@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "viewId": "revenue_cycle_lineage",
+  "revision": "sha256:84797f24a24cd3f90513b9dc6950c28b360d7239c8eea8ba1d48bf17e9ebab14",
+  "updatedAtUtc": "2026-12-24T23:25:06.49465Z",
+  "nodes": {
+    "cap_medical_coding": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_prior_auth": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "cap_revenue_cycle": {
+      "x": 404,
+      "y": 545,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "agent_medical_coding": {
+      "x": 64,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "agent_prior_auth": {
+      "x": 1228,
+      "y": 128,
+      "width": 280,
+      "height": 211
+    },
+    "app_clearinghouse": {
+      "x": 352,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "app_cac_coding": {
+      "x": 24,
+      "y": 64,
+      "width": 280,
+      "height": 211
+    },
+    "system_revenue_cycle": {
+      "x": 404,
+      "y": 40,
+      "width": 652,
+      "height": 295,
+      "collapsed": false
+    },
+    "goal_financial_health": {
+      "x": 592,
+      "y": 1452,
+      "width": 280,
+      "height": 211
+    },
+    "kpi_claim_denial_rate": {
+      "x": 592,
+      "y": 1045,
+      "width": 280,
+      "height": 211
+    }
+  },
+  "edges": {}
+}
